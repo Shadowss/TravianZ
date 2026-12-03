@@ -80,17 +80,17 @@ code{background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:11px;word-br
                 <tr>
                     <td class="b"><?php echo ADM_AUTOMATION_SOURCE; ?></td>
                     <td><?php echo $cronActive
-                            ? "<span class='badge green'>Cron job</span>"
-                            : "<span class='badge red'>Page loads (fallback)</span>"; ?>
+                            ? "<span class='badge green'>" . ADM_UI_CRON . "</span>"
+                            : "<span class='badge red'>" . ADM_UI_FALLBACK . "</span>"; ?>
                         <span class="hint"><?php echo ADM_WHEN_THE_CRON_JOB_IS_NOT_RUNNING_THE_GAME_ST; ?></span></td>
                 </tr>
                 <tr>
                     <td class="b"><?php echo ADM_LAST_CRON_TICK; ?></td>
                     <td><?php
                         if ($cronLastRun > 0) {
-                            echo date('d.m.Y H:i:s', $cronLastRun) . ' <span style="color:#777">(' . $cronAge . 's ago)</span>';
+                            echo date('d.m.Y H:i:s', $cronLastRun) . ' <span style="color:#777">(' . $cronAge . ADM_UI_AGO . ')</span>';
                         } else {
-                            echo "<span class='badge red'>Never</span>";
+                            echo "<span class='badge red'>" . ADM_UI_NEVER . "</span>";
                         }
                         ?></td>
                 </tr>
@@ -124,11 +124,11 @@ code{background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:11px;word-br
                     </td>
                     <td>
                         <?php if ($cronKey === '') { ?>
-                            <span class="badge red"><?php echo ADM_NOT_SET; ?></span> &ndash; one will be generated on save.
+                            <span class="badge red"><?php echo ADM_NOT_SET; ?></span> &ndash; <?= ADM_UI_GEN ?>
                         <?php } else { ?>
                             <span id="k1"><?php echo htmlspecialchars(substr($cronKey, 0, 6), ENT_QUOTES, 'UTF-8'); ?>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;<?php echo htmlspecialchars(substr($cronKey, -4), ENT_QUOTES, 'UTF-8'); ?></span>
                             <span id="k2" style="display:none;word-break:break-all"><?php echo htmlspecialchars($cronKey, ENT_QUOTES, 'UTF-8'); ?></span>
-                            <a href="#" style="margin-left:6px" onclick="var a=document.getElementById('k1'),b=document.getElementById('k2');var h=(b.style.display==='none');a.style.display=h?'none':'';b.style.display=h?'':'none';this.textContent=h?'hide':'show';return false;"><?php echo ADM_SHOW; ?></a>
+                            <a href="#" style="margin-left:6px" data-hide="<?= e(ADM_UI_HIDE) ?>" data-show="<?= e(ADM_SHOW) ?>" onclick="var a=document.getElementById('k1'),b=document.getElementById('k2');var h=(b.style.display==='none');a.style.display=h?'none':'';b.style.display=h?'':'none';this.textContent=h?this.dataset.hide:this.dataset.show;return false;"><?php echo ADM_SHOW; ?></a>
                         <?php } ?>
                         <span class="hint"><label><input type="checkbox" name="regenerate_key" value="1"><?php echo ADM_GENERATE_A_NEW_KEY_ON_SAVE; ?></label></span>
                     </td>
@@ -146,11 +146,11 @@ code{background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:11px;word-br
                             $r = isset($cleanupInfo['removed']) ? $cleanupInfo['removed'] : array();
                             echo date('d.m.Y H:i:s', (int) $cleanupInfo['time']);
                             echo ' <span style="color:#777">(removed: '
-                               . (int) ($r['reports'] ?? 0) . ' reports, '
-                               . (int) ($r['chat'] ?? 0) . ' chat, '
-                               . (int) ($r['messages'] ?? 0) . ' messages)</span>';
+                               . (int) ($r['reports'] ?? 0) . ' ' . ADM_UI_REPORTS . ', '
+                               . (int) ($r['chat'] ?? 0) . ' ' . ADM_UI_CHAT . ', '
+                               . (int) ($r['messages'] ?? 0) . ' ' . ADM_UI_MESSAGES . ')</span>';
                         } else {
-                            echo "<span class='badge blue'>Not run yet</span>";
+                            echo "<span class='badge blue'>" . ADM_UI_NOT_RUN . "</span>";
                         }
                         ?>
                         <span class="hint"><?php echo ADM_RUNS_FROM_AUTOMATION_ONCE_PER_HOUR_ROWS_ARE; ?></span></td>

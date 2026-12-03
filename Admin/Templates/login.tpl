@@ -185,7 +185,7 @@ body > img[src*="Travian"], img[src*="admin.gif"]{display:none !important}
   if(found || document.body.innerText.includes('Error')){
     const holder = document.getElementById('tz-error-holder');
     if(holder){
-      holder.innerHTML = '<div class="login-error"><div><strong>Login failed</strong> – Invalid username or password</div></div>';
+      holder.innerHTML = '<div class="login-error"><div><strong><?= ADM_UI_LOGIN_FAILED ?></strong> – Invalid username or password</div></div>';
     }
   }
 })();

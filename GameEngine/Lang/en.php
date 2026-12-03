@@ -4,6 +4,42 @@ if (!function_exists('tz_def')) {
     function tz_def($k, $v) { if (!defined($k)) { define($k, $v); } }
 }
 
+// Administration interface
+tz_def('ADM_UI_ACTIVE', 'Enabled');
+tz_def('ADM_UI_INACTIVE', 'Disabled');
+tz_def('ADM_UI_CRON', 'Cron job');
+tz_def('ADM_UI_FALLBACK', 'Page loads (fallback)');
+tz_def('ADM_UI_NEVER', 'Never');
+tz_def('ADM_UI_NOT_RUN', 'Not run yet');
+tz_def('ADM_UI_ONCE', 'Single tick');
+tz_def('ADM_UI_NO_LIMIT', 'Limit mailbox disabled');
+tz_def('ADM_UI_HOURS', ' hours');
+tz_def('ADM_UI_DAYS', ' days');
+tz_def('ADM_UI_AGO', 's ago');
+tz_def('ADM_UI_TICKS', ' ticks per invocation');
+tz_def('ADM_UI_HIDE', 'Hide');
+tz_def('ADM_UI_GEN', 'A key will be generated on save.');
+tz_def('ADM_UI_PANEL', 'Admin Panel');
+tz_def('ADM_UI_LOGGED', 'Signed in as');
+tz_def('ADM_UI_GUEST', 'Not logged in');
+tz_def('ADM_UI_ROLE_ADMIN', 'Administrator');
+tz_def('ADM_UI_ROLE_MH', 'Multihunter');
+tz_def('ADM_UI_ROLE_USER', 'User');
+tz_def('ADM_UI_WELCOME', 'Welcome to the %s control panel');
+tz_def('ADM_UI_SERVER_TIME', 'Server time');
+tz_def('ADM_UI_ACTIVE24', 'active in 24h');
+tz_def('ADM_UI_PER_PLAYER', 'Villages per player');
+tz_def('ADM_UI_PLUS_ACTIVE', 'with Plus active');
+tz_def('ADM_UI_UPTIME', 'Uptime');
+tz_def('ADM_UI_NOT_LAUNCHED', 'Not launched');
+tz_def('ADM_UI_LAUNCHED', 'Launched (%d)');
+tz_def('ADM_UI_LOGIN_FAILED', 'Login failed');
+tz_def('ADM_UI_REPORTS', 'Reports');
+tz_def('ADM_UI_CHAT', 'Chat');
+tz_def('ADM_UI_DELETED', 'Deleted messages');
+tz_def('ADM_UI_MESSAGES', 'messages');
+
+
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 //                                             TRAVIANZ                                             //
 //            Only for advanced users, do not edit if you dont know what are you doing!             //

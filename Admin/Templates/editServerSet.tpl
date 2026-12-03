@@ -215,8 +215,8 @@ function refresh(tz) {
                     <td class="b"><?php echo CONF_SERV_USRNM_SPECIAL ?> <em class="tooltip">?<span class="classic"><?php echo CONF_SERV_USRNM_SPECIAL_TOOLTIP ?></span></em></td>
                     <td>
                         <select name="usrnm_special">
-                            <option value="true" <?php if (!defined('USRNM_SPECIAL') || USRNM_SPECIAL) echo "selected"; ?>>True</option>
-                            <option value="false" <?php if (defined('USRNM_SPECIAL') && !USRNM_SPECIAL) echo "selected"; ?>>False</option>
+                            <option value="true" <?php if (!defined('USRNM_SPECIAL') || USRNM_SPECIAL) echo "selected"; ?>><?= ADM_TRUE ?></option>
+                            <option value="false" <?php if (defined('USRNM_SPECIAL') && !USRNM_SPECIAL) echo "selected"; ?>><?= ADM_FALSE ?></option>
                         </select>
                     </td>
                 </tr>
@@ -396,7 +396,7 @@ function refresh(tz) {
                     </td>
                 </tr>
                 <tr>
-                    <td class="b">Server graphic pack <em class="tooltip">?<span class="classic">The graphic pack every player sees by default. Packs are read from the gpack/ folder &mdash; a folder counts as a pack when it contains travian.css. Changing this switches the whole server's look.</span></em></td>
+                    <td class="b"><?= ADM_SERVER_GRAPHIC_PACK ?> <em class="tooltip">?<span class="classic"><?= ADM_SERVER_GRAPHIC_PACK_TIP ?></span></em></td>
                     <td>
                         <select name="gp_locate">
                         <?php

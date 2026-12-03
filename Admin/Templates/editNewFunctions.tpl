@@ -250,8 +250,8 @@ if($_SESSION['access'] < 9) die(ACCESS_DENIED_ADMIN);
                     </td>
                     <td>
                         <select name="alliance_bonuses">
-                            <option value="true" <?php if (defined('NEW_FUNCTIONS_ALLIANCE_BONUSES') && NEW_FUNCTIONS_ALLIANCE_BONUSES) echo "selected"; ?>>True</option>
-                            <option value="false" <?php if (!defined('NEW_FUNCTIONS_ALLIANCE_BONUSES') || !NEW_FUNCTIONS_ALLIANCE_BONUSES) echo "selected"; ?>>False</option>
+                            <option value="true" <?php if (defined('NEW_FUNCTIONS_ALLIANCE_BONUSES') && NEW_FUNCTIONS_ALLIANCE_BONUSES) echo "selected"; ?>><?= ADM_TRUE ?></option>
+                            <option value="false" <?php if (!defined('NEW_FUNCTIONS_ALLIANCE_BONUSES') || !NEW_FUNCTIONS_ALLIANCE_BONUSES) echo "selected"; ?>><?= ADM_FALSE ?></option>
                         </select>
                     </td>
                 </tr>
@@ -259,8 +259,8 @@ if($_SESSION['access'] < 9) die(ACCESS_DENIED_ADMIN);
                     <td class="b"><?php echo ADM_WW_IMAGE; ?><em class="tooltip">?<span class="classic"><?php echo ADM_WW_IMAGE_TIP; ?></span></em></td>
                     <td>
                         <select name="ww_image">
-                            <option value="true" <?php if (!defined('NEW_FUNCTION_WW_IMAGE') || NEW_FUNCTION_WW_IMAGE) echo "selected"; ?>>True</option>
-                            <option value="false" <?php if (defined('NEW_FUNCTION_WW_IMAGE') && !NEW_FUNCTION_WW_IMAGE) echo "selected"; ?>>False</option>
+                            <option value="true" <?php if (!defined('NEW_FUNCTION_WW_IMAGE') || NEW_FUNCTION_WW_IMAGE) echo "selected"; ?>><?= ADM_TRUE ?></option>
+                            <option value="false" <?php if (defined('NEW_FUNCTION_WW_IMAGE') && !NEW_FUNCTION_WW_IMAGE) echo "selected"; ?>><?= ADM_FALSE ?></option>
                         </select>
                     </td>
                 </tr>
@@ -270,8 +270,8 @@ if($_SESSION['access'] < 9) die(ACCESS_DENIED_ADMIN);
                     </td>
                     <td>
                         <select name="plus_statistics">
-                            <option value="true" <?php if (defined('NEW_FUNCTIONS_PLUS_STATISTICS') && NEW_FUNCTIONS_PLUS_STATISTICS) echo "selected"; ?>>True</option>
-                            <option value="false" <?php if (!defined('NEW_FUNCTIONS_PLUS_STATISTICS') || !NEW_FUNCTIONS_PLUS_STATISTICS) echo "selected"; ?>>False</option>
+                            <option value="true" <?php if (defined('NEW_FUNCTIONS_PLUS_STATISTICS') && NEW_FUNCTIONS_PLUS_STATISTICS) echo "selected"; ?>><?= ADM_TRUE ?></option>
+                            <option value="false" <?php if (!defined('NEW_FUNCTIONS_PLUS_STATISTICS') || !NEW_FUNCTIONS_PLUS_STATISTICS) echo "selected"; ?>><?= ADM_FALSE ?></option>
                         </select>
                     </td>
                 </tr>

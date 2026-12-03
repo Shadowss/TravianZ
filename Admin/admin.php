@@ -151,7 +151,7 @@ function admin_get_user_by_id(int $uid): ?array
 $rawPage = isset($_GET['p']) ? trim((string)$_GET['p']) : '';
 $page    = admin_validated_page($rawPage);
 
-$subpage               = 'Login';
+$subpage               = $funct->CheckLogin() ? ADMIN_CONTROL_PANEL_HOME : LOGIN;
 $not_include_mootools_js = false;
 
 if ($page !== '') {
@@ -635,7 +635,7 @@ if (!headers_sent()) {
 <html>
     <head>
         <link rel="shortcut icon" href="favicon.ico"/>
-        <title>Admin Panel - <?php echo e($subpage); ?></title>
+        <title><?= ADM_UI_PANEL ?> - <?php echo e($subpage); ?></title>
         <link rel="stylesheet" type="text/css" href="../img/admin/admin.css">
         <link rel="stylesheet" type="text/css" href="../img/admin/acp.css">
         <link rel="stylesheet" type="text/css" href="../img/img.css">
@@ -787,7 +787,7 @@ body.app #menu li.sub ul li a:hover{color:#d97706!important}
             <div class="tz-brand">
                 <div class="tz-logo">TZ</div>
                 <div>
-                    <h1>TravianZ <span>Admin Panel</span></h1>
+                    <h1>TravianZ <span><?= ADM_UI_PANEL ?></span></h1>
                     <span class="tz-sub"><?php echo e($subpage); ?> • v14.06.2026</span>
                 </div>
             </div>
@@ -796,13 +796,13 @@ body.app #menu li.sub ul li a:hover{color:#d97706!important}
                     <?php
                         $adminName   = $database->getUserField($_SESSION['id'], 'username', 0);
                         $adminAccess = $database->getUserField($_SESSION['id'], 'access', 0);
-                        $rank        = $adminAccess == 9 ? 'Admin' : ($adminAccess == 8 ? 'MH' : 'User');
+                        $rank        = $adminAccess == 9 ? ADM_UI_ROLE_ADMIN : ($adminAccess == 8 ? ADM_UI_ROLE_MH : ADM_UI_ROLE_USER);
                     ?>
-                    Logged: <b><?php echo e($adminName); ?></b>
+                    <?= ADM_UI_LOGGED ?> <b><?php echo e($adminName); ?></b>
                     <span style="color:#999;font-size:11px">(<?php echo e($rank); ?>)</span>
                     <a href="?action=logout" class="tz-logout"><?php echo ADMIN_LOGOUT; ?></a>
                 <?php } else { ?>
-                    Not Logged in
+                    <?= ADM_UI_GUEST ?>
                 <?php } ?>
             </div>
         </div>
