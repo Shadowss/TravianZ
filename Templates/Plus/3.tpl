@@ -134,18 +134,18 @@ $plusBonuses = array(
 
 $plusIsBanned  = (defined('BANNED') && $session->access == BANNED);
 $plusDuration  = (PLUS_PRODUCTION >= 86400)
-    ? (PLUS_PRODUCTION / 86400) . ' Days'
-    : (PLUS_PRODUCTION / 3600) . ' Hours';
+    ? (PLUS_PRODUCTION / 86400) . ' '.DAYS
+    : (PLUS_PRODUCTION / 3600) . ' '.HOURS;
 
 if ((int) $golds['gold'] === 0) {
-    echo "<p>You currently don't own gold.</p>";
+    echo "<p>".NO_GOLD.".</p>";
 } else {
     echo '<p>' . CURRENT_HAVE . ' <b>' . (int) $golds['gold'] . '</b> ' . GOLD . '</p>';
 }
 ?>
 <table class="plusFunctions" cellpadding="1" cellspacing="1">
     <thead>
-        <tr><th colspan="5">Plus function</th></tr>
+        <tr><th colspan="5"><?php echo PLUS_FUNC; ?></th></tr>
         <tr>
             <td></td>
             <td><?php echo DESCRIPTION; ?></td>
@@ -164,9 +164,9 @@ if ((int) $golds['gold'] === 0) {
                 <?php echo ACCOUNT; ?><br />
                 <span class="run"><?php
                     if ($plusJustExpired) {
-                        echo 'Your PLUS advantage has ended.<br>';
+                        echo PLUS_END.'<br>';
                     } elseif ((int) $golds['plus'] === 0) {
-                        echo 'get PLUS<br>';
+                        echo GET_PLUS.'<br>';
                     } else {
                         echo "<font color='#B3B3B3' size='1'>"
                            . formatRemainingTime($golds['plus'], $date2) . '</font>';
@@ -174,7 +174,7 @@ if ((int) $golds['gold'] === 0) {
                 ?></span>
             </td>
             <td class="dur"><?php
-                echo (PLUS_TIME >= 86400) ? (PLUS_TIME / 86400) . ' Days' : (PLUS_TIME / 3600) . ' Hours';
+                echo (PLUS_TIME >= 86400) ? (PLUS_TIME / 86400) . ' '.DAYS : (PLUS_TIME / 3600) . ' '.HOURS;
             ?></td>
             <td class="cost"><img src="img/x.gif" class="gold" />10</td>
             <td class="act"><?php

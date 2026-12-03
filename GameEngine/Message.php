@@ -783,7 +783,12 @@ class Message
 		 */
 		global $bid40, $bid15;
 
-    $welcomemsg = file_get_contents("GameEngine/Admin/welcome.tpl");
+    // 多语言欢迎邮件：按 LANG 选模板，缺文件回退英文原版
+    $welcomeTpl = "GameEngine/Admin/welcome." . LANG . ".tpl";
+    if (!file_exists($welcomeTpl)) {
+        $welcomeTpl = "GameEngine/Admin/welcome.tpl";
+    }
+    $welcomemsg = file_get_contents($welcomeTpl);
 
     /*
      * ================================================================

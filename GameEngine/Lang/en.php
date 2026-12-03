@@ -4443,3 +4443,123 @@ tz_def('GCHAT_ERROR_GENERIC', 'Something went wrong.');
 tz_def('GCHAT_SHARE_REPORT',    'Share to chat');
 tz_def('GCHAT_SHARE_REPORT_OK', 'Shared to chat!');
 tz_def('GCHAT_REPORT_FALLBACK', 'Battle report');
+
+// GC/PKG keys (Gold Club detail + gold shop) - 2026-12-03
+tz_def('BUY', 'buy');
+tz_def('GC_FREE', 'Free Gold club features:');
+tz_def('GC_FREE_1', 'Raid list');
+tz_def('GC_FREE_2', 'Raid statistics');
+tz_def('GC_FREE_3', 'Let merchants go thrice');
+tz_def('GC_FREE_4', 'Search for 9 and 15 croppers including oases');
+tz_def('GC_INTRO', 'You will only be charged once for entry into Gold club. Afterwards you have access to various exclusive features. Some of the exclusive features are free, others cost a defined amount of gold per use.');
+tz_def('GC_PAID', 'Priced Gold club features:');
+tz_def('GC_PAID_1', 'Assign master builder up to 3 construction orders');
+tz_def('GC_PAID_2', 'Automated trade routes between your own villages');
+tz_def('GC_PAID_3', 'Hide troops from attacks in the forest');
+tz_def('GC_PAID_3N', '(only possible if in the last <strong>10</strong> seconds no troops came home)');
+tz_def('GOLD_UNIT', 'Gold');
+tz_def('PKG_LABEL', 'Package');
+
+// PF/GF keys (Plus advantages page) - 2026-12-03
+tz_def('GF_01', 'Production bonus for lumber');
+tz_def('GF_01_T', 'With this Gold advantage all your villages\' lumber production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+tz_def('GF_02', 'Production bonus for clay');
+tz_def('GF_02_T', 'With this Gold advantage all your villages\' clay production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+tz_def('GF_03', 'Production bonus for iron');
+tz_def('GF_03_T', 'With this Gold advantage all your villages\' iron production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+tz_def('GF_04', 'Production bonus for crop');
+tz_def('GF_04_T', 'With this Gold advantage all your villages\' crop production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+tz_def('GF_05', 'Complete construction orders & research immediately.');
+tz_def('GF_05_T', 'In the current village all construction orders and research in the academy as well as the blacksmith and armoury will be completed immediately.<br><br>However, the <i>buildings</i> Residence and Palace and <i>\'.VILLAGES.\'</i> with a wonder of the world inside them are excluded.');
+tz_def('GF_06', 'NPC Merchant');
+tz_def('GF_06_T', 'The NPC Merchant will exchange any desired amount of resources in a village with other resources at a ratio of 1:1.');
+tz_def('PF_01', 'Waiting loop for constructions');
+tz_def('PF_01_T', 'The waiting loop enables you to give your builders another order to raise or extend a second building. After completing their first task and a short break (60s), they will start to take care of this second job.');
+tz_def('PF_02', 'Larger map');
+tz_def('PF_02_T', 'You can enlarge the map to get a better overview. Instead of 7x7 fields you can have a map of 13x13 fields. Other alliances which are allied or have a non-aggression pact (NAP) with you are shown in special colours.');
+tz_def('PF_03', 'Archive function for reports and messages');
+tz_def('PF_03_T', 'Important reports and messages can be archived and thereby be looked up faster. Additionally, you can choose several messages or reports and archive or delete them at once.');
+tz_def('PF_04', 'Sorting function for reports and messages');
+tz_def('PF_04_T', 'By clicking the table heading "Sent" you can reverse the sorting of reports and messages. If you get many messages a day and need to look up older ones you are able to do so very fast with this function. It can also be used in the archives.');
+tz_def('PF_05', 'Sorting for the marketplace');
+tz_def('PF_05_T', 'To use the marketplace more efficiently, you can filter the offers for certain resources only. Additionally you can use a ratio filter to only see 1:1 offers.');
+tz_def('PF_06', 'Auto-completion');
+tz_def('PF_06_T', 'By using the auto-completion you can easily "write" a whole village name by using very few figures. Depending on your preferences you can use this function in any combination for own villages, villages of alliance members or villages of your surroundings.');
+tz_def('PF_07', 'Report filter');
+tz_def('PF_07_T', 'Thanks to the report filter unwanted reports concerning marketplace transactions are a problem of the past. Depending on your personal preferences you can easily switch off reports concerning trades from/to other villages or between your own villages.');
+tz_def('PF_08', 'Freely definable direct links');
+tz_def('PF_08_T', 'Thanks to these links, you can reach every page you want with just one click. Just create a link to every destination you want and get directly to your alliance\'s overview, to your barracks or to the tempting 1:1 biddings at the marketplace.');
+tz_def('PF_09', 'Graphical statistics');
+tz_def('PF_09_T', 'These statistics show you the chronological development of your account, e.g. the ranking, your army\'s strength or your population\'s development.');
+tz_def('PF_10', 'Central account overview');
+tz_def('PF_10_T', 'Anyone who reigns over several villages might easily miss something going on within his realm: where are those troops I built, are all my workers at work or are some of them lazy, do I lose resources because one of my warehouses isn\'t big enough? Just take a look at your central village overview and you can check out all your villages at once.');
+tz_def('PF_11', 'Notepad');
+tz_def('PF_11_T', 'Paper and pencil aren\'t always at hand. In order to make you don\'t forget important things or if you simply want to make a few notes, use your notebook.');
+
+// STMT keys (account statement page) - 2026-12-03
+tz_def('STMT_ACTION', 'Action');
+tz_def('STMT_BALANCE', 'Current balance:');
+tz_def('STMT_BALANCE_COL', 'Balance');
+tz_def('STMT_BAL_NEW', 'Account Balance (new)');
+tz_def('STMT_BAL_OLD', 'Account Balance (old)');
+tz_def('STMT_BILLING', 'our billing address');
+tz_def('STMT_CURRENT', 'Here you can see your current account statement.');
+tz_def('STMT_DATE', 'Date');
+tz_def('STMT_DATE_TIME', 'Date & Time');
+tz_def('STMT_DESC', 'Description');
+tz_def('STMT_DETAILS', 'Details');
+tz_def('STMT_F_ALL', 'All');
+tz_def('STMT_F_GIFT', 'Gifts');
+tz_def('STMT_F_IN', 'Incoming');
+tz_def('STMT_F_OUT', 'Outgoing');
+tz_def('STMT_GOLD', 'Gold');
+tz_def('STMT_GOLD_HISTORY', 'Gold history');
+tz_def('STMT_MAIL', 'Please mail your username, package, order time and email used to ');
+tz_def('STMT_NO_TX', 'No transactions yet.');
+tz_def('STMT_PACKAGE', 'Package');
+tz_def('STMT_PAGE', 'Page ');
+tz_def('STMT_PAGE_OF', ' / ');
+tz_def('STMT_RECEIVED', 'Total received:');
+tz_def('STMT_RECORD_DESC', 'Below you see the entry record. Out of it, you can observe your old as well as your new account balance.');
+tz_def('STMT_RECORD_OF', 'Record of ');
+tz_def('STMT_SPENT', 'Total spent:');
+tz_def('STMT_THANKS', 'Thank you for your purchase here at ');
+tz_def('STMT_TITLE', 'Account transactions');
+tz_def('STMT_VERIFY', 'Please verify the information.<br>It will let us know if the data is incorrect.');
+tz_def('STMT_VILLAGE', 'Village');
+
+// STMT_PAGE_END
+tz_def('STMT_PAGE_END', '');
+
+// PLUS popup keys (manual 60-68) - 2026-12-03
+tz_def('GOLD_ADV_PREFIX', 'With this Gold advantage all your villages&#39; ');
+tz_def('NOT_IN_GOLD_CLUB', 'This feature is NOT included in the gold club!');
+tz_def('PLUS_ACCOUNT_INTRO', 'The plus account offers you the following improvements:');
+tz_def('PLUS_ACCOUNT_TITLE', 'Plus account');
+tz_def('PROD_BONUS_SUFFIX', 'production will be increased by 25%.<br><br>The bonus will not be added to the single resource fields but to the sum of the production.');
+
+// GET_PLUS
+tz_def('GET_PLUS', 'get PLUS');
+
+// ACT/DET keys (gold ledger) - 2026-12-03
+tz_def('ACT_ADMIN_ADD', 'Admin added Gold');
+tz_def('ACT_ADMIN_GIFT', 'Admin Gift');
+tz_def('ACT_ADMIN_GIFT_ALL', 'Admin Gift (All)');
+tz_def('ACT_EXTEND_ROUTE', 'Extend trade route');
+tz_def('ACT_FINISH_ALL', 'Finish all constructions');
+tz_def('ACT_GOLD_CLUB', 'Use 100 gold for Gold Club');
+tz_def('ACT_NPC', 'NPC merchant');
+tz_def('ACT_PROD_CLAY', 'Use 5 gold for +25% Clay');
+tz_def('ACT_PROD_CROP', 'Use 5 gold for +25% Crop');
+tz_def('ACT_PROD_IRON', 'Use 5 gold for +25% Iron');
+tz_def('ACT_PROD_LUMBER', 'Use 5 gold for +25% Lumber');
+tz_def('ACT_REG_BONUS', 'Registration bonus Gold');
+tz_def('ACT_TRIPLE_DONATE', 'Alliance bonus triple donation');
+tz_def('DET_FINISH', 'Finish construction and research with gold');
+tz_def('DET_GOLD_CLUB', 'Gold Club activated');
+tz_def('DET_MASS_GIFT', 'Mass gift by ');
+tz_def('DET_PROD_CLAY', '+25% Production: Clay');
+tz_def('DET_PROD_CROP', '+25% Production: Crop');
+tz_def('DET_PROD_IRON', '+25% Production: Iron');
+tz_def('DET_PROD_LUMBER', '+25% Production: Lumber');
+tz_def('DET_REG_BONUS', 'Registration bonus');
