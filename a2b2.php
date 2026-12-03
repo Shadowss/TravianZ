@@ -97,27 +97,27 @@ if (isset($packages[$amount]) && $amount > 0) {
         <?php include("Templates/menu.tpl"); ?>
         <?php include("Templates/Plus/pmenu.tpl"); ?>
 
-        <h1>Account transactions</h1>
+        <h1><?php echo STMT_TITLE; ?></h1>
         
         <div id="products">
             <?php if ($transactionProcessed) { ?>
-                <p>Thank you for your purchase here at <?php echo SERVER_NAME; ?>.</p>
-                <p>Below you see the entry record. Out of it, you can observe your old as well as your new account balance.</p>
+                <p><?php echo STMT_THANKS; ?><?php echo SERVER_NAME; ?>。</p>
+                <p><?php echo STMT_RECORD_DESC; ?></p>
                 
                 <table class="plusFunctions" cellpadding="1" cellspacing="1">
                 <thead>
-                <tr><th colspan="5" height="20">Record of <?php echo date('d.m.Y'); ?></th></tr>
+                <tr><th colspan="5" height="20"><?php echo STMT_RECORD_OF; ?><?php echo date('d.m.Y'); ?></th></tr>
                 <tr>
-                    <td align="center">Description</td>
+                    <td align="center"><?php echo STMT_DESC; ?></td>
                     <td align="center"><img src="img/x.gif" class="gold" alt="Gold" title="Gold" /></td>
-                    <td align="center">Action</td>
+                    <td align="center"><?php echo STMT_ACTION; ?></td>
                     <td align="center"><img src="img/x.gif" class="gold" alt="Gold" title="Gold" /></td>
-                    <td align="center">Date</td>
+                    <td align="center"><?php echo STMT_DATE; ?></td>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
-                    <td class="desc"><b>&nbsp;&nbsp;Account Balance (old)</b></td>
+                    <td class="desc"><b>&nbsp;&nbsp;<?php echo STMT_BAL_OLD; ?></b></td>
                     <td class="desc"><div style="text-align:center"><?php echo $oldBalance; ?></div></td>
                     <td class="desc"><div style="text-align:center">&nbsp;</div></td>
                     <td class="desc"><div style="text-align:center">&nbsp;</div></td>
@@ -126,12 +126,12 @@ if (isset($packages[$amount]) && $amount > 0) {
                 <tr>
                     <td class="desc"><div style="text-align:center">&nbsp;</div></td>
                     <td class="desc"><div style="text-align:center">&nbsp;</div></td>
-                    <td class="desc"><div style="text-align:center"><b><font color="#71D000">Package</font></b></div></td>
-                    <td class="desc"><div style="text-align:center"><?php echo $goldAdded; ?> Gold</div></td>
+                    <td class="desc"><div style="text-align:center"><b><font color="#71D000"><?php echo STMT_PACKAGE; ?></font></b></div></td>
+                    <td class="desc"><div style="text-align:center"><?php echo $goldAdded; ?> <?php echo STMT_GOLD; ?></div></td>
                     <td class="act"><div style="text-align:center">&nbsp;</div></td>
                 </tr>
                 <tr>
-                    <td class="desc"><b>&nbsp;&nbsp;Account Balance (new)</b></td>
+                    <td class="desc"><b>&nbsp;&nbsp;<?php echo STMT_BAL_NEW; ?></b></td>
                     <td class="desc"><div style="text-align:center">&nbsp;</div></td>
                     <td class="desc"><div style="text-align:center">&nbsp;</div></td>
                     <td class="desc"><div style="text-align:center"><?php echo $newBalance; ?></div></td>
@@ -140,9 +140,9 @@ if (isset($packages[$amount]) && $amount > 0) {
                 </tbody>
                 </table>
 
-                <p>Please verify the information.<br>It will let us know if the data is incorrect.</p>
-                <p>Please mail your username, package, order time and email used to 
-                <a href="mailto:<?php echo defined('PAYPAL_EMAIL') ? PAYPAL_EMAIL : 'novgorodschi@icloud.com'; ?>">our billing address</a>.</p>
+                <p><?php echo STMT_VERIFY; ?></p>
+                <p><?php echo STMT_MAIL; ?>
+                <a href="mailto:<?php echo defined('PAYPAL_EMAIL') ? PAYPAL_EMAIL : 'novgorodschi@icloud.com'; ?>"><?php echo STMT_BILLING; ?></a>。</p>
 
             <?php } else { 
                 // --- ISTORIC NORMAL CU FILTRU ---
@@ -173,32 +173,32 @@ if (isset($packages[$amount]) && $amount > 0) {
                 $totalRows = (int)mysqli_fetch_assoc($countRes)['c'];
                 $totalPages = max(1, ceil($totalRows / $perPage));
             ?>
-                <p>Here you can see your current account statement.</p>
-                <p>Current balance: <img src="img/x.gif" class="gold" alt="Gold" /> <b><?php echo (int)$golds['gold']; ?></b>
-                &nbsp; | &nbsp; Total received: <b style="color:#71D000;">+<?php echo $received; ?></b>
-                &nbsp; | &nbsp; Total spent: <b style="color:#FF6F0F;">-<?php echo $spent; ?></b></p>
+                <p><?php echo STMT_CURRENT; ?></p>
+                <p><?php echo STMT_BALANCE; ?> <img src="img/x.gif" class="gold" alt="Gold" /> <b><?php echo (int)$golds['gold']; ?></b>
+                &nbsp; | &nbsp; <?php echo STMT_RECEIVED; ?> <b style="color:#71D000;">+<?php echo $received; ?></b>
+                &nbsp; | &nbsp; <?php echo STMT_SPENT; ?> <b style="color:#FF6F0F;">-<?php echo $spent; ?></b></p>
 
                 <!-- BARA CU ICONITE -->
                 <div style="background:#f0f0f0; border:1px solid #d0d0d0; padding:6px 8px; margin:10px 0; border-radius:3px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;">
                     <div style="display:flex; gap:10px; align-items:center;">
                         <a href="a2b2.php?f=all" style="text-decoration:none; padding:3px 8px; <?php if($f=='all') echo 'background:#fff; border:1px solid #aaa; border-radius:3px; font-weight:bold;'; ?>">
-                            <img src="img/x.gif" class="gold" style="vertical-align:-2px;"> All
+                            <img src="img/x.gif" class="gold" style="vertical-align:-2px;"> <?php echo STMT_F_ALL; ?>
                         </a>
                         <a href="a2b2.php?f=in" style="text-decoration:none; padding:3px 8px; color:#228B22; <?php if($f=='in') echo 'background:#fff; border:1px solid #aaa; border-radius:3px; font-weight:bold;'; ?>">
-                            <b style="font-size:15px;">+</b> Incoming
+                            <b style="font-size:15px;">+</b> <?php echo STMT_F_IN; ?>
                         </a>
                         <a href="a2b2.php?f=out" style="text-decoration:none; padding:3px 8px; color:#D00000; <?php if($f=='out') echo 'background:#fff; border:1px solid #aaa; border-radius:3px; font-weight:bold;'; ?>">
-                            <b style="font-size:15px;">−</b> Outgoing
+                            <b style="font-size:15px;">−</b> <?php echo STMT_F_OUT; ?>
                         </a>
                         <a href="a2b2.php?f=gift" style="text-decoration:none; padding:3px 8px; color:#0066cc; <?php if($f=='gift') echo 'background:#fff; border:1px solid #aaa; border-radius:3px; font-weight:bold;'; ?>">
-                            🎁 Gifts
+                            🎁 <?php echo STMT_F_GIFT; ?>
                         </a>
                     </div>
                     <div>
                         <form method="get" style="margin:0;">
                             <input type="hidden" name="f" value="<?php echo htmlspecialchars($f); ?>">
                             <select name="p" onchange="this.form.submit()" style="font-size:11px; padding:2px;">
-                                <?php for($i=1;$i<=$totalPages;$i++){ echo '<option value="'.$i.'"'.($i==$page?' selected':'').'>Page '.$i.' / '.$totalPages.'</option>'; } ?>
+                                <?php for($i=1;$i<=$totalPages;$i++){ echo '<option value="'.$i.'"'.($i==$page?' selected':'').'>'.STMT_PAGE.$i.STMT_PAGE_OF.$totalPages.STMT_PAGE_END.'</option>'; } ?>
                             </select>
                         </form>
                     </div>
@@ -206,14 +206,14 @@ if (isset($packages[$amount]) && $amount > 0) {
 
                 <table class="plusFunctions" cellpadding="1" cellspacing="1">
                 <thead>
-                <tr><th colspan="6" height="20">Gold history (<?php echo $totalRows; ?>)</th></tr>
+                <tr><th colspan="6" height="20"><?php echo STMT_GOLD_HISTORY; ?> (<?php echo $totalRows; ?>)</th></tr>
                 <tr>
-                    <td align="center">Date & Time</td>
-                    <td align="center">Village</td>
-                    <td align="center">Action</td>
-                    <td align="center">Details</td>
+                    <td align="center"><?php echo STMT_DATE_TIME; ?></td>
+                    <td align="center"><?php echo STMT_VILLAGE; ?></td>
+                    <td align="center"><?php echo STMT_ACTION; ?></td>
+                    <td align="center"><?php echo STMT_DETAILS; ?></td>
                     <td align="center"><img src="img/x.gif" class="gold" alt="Gold" /></td>
-                    <td align="center">Balance</td>
+                    <td align="center"><?php echo STMT_BALANCE_COL; ?></td>
                 </tr>
                 </thead>
                 <tbody>
@@ -240,12 +240,39 @@ if (isset($packages[$amount]) && $amount > 0) {
                     while($r = mysqli_fetch_assoc($q)){
                         $date = date('d.m.Y H:i:s', $r['time']);
                         $villageName = !empty($r['vname']) ? htmlspecialchars($r['vname'], ENT_QUOTES, 'UTF-8') : '-';
-                        $action = htmlspecialchars($r['action'], ENT_QUOTES, 'UTF-8');
-                        $details = htmlspecialchars(($r['details'] ?? ''), ENT_QUOTES, 'UTF-8');
+                        $rawAction   = (string)$r['action'];
+                        $rawDetails  = (string)($r['details'] ?? '');
                         $gold = (int)$r['gold'];
 
-                        if(stripos($details,'Mass gift')!==false){ $action='Admin Gift (All)'; $details=str_replace('Mass gift by ','by ',$details); }
-                        elseif(stripos($details,'gift by')!==false){ $action='Admin Gift'; }
+                        // 全员赠送是动态详情，先归类再拼接
+                        $massGiftRest = null;
+                        if(stripos($rawDetails,'Mass gift')!==false){
+                            $rawAction='Admin Gift (All)';
+                            $massGiftRest = preg_replace('/^Mass gift by\s*/i','',$rawDetails);
+                        }
+                        elseif(stripos($rawDetails,'gift by')!==false){
+                            $rawAction='Admin Gift';
+                        }
+
+                        // DB 里存的是英文常量，输出时查表翻译（未收录则原样输出）
+                        $ACT_MAP = array('Use 5 gold for +25% Lumber'=>'ACT_PROD_LUMBER','Use 5 gold for +25% Clay'=>'ACT_PROD_CLAY','Use 5 gold for +25% Iron'=>'ACT_PROD_IRON','Use 5 gold for +25% Crop'=>'ACT_PROD_CROP','Use 100 gold for Gold Club'=>'ACT_GOLD_CLUB','Finish all constructions'=>'ACT_FINISH_ALL','Registration bonus Gold'=>'ACT_REG_BONUS','Registration bonus'=>'ACT_REG_BONUS','Admin added Gold'=>'ACT_ADMIN_ADD','Admin Gift'=>'ACT_ADMIN_GIFT','Admin Gift (All)'=>'ACT_ADMIN_GIFT_ALL','Alliance bonus triple donation'=>'ACT_TRIPLE_DONATE','NPC merchant'=>'ACT_NPC','Extend trade route'=>'ACT_EXTEND_ROUTE');
+                        $DET_MAP = array('+25% Production: Lumber'=>'DET_PROD_LUMBER','+25% Production: Clay'=>'DET_PROD_CLAY','+25% Production: Iron'=>'DET_PROD_IRON','+25% Production: Crop'=>'DET_PROD_CROP','Gold Club activated'=>'DET_GOLD_CLUB','Finish construction and research with gold'=>'DET_FINISH','Registration bonus'=>'DET_REG_BONUS');
+
+                        $aKey = isset($ACT_MAP[$rawAction]) ? $ACT_MAP[$rawAction] : null;
+                        $action = ($aKey !== null && defined($aKey))
+                            ? constant($aKey)
+                            : htmlspecialchars($rawAction, ENT_QUOTES, 'UTF-8');
+
+                        if ($massGiftRest !== null) {
+                            $dKey = 'DET_MASS_GIFT';
+                            $details = (defined($dKey) ? constant($dKey) : 'Mass gift by ')
+                                     . $massGiftRest;
+                        } else {
+                            $dKey = isset($DET_MAP[$rawDetails]) ? $DET_MAP[$rawDetails] : null;
+                            $details = ($dKey !== null && defined($dKey))
+                                ? constant($dKey)
+                                : htmlspecialchars($rawDetails, ENT_QUOTES, 'UTF-8');
+                        }
 
                         $color = $gold < 0 ? '#FF6F0F' : '#71D000';
                         $sign = $gold > 0 ? '+' : '';
@@ -261,13 +288,13 @@ if (isset($packages[$amount]) && $amount > 0) {
                         $balance -= $gold;
                     }
                 } else {
-                    echo '<tr><td colspan="6" class="desc"><div style="text-align:center;padding:8px;">No transactions yet.</div></td></tr>';
+                    echo '<tr><td colspan="6" class="desc"><div style="text-align:center;padding:8px;"><?php echo STMT_NO_TX; ?></div></td></tr>';
                 }
                 ?>
                 </tbody>
                 </table>
 
-                <p>Please verify the information.<br>It will let us know if the data is incorrect.</p>
+                <p><?php echo STMT_VERIFY; ?></p>
                 <p>Please mail your username, package, order time and email used to 
                 <a href="mailto:<?php echo defined('PAYPAL_EMAIL') ? PAYPAL_EMAIL : 'cata7007@gmail.com'; ?>">our billing address</a>.</p>
             <?php } ?>

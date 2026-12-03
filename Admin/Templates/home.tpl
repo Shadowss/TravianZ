@@ -35,23 +35,23 @@ $startTime = $database->query("SELECT MIN(timestamp) as t FROM ".TB_PREFIX."user
 $serverStart = $startTime ? date('d.m.Y H:i', $startTime) : 'Unknown';
 
 $natarsVillages = $database->query("SELECT COUNT(*) as c FROM ".TB_PREFIX."vdata WHERE owner=3")->fetch_assoc()['c'];
-$natarsStatus = $natarsVillages > 0 ? "Launched ($natarsVillages villages)" : "Not launched";
+$natarsStatus = $natarsVillages > 0 ? sprintf(ADM_UI_LAUNCHED,$natarsVillages) : ADM_UI_NOT_LAUNCHED;
 
 $arteCount = 0; $arteDate = null;
 if($database->dblink->query("SHOW TABLES LIKE '".TB_PREFIX."artefacts'")->num_rows){
     $a = $database->query("SELECT COUNT(*) as c, MIN(conquered) as d FROM ".TB_PREFIX."artefacts")->fetch_assoc();
     $arteCount = $a['c']; $arteDate = $a['d'];
 }
-$arteStatus = $arteCount > 0 ? "Launched ($arteCount) - ".date('d.m.Y',$arteDate) : "Not launched";
+$arteStatus = $arteCount > 0 ? sprintf(ADM_UI_LAUNCHED,$arteCount)." - ".date('d.m.Y',$arteDate) : ADM_UI_NOT_LAUNCHED;
 
 $plans = 0; $plansDate = null;
 if($database->dblink->query("SHOW TABLES LIKE '".TB_PREFIX."artefacts'")->num_rows){
     $p = $database->query("SELECT COUNT(*) as c, MIN(conquered) as d FROM ".TB_PREFIX."artefacts WHERE type=11")->fetch_assoc();
     $plans = $p['c']; $plansDate = $p['d'];
 }
-$plansStatus = $plans > 0 ? "Launched ($plans) - ".($plansDate ? date('d.m.Y',$plansDate) : '') : "Not launched";
+$plansStatus = $plans > 0 ? sprintf(ADM_UI_LAUNCHED,$plans)." - ".($plansDate ? date('d.m.Y',$plansDate) : '') : ADM_UI_NOT_LAUNCHED;
 
-$role = $_SESSION['access'] == ADMIN ? 'Administrator' : 'MultiHunter';
+$role = $_SESSION['access'] == ADMIN ? ADM_UI_ROLE_ADMIN : ADM_UI_ROLE_MH;
 ?>
 <style>
 /* === HOME.TPL — dark dashboard === */
@@ -114,19 +114,19 @@ $role = $_SESSION['access'] == ADMIN ? 'Administrator' : 'MultiHunter';
 
 <div class="dashboard">
   <div class="dash-head">
-    <h1>WELCOME TO <?php echo strtoupper($role); ?> CONTROL PANEL</h1>
-    <div class="sub"><?php echo ADM_HELLO; ?><b><?php echo $_SESSION['admin_username']; ?></b> — <?php echo date('d.m.Y H:i'); ?> Server Time</div>
+    <h1><?= sprintf(ADM_UI_WELCOME, $role) ?></h1>
+    <div class="sub"><?php echo ADM_HELLO; ?><b><?php echo $_SESSION['admin_username']; ?></b> — <?php echo date('d.m.Y H:i'); ?> <?= ADM_UI_SERVER_TIME ?></div>
   </div>
   <!-- TOATE CARDURILE ORIGINALE -->
   <div class="cards">
-    <div class="card blue"><h3><?php echo ADM_TOTAL_PLAYERS; ?></h3><div class="val"><?php echo number_format($totalUsers); ?></div><div class="subv">+ <?php echo $active24h; ?> active 24h</div></div>
+    <div class="card blue"><h3><?php echo ADM_TOTAL_PLAYERS; ?></h3><div class="val"><?php echo number_format($totalUsers); ?></div><div class="subv">+ <?php echo $active24h; ?> <?= ADM_UI_ACTIVE24 ?></div></div>
     <div class="card green"><h3><?php echo ADM_ONLINE_NOW; ?></h3><div class="val"><?php echo $onlineNow; ?></div><div class="subv"><?php echo ADM_LAST_5_MIN; ?></div></div>
-    <div class="card"><h3><?php echo ADM_VILLAGES; ?></h3><div class="val"><?php echo number_format($totalVillages); ?></div><div class="subv">avg <?php echo $totalUsers ? round($totalVillages/$totalUsers,1) : 0; ?> / player</div></div>
-    <div class="card orange"><h3><?php echo ADM_GOLD_IN_GAME; ?></h3><div class="val"><?php echo number_format($totalGold); ?></div><div class="subv"><?php echo $activePlus; ?> with Plus active</div></div>
+    <div class="card"><h3><?php echo ADM_VILLAGES; ?></h3><div class="val"><?php echo number_format($totalVillages); ?></div><div class="subv"><?= ADM_UI_PER_PLAYER ?> <?php echo $totalUsers ? round($totalVillages/$totalUsers,1) : 0; ?></div></div>
+    <div class="card orange"><h3><?php echo ADM_GOLD_IN_GAME; ?></h3><div class="val"><?php echo number_format($totalGold); ?></div><div class="subv"><?php echo $activePlus; ?> <?= ADM_UI_PLUS_ACTIVE ?></div></div>
     <div class="card red"><h3><?php echo ADM_ACTIVE_BANS; ?></h3><div class="val"><?php echo $activeBans; ?></div><div class="subv"><a href="admin.php?p=ban"><?php echo ADM_MANAGE; ?></a></div></div>
     <div class="card"><h3><?php echo ADM_LAST_REGISTRATION; ?></h3><div class="val" style="font-size:15px !important"><a href="admin.php?p=player&uid=<?php echo $lastReg['id']; ?>" style="color:#2563eb !important"><?php echo htmlspecialchars($lastReg['username']); ?></a></div><div class="subv">ID #<?php echo $lastReg['id']; ?></div></div>
     <div class="card"><h3>PHP / MySQL</h3><div class="val" style="font-size:15px !important"><?php echo PHP_VERSION; ?></div><div class="subv"><?php echo $database->dblink->server_info; ?></div></div>
-    <div class="card"><h3><?php echo ADM_SERVER_CLOCK; ?></h3><div class="val" style="font-size:15px !important"><?php echo date('H:i:s'); ?></div><div class="subv">Uptime: <?php echo @exec('uptime -p') ?: 'n/a'; ?></div></div>
+    <div class="card"><h3><?php echo ADM_SERVER_CLOCK; ?></h3><div class="val" style="font-size:15px !important"><?php echo date('H:i:s'); ?></div><div class="subv"><?= ADM_UI_UPTIME ?> <?php echo @exec('uptime -p') ?: 'n/a'; ?></div></div>
   </div>
   <!-- TIMELINE NOU - IN PLUS -->
   <div class="panel">
@@ -136,7 +136,7 @@ $role = $_SESSION['access'] == ADMIN ? 'Administrator' : 'MultiHunter';
       <div><b><?php echo ADM_NATARS_C; ?></b><br><?php echo $natarsStatus; ?></div>
       <div><b><?php echo ADM_ARTEFACTS_C; ?></b><br><?php echo $arteStatus; ?></div>
       <div><b><?php echo ADM_WW_PLANS_C; ?></b><br><?php echo $plansStatus; ?></div>
-      <div><b><?php echo ADM_SERVER_AGE; ?></b><br><?php echo $startTime ? floor((time()-$startTime)/86400).' days' : '-'; ?></div>
+      <div><b><?php echo ADM_SERVER_AGE; ?></b><br><?php echo $startTime ? floor((time()-$startTime)/86400).ADM_UI_DAYS : '-'; ?></div>
       <div><b><?php echo ADM_NEXT_EVENT; ?></b><br>—</div>
     </div>
   </div>

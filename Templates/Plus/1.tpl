@@ -50,12 +50,12 @@ $payEmail = defined('PAYPAL_EMAIL') ? PAYPAL_EMAIL : 'novgorodschi@icloud.com';
 <div id="products">
 <?php foreach($packages as $p): ?>
     <table class="product lang_ltr lang_de" cellpadding="1" cellspacing="1">
-        <thead><tr><th>Package <?= $p['key'] ?></th></tr></thead>
+        <thead><tr><th><?= PKG_LABEL ?> <?= $p['key'] ?></th></tr></thead>
         <tbody>
-            <tr><td class="pic"><a href="plus1.php?id=<?= $p['id'] ?>"><img src="img/bezahlung/<?= $p['img'] ?>" style="width:99px;height:99px;" alt="Package <?= $p['key'] ?>" /></a></td></tr>
-            <tr><td><?= $p['gold'] ?>&nbsp;Gold</td></tr>
+            <tr><td class="pic"><a href="plus1.php?id=<?= $p['id'] ?>"><img src="img/bezahlung/<?= $p['img'] ?>" style="width:99px;height:99px;" alt="<?= PKG_LABEL ?> <?= $p['key'] ?>" /></a></td></tr>
+            <tr><td><?= $p['gold'] ?>&nbsp;<?= GOLD_UNIT ?></td></tr>
             <tr><td><?= $p['price'] ?>&nbsp;<?= $currency ?></td></tr>
-            <tr><td><a href="plus1.php?id=<?= $p['id'] ?>" onclick="if(this.dataset.c) return false; this.dataset.c=1;">&raquo; buy</a></td></tr>
+            <tr><td><a href="plus1.php?id=<?= $p['id'] ?>" onclick="if(this.dataset.c) return false; this.dataset.c=1;">&raquo; <?= BUY ?></a></td></tr>
         </tbody>
     </table>
 <?php endforeach; ?>
