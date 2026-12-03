@@ -1152,7 +1152,7 @@ tz_def('WHICH_OCCUPIED', '被俘获');
 tz_def('TRAINING_COMMENCE_TRAPPER', '陷阱机建造完成后才能制作陷阱。');
 tz_def('TRAPPER_DESC', '陷阱机通过隐藏的陷阱来保护你的村庄。被陷阱捕获的敌人将无力攻击你的村庄。');
 
-tz_def('HEROSMANSION', '英雄园');
+tz_def('HEROSMANSION', '英雄殿堂');
 tz_def('HERO_READY', '距离英雄就绪 ');
 tz_def('NAME_CHANGED', '英雄名称已更改');
 tz_def('NOT_UNITS', '不可用的单位');
@@ -1176,7 +1176,7 @@ tz_def('OR_LOWER', ' !');
 tz_def('YOUR_HERO_HAS', '你的英雄拥有 ');
 tz_def('OF_HIT_POINTS', '点生命值');
 tz_def('ERROR_NAME_SHORT', '错误: 名称太短');
-tz_def('HEROSMANSION_DESC', ' 在英雄园，你可以训练你的英雄。英雄园等级到达10、15和20时分别可以多攻占一片村庄附近的绿洲。');
+tz_def('HEROSMANSION_DESC', ' 在英雄殿堂，你可以训练你的英雄。英雄殿堂等级到达10、15和20时分别可以多攻占一片村庄附近的绿洲。');
 
 tz_def('GREATWAREHOUSE', '大仓库');
 tz_def('GREATWAREHOUSE_DESC', '木材、黏土和铁存放在仓库里。大仓库空间更大，而且比普通仓库更干燥、更安全。');
