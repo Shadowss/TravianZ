@@ -2087,6 +2087,7 @@ tz_def('TZ_PREVIEW', 'Preview');
 tz_def('TZ_PREVIEW_2', 'preview');
 tz_def('TZ_PROGRESS_OF_YOUR_INVITED_FRIENDS', 'Progress of your invited friends');
 tz_def('TZ_QUIT_ALLIANCE', 'Quit alliance');
+tz_def('TZ_CHANGE_ALLIANCE_DESCRIPTION', 'Change alliance description');
 tz_def('TZ_REGISTER_FOR_THE_GAME', 'register for the game');
 tz_def('TZ_REGISTRATION', 'registration');
 tz_def('TZ_SENT', 'Sent:');

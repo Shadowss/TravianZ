@@ -2168,6 +2168,7 @@ tz_def('TZ_PREVIEW', '预览');
 tz_def('TZ_PREVIEW_2', '预览');
 tz_def('TZ_PROGRESS_OF_YOUR_INVITED_FRIENDS', '您邀请的好友的进度');
 tz_def('TZ_QUIT_ALLIANCE', '退出联盟');
+tz_def('TZ_CHANGE_ALLIANCE_DESCRIPTION', '修改联盟描述');
 tz_def('TZ_REGISTER_FOR_THE_GAME', '注册游戏');
 tz_def('TZ_REGISTRATION', '注册');
 tz_def('TZ_SENT', '已发送：');
