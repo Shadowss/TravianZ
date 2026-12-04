@@ -647,7 +647,7 @@ tz_def('Q11_RESP', '没错，那里有 ');
 tz_def('Q11_RESP1', ' 村！你看到的资源和这座村庄一样多——好吧，几乎一样多……');
 tz_def('Q11_BUTN', '完成任务');
 
-tz_def('Q12', '任务 12: Cranny');
+tz_def('Q12', '任务 12: 地窖');
 tz_def('Q12_ORDER', '任务：</p>建造一座地窖。');
 tz_def('Q12_RESP', '干得好，现在那些坏心眼的家伙想洗劫你的村庄可难多了。<br><br>一旦遭到进攻，村民会自己把资源藏进地窖。');
 
@@ -818,7 +818,7 @@ tz_def('Q25_13_DESC', '注册后的头几天，其他玩家无法攻击你。把
 tz_def('Q25_13_ORDER', '任务：</p>把代码 <b>[#0]</b> 写进你的个人资料，填在两个简介字段的任意一个里。');
 tz_def('Q25_13_RESP', '干得漂亮！现在全世界都知道有一位多么英勇的战士了。');
 
-tz_def('Q25_14', '任务 14: Cranny');
+tz_def('Q25_14', '任务 14: 地窖');
 tz_def('Q25_14_ORDER', '任务：</p>建造一座地窖。');
 tz_def('Q25_14_RESP', '干得好，现在那些坏心眼的家伙想洗劫你的村庄可难多了。<br><br>一旦遭到进攻，村民会自己把资源藏进地窖。');
 
@@ -1388,11 +1388,11 @@ tz_def('SHOW_MORE', '显示更多');
 tz_def('HIDE_MORE', '隐藏更多');
 tz_def('ACADEMY_DESC', '学院里可以研究新的兵种。更好的兵种通常需要更高等级的学院来解锁。');
 
-tz_def('CRANNY', '山洞');
+tz_def('CRANNY', '地窖');
 tz_def('CURRENT_HIDDEN_UNITS', '目前可以保护的各类资源:');
 tz_def('HIDDEN_UNITS_LEVEL', '保护的资源数量在等级');
 tz_def('UNITS', '单位');
-tz_def('CRANNY_DESC', '在村庄被攻击时，山洞隐藏的资源可以不被掠夺。');
+tz_def('CRANNY_DESC', '在村庄被攻击时，地窖隐藏的资源可以不被掠夺。');
 
 tz_def('TOWNHALL', '市政厅');
 tz_def('CELEBRATIONS_COMMENCE_TOWNHALL', '市政厅建造完成后才可以开始举办庆典。');
@@ -1907,8 +1907,8 @@ tz_def('CONF_SERV_STORMULTIPLER', '仓储容量倍率');
 tz_def('CONF_SERV_STORMULTIPLER_TOOLTIP', '倍率为 1 时，满级仓库可存放每种资源 80,000 单位；倍率为 2 时为 160,000。无主绿洲每种资源的储量上限也按此倍率调整，基础值为 800。');
 tz_def('CONF_SERV_TRADCAPACITY', '商人运量倍率');
 tz_def('CONF_SERV_TRADCAPACITY_TOOLTIP', '倍率为 1 时，罗马、高卢和条顿商人的基础运量分别为 500、750 和 1,000；倍率为 2 时运量翻倍。');
-tz_def('CONF_SERV_CRANCAPACITY', '山洞容量倍率');
-tz_def('CONF_SERV_CRANCAPACITY_TOOLTIP', '倍率为 1 时，罗马和条顿山洞可保护 1,000 单位资源，高卢为 2,000；倍率为 2 时容量翻倍。');
+tz_def('CONF_SERV_CRANCAPACITY', '地窖容量倍率');
+tz_def('CONF_SERV_CRANCAPACITY_TOOLTIP', '倍率为 1 时，罗马和条顿地窖可保护 1,000 单位资源，高卢为 2,000；倍率为 2 时容量翻倍。');
 tz_def('CONF_SERV_TRAPCAPACITY', '陷阱容量倍率');
 tz_def('CONF_SERV_TRAPCAPACITY_TOOLTIP', '倍率为 1 时，20 级高卢陷阱机可容纳 400 个陷阱；倍率为 2 时为 800。');
 tz_def('CONF_SERV_NATUNITSMULTIPLIER', '纳塔驻军倍率');
@@ -2176,7 +2176,7 @@ tz_def('TZ_SMILIES_2', '表情');
 tz_def('TZ_STONEMASON_S_LODGE', '石匠铺');
 tz_def('TZ_TAG', '标签：');
 tz_def('TZ_TARGET_VILLAGE', '目标村庄：');
-tz_def('TZ_TASK_10_CRANNY', '任务 10：藏匿处');
+tz_def('TZ_TASK_10_CRANNY', '任务 10：地窖');
 tz_def('TZ_TASK_11_TO_TWO', '任务 11：升至二级。');
 tz_def('TZ_TASK_12_INSTRUCTIONS', '任务 12：说明');
 tz_def('TZ_TASK_13_MAIN_BUILDING', '任务 13：主建筑');
@@ -2263,7 +2263,7 @@ tz_def('TZ_COMBAT_SIMULATOR', '战斗模拟器');
 tz_def('TZ_COMPLETE_DEMOLITION_10', '完全拆除（10');
 tz_def('TZ_CONFEDERATION_FORUM', '联邦论坛');
 tz_def('TZ_CONFIRM_WITH_PASSWORD', '用密码确认：');
-tz_def('TZ_CONSTRUCT_A_CRANNY', '建造藏匿处。');
+tz_def('TZ_CONSTRUCT_A_CRANNY', '建造地窖。');
 tz_def('TZ_CONSTRUCT_A_GRANARY', '建造粮仓。');
 tz_def('TZ_CONSTRUCT_A_RALLY_POINT', '建造集结点。');
 tz_def('TZ_CONSTRUCT_A_WOODCUTTER', '建造伐木场。');
@@ -2557,7 +2557,7 @@ tz_def('TZ_AFTER_TAKING_CARE_OF_YOUR_RESOURCE', '在保证资源供应后，您�
 tz_def('TZ_ANY_SALES_OR_PURCHASES_CONCERNING', '任何涉及真实货币、关于账户、单位、村庄、资源、服务或 Travian 任何其他方面的买卖均不允许。出售 Travian 账户以及与拍卖网站或其他金钱交易相关的任何间接转让（即使作为礼物）均不允许。');
 tz_def('TZ_AS_A_LEADER_YOU_CAN_ONLY_CHANGE_YO', '作为领袖，您只能更改您的头衔。您的权限保持最高。');
 tz_def('TZ_A_SITTER_CAN_LOG_INTO_YOUR_ACCOUNT', '代理人可以使用您的名字和他/她的密码登录您的账户。您最多可以有两名代理人。');
-tz_def('TZ_A_WAREHOUSE_AND_A_GRANARY_ENABLE_Y', '仓库和粮仓让您能储存更多资源。藏匿处可保护您的资源不被敌方掠夺者偷走。');
+tz_def('TZ_A_WAREHOUSE_AND_A_GRANARY_ENABLE_Y', '仓库和粮仓让您能储存更多资源。地窖可保护您的资源不被敌方掠夺者偷走。');
 tz_def('TZ_BECAUSE_YOU_ARE_THE_ALLIANCE_FOUND', '由于您是联盟创始人，离开前需要选择一位接替的创始人。');
 tz_def('TZ_BEFORE_YOU_EXPAND_YOUR_VILLAGE_S_B', '在扩建村庄建筑之前，您应该开发一些资源田以增加资源供应。');
 tz_def('TZ_BLACKMAILING_PLAYERS_IN_A_WAY_THAT', '以违反 Travian 任何规则（依据一般条款与条件）的方式勒索玩家。');
