@@ -39,13 +39,13 @@ $allowOnlyRank = ($isLeader && $isSelfEdit); // liderul se editeaza pe sine
 
 // Permission map - definit aici ca sa-l folosim si pentru hidden inputs
 $map = array(
-    array('e1','opt1','Assign to position'),
-    array('e2','opt2','Kick player'),
-    array('e3','opt3','Change alliance description'),
-    array('e6','opt6','Alliance diplomacy'),
-    array('e7','opt7','IGMs to every alliance member'),
-    array('e4','opt4','Invite a player into the alliance'),
-    array('e5','opt5','Manage forums')
+    array('e1','opt1',TZ_ASSIGN_TO_POSITION),
+    array('e2','opt2',TZ_KICK_PLAYER),
+    array('e3','opt3',TZ_CHANGE_ALLIANCE_DESCRIPTION),
+    array('e6','opt6',TZ_ALLIANCE_DIPLOMACY),
+    array('e7','opt7',TZ_IGMS_TO_EVERY_ALLIANCE_MEMBER),
+    array('e4','opt4',TZ_INVITE_A_PLAYER_INTO_THE_ALLIANCE),
+    array('e5','opt5',TZ_MANAGE_FORUMS)
 );
 
 // validation checks
