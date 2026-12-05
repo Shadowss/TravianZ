@@ -2,7 +2,7 @@
 				<thead>
 					<tr>
 						<td class="role">
-							Defender
+							<?php echo DEFENDER; ?>
                         </td><td>
                             <img src="img/x.gif" class="unit u41" title="<?php echo U41; ?>" alt="<?php echo U41; ?>" />
                         </td><td>
@@ -29,7 +29,7 @@
 					<tr>
 						<th>
 
-							Troops
+							<?php echo TROOPS; ?>
 						</th>
                                 <td <?php if (!$form->getValue('a2_41')) { echo "class=\"none\">0"; }else{ echo ">".$form->getValue('a2_41');} ?></td>
                                 <td <?php if (!$form->getValue('a2_42')) { echo "class=\"none\">0"; }else{ echo ">".$form->getValue('a2_42');} ?></td>
@@ -45,7 +45,7 @@
 					<tr>
 
 						<th>
-							Casualties
+							<?php echo CASUALTIES; ?>
 						</th>
 						</th>
                         <td <?php if (!$troops = $form->getValue('a2_41')) { echo "class=\"none\">0"; }else{ echo ">".$dead = round($troops * $_POST['result'][2]);} ?></td>
