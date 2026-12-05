@@ -4349,6 +4349,12 @@ tz_def('CONF_SERV_NATARS_WW_START_DELAY_TOOLTIP', 'How many days after the const
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 // SIMULATOR - bonusuri proprii incluse automat
 //////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('TZ_WS_ATTACK_TYPE', 'Type of attack');
+tz_def('TZ_WS_NORMAL_ATTACK', 'Normal attack');
+tz_def('TZ_WS_RAM_HINT', 'Rams do not damage walls during raids.');
+tz_def('TZ_WS_CATAPULT_HINT', 'Catapults do not fire during raids.');
+tz_def('TZ_WS_RAM_DAMAGE', 'Wall level after ram attack: <b>%1$d</b> → <b>%2$d</b>');
+tz_def('TZ_WS_CATAPULT_DAMAGE', 'Building level after catapult attack: <b>%1$d</b> → <b>%2$d</b>');
 tz_def('TZ_WS_APPLIED', 'Automatically included in this simulation:');
 tz_def('TZ_WS_ITEM_STRENGTH', 'Equipment strength');
 tz_def('TZ_WS_ITEM_UNIT', 'Weapon bonus');
