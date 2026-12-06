@@ -4,7 +4,7 @@ $dataarray = explode(",",$rep['data']);
 <table cellpadding="1" cellspacing="1" id="report_surround">
 	<thead>
 		<tr>
-			<th>Subject:</th>
+			<th><?= SUBJECT ?></th>
 			<th><?php echo $rep['topic']; ?></th>
 		</tr>
 		<tr>
@@ -66,7 +66,7 @@ $dataarray = explode(",",$rep['data']);
 							{ //ram ?>
 								<tbody class="goods">
 									<tr>
-										<th>Information</th>
+										<th><?= INFORMATION ?></th>
 										<td colspan="10">
 											<img class="unit u<?php echo $dataarray[139]; ?>" src="img/x.gif" alt="Ram" title="Ram" />
 											<?php
@@ -80,7 +80,7 @@ $dataarray = explode(",",$rep['data']);
 							{ //cata ?>
 								<tbody class="goods">
 									<tr>
-										<th>Information</th>
+										<th><?= INFORMATION ?></th>
 										<td colspan="10">
 											<img class="unit u<?php echo $dataarray[141]; ?>" src="img/x.gif" alt="Catapult" title="Catapult" />
 											<?php
@@ -94,7 +94,7 @@ $dataarray = explode(",",$rep['data']);
 							{ //chief ?>
 								<tbody class="goods">
 									<tr>
-										<th>Information</th>
+										<th><?= INFORMATION ?></th>
 										<td colspan="10">
 											<img class="unit u<?php echo $dataarray[143]; ?>" src="img/x.gif" alt="Chief" title="Chief" />
 											<?php
@@ -108,7 +108,7 @@ $dataarray = explode(",",$rep['data']);
 							{ //spy ?>
 								<tbody class="goods">
 									<tr>
-										<th>Information</th>
+										<th><?= INFORMATION ?></th>
 										<td colspan="10">
 											<?php
 												echo $dataarray[146];
@@ -120,7 +120,7 @@ $dataarray = explode(",",$rep['data']);
 						?>
 					<tbody class="goods">
 						<tr>
-							<th>Bounty</th>
+							<th><?= BOUNTY ?></th>
 								<td colspan="10">
 								<div class="res">
 									<img class="r1" src="img/x.gif" alt="Lumber" title="Lumber" /><?php echo $dataarray[23]; ?> | <img class="r2" src="img/x.gif" alt="Clay" title="Clay" /><?php echo $dataarray[24]; ?> | <img class="r3" src="img/x.gif" alt="Iron" title="Iron" /><?php echo $dataarray[25]; ?> | <img class="r4" src="img/x.gif" alt="Crop" title="Crop" /><?php echo $dataarray[26]; ?></div><div class="carry"><img class="car" src="img/x.gif" alt="carry" title="carry" /><?php echo ($dataarray[23]+$dataarray[24]+$dataarray[25]+$dataarray[26])."/".$dataarray[27]; ?>

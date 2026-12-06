@@ -130,7 +130,7 @@ body{margin:0;background:#f1f5f9;font-family:system-ui,-apple-system,Segoe UI,Ro
 
 <div class="map-wrap">
   <div class="map-header">
-    <h2><?php echo SERVER_NAME;?> Map</h2>
+    <h2><?php echo SERVER_NAME;?> <?= ADMIN_MAP ?></h2>
     <p><?php echo ADM_INTERACTIVE_WORLD_MAP_SEARCH_PLAYERS_VILLAGE; ?></p>
   </div>
 

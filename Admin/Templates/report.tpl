@@ -79,6 +79,7 @@ if(isset($filterMap[$filter])) $where.= " AND ".$filterMap[$filter];
 $total = $database->query("SELECT COUNT(*) c FROM ".TB_PREFIX."ndata WHERE $where")->fetch_assoc()['c'];
 $reps = $database->query("SELECT * FROM ".TB_PREFIX."ndata WHERE $where ORDER BY time DESC LIMIT $offset,$limit")->fetch_all(MYSQLI_ASSOC);
 
+$typeLabels = ['reinforcement'=>REINFORCEMENT, 'attack'=>ATTACK, 'defence'=>ADM_DEFENCE_2, 'scout'=>SCOUTING, 'trade'=>ADM_TAB_TRADES, 'wonder'=>WONDER, 'settlement'=>ADM_TAB_SETTLE, 'oasis'=>OASIS, 'artefact'=>ADM_ARTIFACT, 'adventure'=>HERO_ADV_MOV_SHORT, 'spy'=>ADM_TAB_SPY];
 $typeNames = [1=>'reinforcement',2=>'attack',3=>'defence',4=>'scout',5=>'trade',6=>'wonder',7=>'settlement',8=>'oasis',9=>'artefact',10=>'adventure',14=>'spy'];
 ?>
 <style>
@@ -107,9 +108,9 @@ $typeNames = [1=>'reinforcement',2=>'attack',3=>'defence',4=>'scout',5=>'trade',
 
 <div class="reports-wrap">
   <div class="reports-head">
-    <h1>📜 Players Reports (<?php echo number_format($total);?>)</h1>
+    <h1>📜 <?= ADMIN_PLAYERS_REPORT ?> (<?php echo number_format($total);?>)</h1>
     <div class="filters">
-      <?php foreach(['all'=>'All','attacks'=>'Attacks','defences'=>'Defences','scouts'=>'Scouts','trades'=>'Trades'] as $k=>$v){?>
+      <?php foreach(['all'=>ADM_ALL,'attacks'=>ATTACK,'defences'=>ADM_DEFENCE_2,'scouts'=>SCOUTING,'trades'=>ADM_TAB_TRADES] as $k=>$v){?>
         <a href="?p=report&f=<?php echo $k;?>&q=<?php echo urlencode($search);?>" class="<?php echo $filter==$k?'active':'';?>"><?php echo $v;?></a>
       <?php }?>
     </div>
@@ -136,7 +137,7 @@ $typeNames = [1=>'reinforcement',2=>'attack',3=>'defence',4=>'scout',5=>'trade',
         </div>
         <div class="rep-body"><?php echo htmlspecialchars($preview);?>...</div>
         <div class="rep-foot">
-          <span class="badge <?php echo $type;?>"><?php echo $type;?></span>
+          <span class="badge <?php echo $type;?>"><?= $typeLabels[$type] ?? ADM_REPORT ?></span>
           <span style="color:#666"><?php echo ADM_VIEW_ARROW; ?></span>
         </div>
       </div>

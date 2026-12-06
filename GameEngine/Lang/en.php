@@ -4,6 +4,31 @@ if (!function_exists('tz_def')) {
     function tz_def($k, $v) { if (!defined($k)) { define($k, $v); } }
 }
 
+// Administration pages and filters
+tz_def('ADM_TAB_SETTLE', 'Settlement');
+tz_def('ADM_TAB_SPY', 'Spy');
+tz_def('ADM_TAB_INVENTORY', 'Inventory');
+tz_def('ADM_TAB_AUCTIONS', 'Open auctions');
+tz_def('ADM_TAB_BIDS', 'Bids');
+tz_def('ADM_TAB_NO_OASES', 'No oases');
+tz_def('ADM_TAB_REASON_PUSH', 'Pushing');
+tz_def('ADM_TAB_REASON_CHEAT', 'Cheat');
+tz_def('ADM_TAB_REASON_HACK', 'Hack');
+tz_def('ADM_TAB_REASON_BUG', 'Bug');
+tz_def('ADM_TAB_REASON_NAME', 'Bad name');
+tz_def('ADM_TAB_REASON_MULTI', 'Multi-account');
+tz_def('ADM_TAB_REASON_SWEAR', 'Swearing');
+tz_def('ADM_TAB_SYSTEM', 'System');
+tz_def('ADM_TAB_TRADES', 'Trades');
+tz_def('ADM_TAB_UNBAN', 'Unban');
+tz_def('ADM_TAB_POOL', 'Resources in pool');
+tz_def('ADM_TAB_RANGE', '%s days');
+tz_def('ADM_TAB_EMPTY_RANGE', 'No users in this range');
+tz_def('ADM_TAB_AGO', '%d d %d h ago');
+tz_def('ADM_TAB_FOUND', '%d found');
+tz_def('ADM_TAB_ALLY_MISSING', 'Alliance (ID %d not found)');
+
+
 // Administration interface
 tz_def('ADM_UI_ACTIVE', 'Enabled');
 tz_def('ADM_UI_INACTIVE', 'Disabled');
