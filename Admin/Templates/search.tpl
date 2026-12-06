@@ -20,12 +20,12 @@
 if($_SESSION['access'] < MULTIHUNTER) die("Access Denied!");
 
 $types = [
-    'player' => ['Search Players','👤'],
-    'alliances' => ['Search Alliances','🛡️'],
-    'villages' => ['Search Villages','🏘️'],
-    'email' => ['Search E-mails','✉️'],
-    'ip' => ['Search IPs','🌐'],
-    'deleted_players' => ['Search Deleted','🗑️']
+    'player' => [ADM_LOOKUP_PLAYERS,'👤'],
+    'alliances' => [ADM_LOOKUP_ALLIANCES,'🛡️'],
+    'villages' => [ADM_LOOKUP_VILLAGES,'🏘️'],
+    'email' => [ADM_LOOKUP_EMAILS,'✉️'],
+    'ip' => [ADM_LOOKUP_IPS,'🌐'],
+    'deleted_players' => [ADM_LOOKUP_DELETED,'🗑️']
 ];
 $current = $_POST['p']?? 'player';
 $search = stripslashes($_POST['s']?? '');
@@ -65,7 +65,7 @@ $search = stripslashes($_POST['s']?? '');
       <?php echo csrf_field(); ?>
       <select name="p" id="searchType">
         <?php foreach($types as $k=>$v){?>
-          <option value="<?php echo $k;?>" <?php echo $current==$k?'selected':'';?>><?php echo $v[1].' '.$v[0];?></option>
+          <option value="<?php echo $k;?>" <?php echo $current==$k?'selected':'';?>><?php echo $v[1].' '.sprintf(ADM_LOOKUP_KIND,$v[0]);?></option>
         <?php }?>
       </select>
       <input type="text" name="s" placeholder="<?php echo ADM_SEARCH_HINT; ?>" value="<?php echo htmlspecialchars($search);?>" autofocus>
@@ -76,7 +76,7 @@ $search = stripslashes($_POST['s']?? '');
       <?php foreach($types as $k=>$v){?>
         <div class="qtype <?php echo $current==$k?'active':'';?>" onclick="setType('<?php echo $k;?>')">
           <span><?php echo $v[1];?></span>
-          <?php echo str_replace('Search ','',$v[0]);?>
+          <?php echo $v[0];?>
         </div>
       <?php }?>
     </div>
@@ -84,7 +84,7 @@ $search = stripslashes($_POST['s']?? '');
 
   <?php if(!empty($_GET['msg'])){?>
     <div class="msg-box">
-      <?php echo $_GET['msg']=='ursdel'? '✓ User was deleted successfully.' : htmlspecialchars($_GET['msg']);?>
+      <?php echo $_GET['msg']=='ursdel'? '✓ '.ADM_LOOKUP_REMOVED : htmlspecialchars($_GET['msg']);?>
     </div>
   <?php }?>
 </div>

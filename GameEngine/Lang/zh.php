@@ -9,6 +9,23 @@ if (!function_exists('tz_def')) {
 }
 
 // Administration pages and filters
+tz_def('ADM_LOOKUP_NOW_COUNT', '当前在线 %d 人');
+tz_def('ADM_LOOKUP_LAST_ACTION', '最后操作');
+tz_def('ADM_LOOKUP_JUST_NOW', '刚刚');
+tz_def('ADM_LOOKUP_MIN_AGO', '%d 分钟前');
+tz_def('ADM_LOOKUP_ACCESS_LEVEL', '权限等级 %d');
+tz_def('ADM_LOOKUP_KIND', '搜索%s');
+tz_def('ADM_LOOKUP_PLAYERS', '玩家');
+tz_def('ADM_LOOKUP_ALLIANCES', '联盟');
+tz_def('ADM_LOOKUP_VILLAGES', '村庄');
+tz_def('ADM_LOOKUP_EMAILS', '邮箱');
+tz_def('ADM_LOOKUP_IPS', 'IP 地址');
+tz_def('ADM_LOOKUP_DELETED', '已删除玩家');
+tz_def('ADM_LOOKUP_REMOVED', '玩家已删除。');
+tz_def('ADM_LOOKUP_FOUND', '%s搜索结果：%d 条');
+tz_def('ADM_LOOKUP_NO_MATCHES', '没有找到匹配结果。');
+tz_def('ADM_LOOKUP_VILLAGE_QUERY', '村庄名称：%s');
+tz_def('ADM_LOOKUP_REPORT_MISSING', '未找到编号为 %d 的报告。');
 tz_def('ADM_TAB_SETTLE', '开拓新村');
 tz_def('ADM_TAB_SPY', '间谍侦察');
 tz_def('ADM_TAB_INVENTORY', '物品栏');

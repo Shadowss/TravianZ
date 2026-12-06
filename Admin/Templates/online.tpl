@@ -27,9 +27,9 @@ $tribeImg = [1=>'',2=>'1',3=>'2',6=>'5',7=>'6',8=>'7',9=>'8'];
 
 // MAPARE ACCES -> TEXT
 $accessLabels = [
-    2 => 'Normal User',
-    8 => 'Multihunter',
-    9 => 'Administrator'
+    2 => ADM_NORMAL_USER,
+    8 => ADM_UI_ROLE_MH,
+    9 => ADM_UI_ROLE_ADMIN
 ];
 $accessColors = [
     2 => '#7f8c8d',
@@ -60,7 +60,7 @@ $accessColors = [
 <div class="online-wrap">
   <div class="online-head">
     <h1><?php echo ADM_ONLINE_USERS_H; ?></h1>
-    <div class="count"><?php echo $count;?> now</div>
+    <div class="count"><?= sprintf(ADM_LOOKUP_NOW_COUNT,$count) ?></div>
   </div>
 
   <?php if(!$active){?>
@@ -74,7 +74,7 @@ $accessColors = [
         $tribe = (int)$u['tribe'];
         $color = $tribeColor[$tribe] ?? '#ccc';
         $access = (int)$u['access'];
-        $accessText = $accessLabels[$access] ?? 'Level '.$access;
+        $accessText = $accessLabels[$access] ?? sprintf(ADM_LOOKUP_ACCESS_LEVEL,$access);
         $accessColor = $accessColors[$access] ?? '#999';
         $last = time() - $u['timestamp'];
         $mins = floor($last/60);
@@ -87,7 +87,7 @@ $accessColors = [
         </div>
         <img src="../gpack/travian_default/img/u/<?php echo $tribeImg[$tribe];?>9.gif" title="<?php echo $tribeName[$tribe];?>" width="16">
       </div>
-      <div class="uo-time">Last action: <?php echo $mins<1? 'just now' : $mins.' min ago';?> — <?php echo date("H:i:s",$u['timestamp']);?></div>
+      <div class="uo-time"><?= ADM_LOOKUP_LAST_ACTION ?>: <?= $mins<1 ? ADM_LOOKUP_JUST_NOW : sprintf(ADM_LOOKUP_MIN_AGO,$mins) ?> — <?php echo date("H:i:s",$u['timestamp']);?></div>
       <div class="uo-stats">
         <span class="uo-stat">👥 <?php echo number_format($totalpop);?></span>
         <span class="uo-stat">🏘 <?php echo count($varray);?></span>

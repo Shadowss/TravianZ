@@ -33,7 +33,7 @@
 </style>
 
 <div class="search-wrap">
-  <div class="search-head">Found emails (<?php echo count($result);?>)</div>
+  <div class="search-head"><?= sprintf(ADM_LOOKUP_FOUND, ADM_LOOKUP_EMAILS, count($result)) ?></div>
 
   <table class="search-table">
 	<tr>
@@ -52,7 +52,7 @@ echo '
 	</tr>
 ';
 }} else {
-echo '<tr><td colspan="3" class="no-res">No results</td></tr>';
+echo '<tr><td colspan="3" class="no-res">'.ADM_LOOKUP_NO_MATCHES.'</td></tr>';
 }
 ?>
   </table>

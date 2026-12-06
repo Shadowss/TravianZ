@@ -5,6 +5,23 @@ if (!function_exists('tz_def')) {
 }
 
 // Administration pages and filters
+tz_def('ADM_LOOKUP_NOW_COUNT', '%d online');
+tz_def('ADM_LOOKUP_LAST_ACTION', 'Last action');
+tz_def('ADM_LOOKUP_JUST_NOW', 'just now');
+tz_def('ADM_LOOKUP_MIN_AGO', '%d min ago');
+tz_def('ADM_LOOKUP_ACCESS_LEVEL', 'Level %d');
+tz_def('ADM_LOOKUP_KIND', 'Search %s');
+tz_def('ADM_LOOKUP_PLAYERS', 'Players');
+tz_def('ADM_LOOKUP_ALLIANCES', 'Alliances');
+tz_def('ADM_LOOKUP_VILLAGES', 'Villages');
+tz_def('ADM_LOOKUP_EMAILS', 'E-mails');
+tz_def('ADM_LOOKUP_IPS', 'IP addresses');
+tz_def('ADM_LOOKUP_DELETED', 'Deleted players');
+tz_def('ADM_LOOKUP_REMOVED', 'User was deleted successfully.');
+tz_def('ADM_LOOKUP_FOUND', '%s found: %d');
+tz_def('ADM_LOOKUP_NO_MATCHES', 'No results');
+tz_def('ADM_LOOKUP_VILLAGE_QUERY', 'Village name: %s');
+tz_def('ADM_LOOKUP_REPORT_MISSING', 'Report #%d does not exist.');
 tz_def('ADM_TAB_SETTLE', 'Settlement');
 tz_def('ADM_TAB_SPY', 'Spy');
 tz_def('ADM_TAB_INVENTORY', 'Inventory');
