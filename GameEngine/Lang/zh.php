@@ -1222,7 +1222,7 @@ tz_def('CAPITAL1', '首都');
 tz_def('VILLAGES', '村庄');
 tz_def('ANNOUNCEMENT', '公告');
 tz_def('GO2MY_VILLAGE', '返回我的村庄');
-tz_def('VILLAGE_CENTER', '村庄大楼');
+tz_def('VILLAGE_CENTER', '村庄中心');
 tz_def('FINISH_GOLD', '将使用 2 金币瞬间完成本村的所有建筑和研究队列');
 tz_def('WAITING_LOOP', '(队列中)');
 tz_def('CROP_NEGATIVE', '你的粮食产量为负，因此不可能抵达需求的粮食数目。');
@@ -1323,16 +1323,16 @@ tz_def('Q3_DESC', '你这么有创意，可以给你的村庄取个响亮的名�
 tz_def('Q3_ORDER', '任务：</p>给你的村庄起个好听的名字。');
 tz_def('Q3_RESP', '哇，这村庄名真棒！我都想拿来当我自己的村名了！...');
 
-tz_def('Q4', '任务 4: Other Players');
+tz_def('Q4', '任务 4: 其他玩家');
 tz_def('Q4_ORDER', '任务：</p>到统计里查出你的排名，填在这里。');
 tz_def('Q4_BUTN', '完成任务');
 tz_def('Q4_RESP', '没错！这就是你的排名。');
 
-tz_def('Q5', '任务 5: Two Building Orders');
+tz_def('Q5', '任务 5: 两个建造队列');
 tz_def('Q5_DESC', '建造一座铁矿和一座黏土坑。铁和黏土永远不嫌多。');
 tz_def('Q5_ORDER', '任务：</p><ul><li>升级一座铁矿。</li><li>升级一座黏土坑。</li></ul>');
 
-tz_def('Q6', '任务 6: Messages');
+tz_def('Q6', '任务 6: 消息');
 tz_def('Q6_DESC', '你可以用消息系统和其他玩家交谈。我已经给你发了一封信，读完再回来。<br><br>附言：别忘了——左边是战报，右边是消息。');
 tz_def('Q6_ORDER', '任务：</p>读一封你的新消息。');
 tz_def('Q6_RESP', '收到了吗？非常好。<br><br>这是一些黄金。黄金可以做好多事，比如在左侧菜单点击 ');
@@ -1341,29 +1341,29 @@ tz_def('Q6_RESP2', '就在左侧菜单里。');
 tz_def('Q6_SUBJECT', '来自任务大师的信');
 tz_def('Q6_MESSAGE', '兹通知你：任务大师那里有一份不错的奖励在等你。<br><br>提示：此消息由系统自动生成，无需回复。');
 
-tz_def('Q7', '任务 7: One Each!');
+tz_def('Q7', '任务 7: 各建一座！');
 tz_def('Q7_DESC', '现在该提升一下资源产量了。再各建一座伐木场、黏土坑、铁矿和粮田，都升到 1 级。');
 tz_def('Q7_ORDER', '任务：</p>每种资源田各再升一级，升到 1 级。');
 tz_def('Q7_RESP', '非常好，资源产量大幅提升。');
 
-tz_def('Q8', '任务 8: Huge Army!');
+tz_def('Q8', '任务 8: 大军！');
 tz_def('Q8_DESC', '我现在有个特别的任务给你——我饿了。给我 200 粮食！<br><br>作为回报，我会设法组织一支大军来保护你的村庄。');
 tz_def('Q8_ORDER', '任务：</p>向任务大师运送 200 粮食。');
 tz_def('Q8_BUTN', '送出粮食');
 tz_def('Q8_NOCROP', '粮食不足！');
 
-tz_def('Q9', '任务 9: Everything to 1.');
+tz_def('Q9', '任务 9: 全部升到 1 级');
 tz_def('Q9_DESC', 'Travian 永远有事可做！在等大军到来的这段时间，先提升一下资源产量吧。把你所有的资源田都升到 1 级。');
 tz_def('Q9_ORDER', '任务：</p>把所有资源田升到 1 级。');
 tz_def('Q9_RESP', '非常好，你的资源产量蒸蒸日上。<br><br>很快我们就能开始在村庄里建造建筑了。');
 
-tz_def('Q10', '任务 10: Dove of Peace');
+tz_def('Q10', '任务 10: 和平之鸽');
 tz_def('Q10_DESC', '注册后的头几天，其他玩家无法攻击你。把代码 <b>[#0]</b> 加进个人资料，就能看到保护还剩多久。');
 tz_def('Q10_ORDER', '任务：</p>把代码 <b>[#0]</b> 写进你的个人资料，填在两个简介字段的任意一个里。');
 tz_def('Q10_RESP', '干得漂亮！现在全世界都知道有一位多么英勇的战士了。');
 tz_def('Q10_REWARD', '你的奖励：</p>2 天 Travian');
 
-tz_def('Q11', '任务 11: Neighbours!');
+tz_def('Q11', '任务 11: 邻居！');
 tz_def('Q11_DESC', '你的周围有许多不同的村庄，其中有一个叫 ');
 tz_def('Q11_DESC1', '。点击顶部菜单的 &#39;地图&#39;，找到那个村庄。把鼠标悬停在邻居村庄上，就能看到它们的名字。');
 tz_def('Q11_ORDER', '任务：</p>查出 ');
@@ -1372,117 +1372,117 @@ tz_def('Q11_RESP', '没错，那里有 ');
 tz_def('Q11_RESP1', ' 村！你看到的资源和这座村庄一样多——好吧，几乎一样多……');
 tz_def('Q11_BUTN', '完成任务');
 
-tz_def('Q12', '任务 12: Cranny');
+tz_def('Q12', '任务 12: 地窖');
 tz_def('Q12_ORDER', '任务：</p>建造一座地窖。');
 tz_def('Q12_RESP', '干得好，现在那些坏心眼的家伙想洗劫你的村庄可难多了。<br><br>一旦遭到进攻，村民会自己把资源藏进地窖。');
 
-tz_def('Q13', '任务 13: To Two.');
+tz_def('Q13', '任务 13: 升到 2 级');
 tz_def('Q13_ORDER', '任务：</p>每种资源田各升到 2 级。');
 tz_def('Q13_RESP', '非常好，你的村庄茁壮成长！');
 
-tz_def('Q14', '任务 14: Instructions');
+tz_def('Q14', '任务 14: 新手指引');
 tz_def('Q14_DESC', '游戏手册里有各种建筑和兵种的简要说明。<br><br>点击左侧的 &#39;说明&#39;，查查兵营要多少木材。');
 tz_def('Q14_ORDER', '任务：</p>填出兵营需要多少木材');
 tz_def('Q14_BUTN', '完成任务');
 tz_def('Q14_RESP', '没错！兵营要 210 木材。');
 
-tz_def('Q15', '任务 15: Main Building');
-tz_def('Q15_DESC', '你的建造大师需要市政厅 3 级，才能建造市场或兵营这类重要建筑。');
-tz_def('Q15_ORDER', '任务：</p>把你的市政厅升到 3 级。');
-tz_def('Q15_RESP', '干得好，市政厅已升到 3 级。<br><br>升级之后，建造大师不仅能造更多种类的建筑，速度也更快。');
+tz_def('Q15', '任务 15: 主建筑');
+tz_def('Q15_DESC', '你的建造大师需要主建筑 3 级，才能建造市场或兵营这类重要建筑。');
+tz_def('Q15_ORDER', '任务：</p>把你的主建筑升到 3 级。');
+tz_def('Q15_RESP', '干得好，主建筑已升到 3 级。<br><br>升级之后，建造大师不仅能造更多种类的建筑，速度也更快。');
 
-tz_def('Q16', '任务 16: Advanced!');
+tz_def('Q16', '任务 16: 进阶！');
 tz_def('Q16_DESC', '再去玩家统计里查一次你的排名，享受成长的喜悦吧。');
 tz_def('Q16_ORDER', '任务：</p>到统计里查出你的排名，填在这里。');
 tz_def('Q16_RESP', '干得好！这就是你当前的排名。');
 
-tz_def('Q17', '任务 17: Weapons or Dough');
+tz_def('Q17', '任务 17: 动武还是经商');
 tz_def('Q17_DESC', '现在你要做个选择：要么和平通商，要么成为令人闻风丧胆的战士。<br><br>造市场需要谷仓，造兵营需要集结点。');
 tz_def('Q17_BUTN', '经济');
 tz_def('Q17_BUTN1', '军事');
 
-tz_def('Q18', '任务 18: Military');
+tz_def('Q18', '任务 18: 军事');
 tz_def('Q18_DESC', '勇敢的决定。要派出部队，你需要一个集结点。<br><br>集结点必须建在特定的建筑位上。那个 ');
 tz_def('Q18_DESC1', ' 建筑位。');
-tz_def('Q18_DESC2', ' 位于市政厅右侧、略靠下的位置，建筑位本身是弧形的。');
+tz_def('Q18_DESC2', ' 位于主建筑右侧、略靠下的位置，建筑位本身是弧形的。');
 tz_def('Q18_ORDER', '任务：</p>建造一个集结点。');
 tz_def('Q18_RESP', '你的集结点立起来了！迈向征服世界的好一步！');
 
-tz_def('Q19', '任务 19: Barracks');
-tz_def('Q19_DESC', '现在你有 3 级市政厅和一个集结点，也就是说建造兵营的所有前置条件都满足了。<br><br>你可以用兵营训练部队去作战。');
+tz_def('Q19', '任务 19: 兵营');
+tz_def('Q19_DESC', '现在你有 3 级主建筑和一个集结点，也就是说建造兵营的所有前置条件都满足了。<br><br>你可以用兵营训练部队去作战。');
 tz_def('Q19_ORDER', '任务：</p>建造一座兵营。');
 tz_def('Q19_RESP', '干得不错……全国最优秀的教官都聚集于此，把你的士兵练成精锐之师。');
 
-tz_def('Q20', '任务 20: Train.');
+tz_def('Q20', '任务 20: 训练');
 tz_def('Q20_DESC', '有了兵营，你就可以开始练兵了。训练两名 ');
 tz_def('Q20_ORDER', '请训练 2 名 ');
 tz_def('Q20_RESP', '你辉煌大军的基石已经奠定。<br><br>在派兵去劫掠之前，应该先看看');
 tz_def('Q20_RESP1', '战斗模拟器');
 tz_def('Q20_RESP2', '，算清楚要无损打赢一只老鼠需要多少部队。');
 
-tz_def('Q21', '任务 18: Economy');
+tz_def('Q21', '任务 18: 经济');
 tz_def('Q21_DESC', '你选择了贸易与经济。黄金时代在等着你！');
 tz_def('Q21_ORDER', '任务：</p>建造一座谷仓。');
 tz_def('Q21_RESP', '干得好！有了谷仓，你可以储存更多小麦。');
 
-tz_def('Q22', '任务 19: Warehouse');
+tz_def('Q22', '任务 19: 仓库');
 tz_def('Q22_DESC', '不只粮食要存好，其他资源存放不当也会浪费。建造一座仓库！');
 tz_def('Q22_ORDER', '任务：</p>建造一座仓库。');
 tz_def('Q22_RESP', '；干得好，你的仓库完工了……&rdquo;</i><br>现在你已满足建造市场的全部前置条件。');
 
-tz_def('Q23', '任务 20: Marketplace.');
+tz_def('Q23', '任务 20: 市场');
 tz_def('Q23_DESC', '；建造一座市场，这样你就能和其他玩家交易了。');
 tz_def('Q23_ORDER', '任务：</p>请建造一座市场。');
 tz_def('Q23_RESP', '；市场已完工。现在你可以发布自己的报价，也可以接受别人的报价了！发布报价时，想想其他玩家最需要什么，那样才能赚得更多。');
 
-tz_def('Q24', '任务 21: Everything to 2.');
+tz_def('Q24', '任务 21: 全部升到 2 级');
 tz_def('Q24_DESC', '现在该提升一下资源产量了。再各建一座伐木场、黏土坑、铁矿和粮田，都升到 1 级。');
 tz_def('Q24_ORDER', '任务：</p>把所有资源田升到 2 级。');
 tz_def('Q24_RESP', '恭喜！你的村庄茁壮成长……');
 
-tz_def('Q28', '任务 22: Alliance.');
+tz_def('Q28', '任务 22: 联盟');
 tz_def('Q28_DESC', '团队合作在 Travian 中很重要。玩家们会组织成联盟共同行动。从本地区的联盟那里收到邀请并加入它；或者你自己创建一个联盟，这需要 3 级大使馆。');
 tz_def('Q28_ORDER', '任务：</p>加入一个联盟，或自建一个。');
 tz_def('Q28_RESP', '很好！现在你属于一个叫');
 tz_def('Q28_RESP1', '的组织，你是他们联盟的一员，成长起来会更快……');
 
-tz_def('Q29', '任务 23: Main Building to Level 5');
-tz_def('Q29_DESC', '要建造宫殿或官邸，你需要市政厅达到 5 级。');
-tz_def('Q29_ORDER', '任务：</p>把你的市政厅升到 5 级。');
-tz_def('Q29_RESP', '市政厅已到 5 级，你可以建造宫殿或官邸了……');
+tz_def('Q29', '任务 23: 主建筑升到 5 级');
+tz_def('Q29_DESC', '要建造宫殿或官邸，你需要主建筑达到 5 级。');
+tz_def('Q29_ORDER', '任务：</p>把你的主建筑升到 5 级。');
+tz_def('Q29_RESP', '主建筑已到 5 级，你可以建造宫殿或官邸了……');
 
-tz_def('Q30', '任务 24: Granary to Level 3.');
+tz_def('Q30', '任务 24: 粮仓升到 3 级');
 tz_def('Q30_DESC', '为了不浪费粮食，你应该升级谷仓。');
 tz_def('Q30_ORDER', '任务：</p>把你的谷仓升到 3 级。');
 tz_def('Q30_RESP', '谷仓已到 3 级……');
 
-tz_def('Q31', '任务 25: Warehouse to Level 7');
+tz_def('Q31', '任务 25: 仓库升到 7 级');
 tz_def('Q31_DESC', '为确保资源不溢出浪费，你应该升级仓库。');
 tz_def('Q31_ORDER', '任务：</p>把你的仓库升到 7 级。');
 tz_def('Q31_RESP', '仓库已升到 7 级……');
 
-tz_def('Q32', '任务 26: All to five!');
+tz_def('Q32', '任务 26: 全部升到 5 级！');
 tz_def('Q32_DESC', '你永远需要更多资源。资源田造价不菲，但长期来看一定回本。');
 tz_def('Q32_ORDER', '任务：</p>把所有资源田升到 5 级。');
 tz_def('Q32_RESP', '所有资源田都到 5 级了，非常好，你的村庄茁壮成长！');
 
-tz_def('Q33', '任务 27: Palace or Residence?');
+tz_def('Q33', '任务 27: 宫殿还是官邸？');
 tz_def('Q33_DESC', '要开拓一座新村庄，你需要拓荒者。他们可以在宫殿或官邸中训练。');
 tz_def('Q33_ORDER', '任务：</p>建造一座 10 级的宫殿或官邸。');
 tz_def('Q33_RESP', '已升到 10 级，现在你可以训练拓荒者、建立第二座村庄了。注意文化点数……');
 
-tz_def('Q34', '任务 28: 3 settlers.');
+tz_def('Q34', '任务 28: 3 名拓荒者');
 tz_def('Q34_DESC', '要开拓一座新村庄，你需要拓荒者。他们可以在宫殿或官邸中训练。');
 tz_def('Q34_ORDER', '任务：</p>训练 3 名拓荒者。');
 tz_def('Q34_RESP', '3 名拓荒者已训练完成。建立新村庄至少还需要');
 tz_def('Q34_RESP1', '文化点……');
 
-tz_def('Q35', '任务 29: New Village.');
+tz_def('Q35', '任务 29: 新村庄');
 tz_def('Q35_DESC', '地图上有许多空地。挑一块合适的，建立一座新村庄。');
 tz_def('Q35_ORDER', '任务：</p>建立一座新村庄。');
 tz_def('Q35_RESP', '我为你感到骄傲！现在你有两座村庄，拥有了一切建立强大帝国的可能。祝你好运。');
 
-tz_def('Q36', ' 任务 30: Build a ');
+tz_def('Q36', ' 任务 30: 建造 ');
 tz_def('Q36_DESC', '既然训练了一些士兵，你还该建一座 ');
 tz_def('Q36_DESC1', '。它能提升基础防御，让你的士兵获得防御加成。');
 tz_def('Q36_ORDER', '任务：</p>建造一座 ');
@@ -1504,7 +1504,7 @@ tz_def('ONE_DAY_OF_TRAVIAN', '1 天 Travian ');
 tz_def('TWO_DAYS_OF_TRAVIAN', '2 天 Travian ');
 
 //Quest 25
-tz_def('Q25_7', '任务 7: Neighbours!');
+tz_def('Q25_7', '任务 7: 邻居！');
 tz_def('Q25_7_DESC', '你的周围有许多不同的村庄，其中有一个叫 ');
 tz_def('Q25_7_DESC1', '。点击顶部菜单的 &#39;地图&#39;，找到那个村庄。把鼠标悬停在邻居村庄上，就能看到它们的名字。');
 tz_def('Q25_7_ORDER', '</p><b>任务：</b><br>查出 ');
@@ -1512,113 +1512,113 @@ tz_def('Q25_7_ORDER1', '的坐标，填在这里。');
 tz_def('Q25_7_RESP', '没错，那里有 ');
 tz_def('Q25_7_RESP1', ' 村！你看到的资源和这座村庄一样多——好吧，几乎一样多……');
 
-tz_def('Q25_8', '任务 8: Huge Army!');
+tz_def('Q25_8', '任务 8: 大军！');
 tz_def('Q25_8_DESC', '我现在有个特别的任务给你——我饿了。给我 200 粮食！<br><br>作为回报，我会设法组织一支大军来保护你的村庄。');
 tz_def('Q25_8_ORDER', '任务：</p>向任务大师运送 200 粮食。');
 tz_def('Q25_8_BUTN', '送出粮食');
 tz_def('Q25_8_NOCROP', '粮食不足！');
 
-tz_def('Q25_9', '任务 9: One each!');
+tz_def('Q25_9', '任务 9: 各建一座！');
 tz_def('Q25_9_ORDER', '任务：</p>每种资源田各再升一级，升到 1 级。');
 tz_def('Q25_9_RESP', '非常好，资源产量大幅提升。');
 
-tz_def('Q25_10', '任务 10: Comming Soon!');
+tz_def('Q25_10', '任务 10: 敬请期待！');
 tz_def('Q25_10_DESC', '在我派出的那支大军抵达之前，正好休息一会儿。<br><br>这期间你可以逛逛地图，或者升级几块资源田。');
 tz_def('Q25_10_ORDER', '任务：</p>等待任务大师的军队抵达');
 tz_def('Q25_10_RESP', '任务大师的一支大军已经抵达，来保护你的村庄');
 tz_def('Q25_10_REWARD', '你的奖励：</p>再加 2 天 Travian');
 
-tz_def('Q25_11', '任务 11: Reports');
+tz_def('Q25_11', '任务 11: 战报');
 tz_def('Q25_11_DESC', '每当你的账号发生重要事件，你都会收到一份战报。<br><br>点击从左数第 5 个按钮的左半边就能看到。读完战报再回来。');
 tz_def('Q25_11_ORDER', '任务：</p>读一封你最新的战报。');
 tz_def('Q25_11_RESP', '收到了吗？非常好。这是给你的奖励。');
 
-tz_def('Q25_12', '任务 12: Everything to 1.');
+tz_def('Q25_12', '任务 12: 全部升到 1 级');
 tz_def('Q25_12_DESC', '现在该提升一下资源产量了。');
 tz_def('Q25_12_ORDER', '任务：</p>把所有资源田升到 1 级。');
 tz_def('Q25_12_RESP', '非常好，你的资源产量蒸蒸日上。<br><br>很快我们就能开始在村庄里建造建筑了。');
 
-tz_def('Q25_13', '任务 13: Dove of Peace');
+tz_def('Q25_13', '任务 13: 和平之鸽');
 tz_def('Q25_13_DESC', '注册后的头几天，其他玩家无法攻击你。把代码 <b>[#0]</b> 加进个人资料，就能看到保护还剩多久。');
 tz_def('Q25_13_ORDER', '任务：</p>把代码 <b>[#0]</b> 写进你的个人资料，填在两个简介字段的任意一个里。');
 tz_def('Q25_13_RESP', '干得漂亮！现在全世界都知道有一位多么英勇的战士了。');
 
-tz_def('Q25_14', '任务 14: Cranny');
+tz_def('Q25_14', '任务 14: 地窖');
 tz_def('Q25_14_ORDER', '任务：</p>建造一座地窖。');
 tz_def('Q25_14_RESP', '干得好，现在那些坏心眼的家伙想洗劫你的村庄可难多了。<br><br>一旦遭到进攻，村民会自己把资源藏进地窖。');
 
-tz_def('Q25_15', '任务 15: To Two.');
+tz_def('Q25_15', '任务 15: 升到 2 级');
 tz_def('Q25_15_ORDER', '任务：</p>每种资源田各升到 2 级。');
 tz_def('Q25_15_RESP', '非常好，你的村庄茁壮成长！');
 
-tz_def('Q25_16', '任务 16: Instructions');
+tz_def('Q25_16', '任务 16: 新手指引');
 tz_def('Q25_16_DESC', '游戏手册里有各种建筑和兵种的简要说明。<br><br>点击左侧的 &#39;说明&#39;，查查兵营要多少木材。');
 tz_def('Q25_16_ORDER', '任务：</p>填出兵营需要多少木材');
 tz_def('Q25_16_BUTN', '完成任务');
 tz_def('Q25_16_RESP', '没错！兵营要 210 木材。');
 
-tz_def('Q25_17', '任务 17: Main Building');
-tz_def('Q25_17_DESC', '你的建造大师需要市政厅 3 级，才能建造市场或兵营这类重要建筑。');
-tz_def('Q25_17_ORDER', '任务：</p>把你的市政厅升到 3 级。');
-tz_def('Q25_17_RESP', '干得好，市政厅已升到 3 级。<br><br>升级之后，建造大师能造更多种类的建筑，速度也更快。');
+tz_def('Q25_17', '任务 17: 主建筑');
+tz_def('Q25_17_DESC', '你的建造大师需要主建筑 3 级，才能建造市场或兵营这类重要建筑。');
+tz_def('Q25_17_ORDER', '任务：</p>把你的主建筑升到 3 级。');
+tz_def('Q25_17_RESP', '干得好，主建筑已升到 3 级。<br><br>升级之后，建造大师能造更多种类的建筑，速度也更快。');
 
-tz_def('Q25_18', '任务 18: Advanced!');
+tz_def('Q25_18', '任务 18: 进阶！');
 tz_def('Q25_18_DESC', '再去玩家统计里查一次你的排名，享受成长的喜悦吧。');
 tz_def('Q25_18_ORDER', '任务：</p>到统计里查出你的排名，填在这里。');
 tz_def('Q25_18_RESP', '干得好！这就是你当前的排名。');
 
-tz_def('Q25_19', '任务 19: Weapons or Dough');
+tz_def('Q25_19', '任务 19: 动武还是经商');
 tz_def('Q25_19_DESC', '现在你要做个选择：要么和平通商，要么成为令人闻风丧胆的战士。<br><br>造市场需要谷仓，造兵营需要集结点。');
 tz_def('Q25_19_BUTN', '经济');
 tz_def('Q25_19_BUTN1', '军事');
 
-tz_def('Q25_20', '任务 19: Economy');
+tz_def('Q25_20', '任务 19: 经济');
 tz_def('Q25_20_DESC', '你选择了贸易与经济。黄金时代在等着你！');
 tz_def('Q25_20_ORDER', '任务：</p>建造一座谷仓。');
 tz_def('Q25_20_RESP', '干得好！有了谷仓，你可以储存更多小麦。');
 
-tz_def('Q25_21', '任务 20: Warehouse');
+tz_def('Q25_21', '任务 20: 仓库');
 tz_def('Q25_21_DESC', '不只粮食要存好，其他资源存放不当也会浪费。建造一座仓库！');
 tz_def('Q25_21_ORDER', '任务：</p>建造一座仓库。');
 tz_def('Q25_21_RESP', '；干得好，你的仓库完工了……&rdquo;</i><br>现在你已满足建造市场的全部前置条件。');
 
-tz_def('Q25_22', '任务 21: Marketplace.');
+tz_def('Q25_22', '任务 21: 市场');
 tz_def('Q25_22_DESC', '；建造一座市场，这样你就能和其他玩家交易了。');
 tz_def('Q25_22_ORDER', '任务：</p>请建造一座市场。');
 tz_def('Q25_22_RESP', '市场已完工。现在你可以发布自己的报价，也可以接受别人的报价了！发布报价时，想想其他玩家最需要什么，那样才能赚得更多。');
 
-tz_def('Q25_23', '任务 19: Military');
+tz_def('Q25_23', '任务 19: 军事');
 tz_def('Q25_23_DESC', '勇敢的决定。要派出部队，你需要一个集结点。<br><br>集结点必须建在特定的建筑位上。那个 ');
 tz_def('Q25_23_DESC1', ' 建筑位。');
-tz_def('Q25_23_DESC2', ' 位于市政厅右侧、略靠下的位置，建筑位本身是弧形的。');
+tz_def('Q25_23_DESC2', ' 位于主建筑右侧、略靠下的位置，建筑位本身是弧形的。');
 tz_def('Q25_23_ORDER', '任务：</p>建造一个集结点。');
 tz_def('Q25_23_RESP', '你的集结点立起来了！迈向征服世界的好一步！');
 
-tz_def('Q25_24', '任务 20: Barracks');
-tz_def('Q25_24_DESC', '现在你有 3 级市政厅和一个集结点，也就是说建造兵营的所有前置条件都满足了。<br><br>你可以用兵营训练部队去作战。');
+tz_def('Q25_24', '任务 20: 兵营');
+tz_def('Q25_24_DESC', '现在你有 3 级主建筑和一个集结点，也就是说建造兵营的所有前置条件都满足了。<br><br>你可以用兵营训练部队去作战。');
 tz_def('Q25_24_ORDER', '任务：</p>建造一座兵营。');
 tz_def('Q25_24_RESP', '干得不错……全国最优秀的教官都聚集于此，把你的士兵练成精锐之师。');
 
-tz_def('Q25_25', '任务 21: Train.');
+tz_def('Q25_25', '任务 21: 训练');
 tz_def('Q25_25_DESC', '有了兵营，你就可以开始练兵了。训练两名 ');
 tz_def('Q25_25_ORDER', '请训练 2 名 ');
 tz_def('Q25_25_RESP', '你辉煌大军的基石已经奠定。<br><br>在派兵去劫掠之前，应该先看看');
 tz_def('Q25_25_RESP1', '战斗模拟器');
 tz_def('Q25_25_RESP2', '，算清楚要无损打赢一只老鼠需要多少部队。');
 
-tz_def('Q25_26', '任务 22: Everything to 2.');
+tz_def('Q25_26', '任务 22: 全部升到 2 级');
 tz_def('Q25_26_DESC', '又到了升级实力与财富根基的时候！这次 1 级可不够……要花上一段时间，但最终一定值得。把你所有的资源田都升到 2 级！');
 tz_def('Q25_26_ORDER', '任务：</p>把所有资源田升到 2 级。');
 tz_def('Q25_26_RESP', '恭喜！你的村庄茁壮成长……');
 
-tz_def('Q25_27', '任务 23: Friends.');
+tz_def('Q25_27', '任务 23: 朋友');
 
-tz_def('Q25_28', '任务 24: Construct Embassy.');
+tz_def('Q25_28', '任务 24: 建造大使馆');
 tz_def('Q25_28_DESC', 'Travian 的世界很危险。你已经建了地窖来防备进攻者。<br><br>一个好的联盟能给你更好的保护。');
 tz_def('Q25_28_ORDER', '任务：</p>要接受联盟邀请，先建造一座大使馆。');
 tz_def('Q25_28_RESP', '没错！有了大使馆，你可以等待联盟的邀请，也可以在大使馆 3 级时自建一个联盟。');
 
-tz_def('Q25_29', '任务 25: Alliance.');
+tz_def('Q25_29', '任务 25: 联盟');
 tz_def('Q25_29_DESC', '团队合作在 Travian 中很重要。玩家们会组织成联盟共同行动。从本地区的联盟那里收到邀请并加入它；或者你自己创建一个联盟，这需要 3 级大使馆。');
 tz_def('Q25_29_ORDER', '任务：</p>加入一个联盟，或自建一个联盟。');
 tz_def('Q25_29_RESP', '干得好！现在你属于一个叫');
@@ -1965,13 +1965,13 @@ tz_def('CURRENT_SPEED', '当前行军速度加成:');
 tz_def('SPEED_LEVEL', '行军速度加成在等级');
 tz_def('TOURNAMENTSQUARE_DESC', '在竞技场，你的部队日复一日地训练，他们的耐力得到了提升。竞技场等级越高，士兵进行 '.TS_THRESHOLD.' 格以上的行军将更快。');
 
-tz_def('MAINBUILDING', '村庄大楼');
+tz_def('MAINBUILDING', '主建筑');
 tz_def('CURRENT_CONSTRUCTION_TIME', '当前建造速度:');
 tz_def('CONSTRUCTION_TIME_LEVEL', '建造速度在等级');
 tz_def('DEMOLITION_BUILDING', '拆除建筑:</h2><p>如果你不再需要某个建筑，你可以在这里下令拆除。</p>');
 tz_def('DEMOLISH', '拆除');
 tz_def('DEMOLITION_OF', '拆除');
-tz_def('MAINBUILDING_DESC', '村庄大楼是建筑大师的住所。村庄大楼等级越高，建筑的建造速度就越快。');
+tz_def('MAINBUILDING_DESC', '主建筑是建筑大师的住所。主建筑等级越高，建筑的建造速度就越快。');
 
 tz_def('RALLYPOINT', '集结点');
 tz_def('RALLYPOINT_COMMENCE', '当 '.RALLYPOINT.' 建造完毕时，将显示部队动向');
@@ -2118,11 +2118,11 @@ tz_def('SHOW_MORE', '显示更多');
 tz_def('HIDE_MORE', '隐藏更多');
 tz_def('ACADEMY_DESC', '学院里可以研究新的兵种。更好的兵种通常需要更高等级的学院来解锁。');
 
-tz_def('CRANNY', '山洞');
+tz_def('CRANNY', '地窖');
 tz_def('CURRENT_HIDDEN_UNITS', '目前可以保护的各类资源:');
 tz_def('HIDDEN_UNITS_LEVEL', '保护的资源数量在等级');
 tz_def('UNITS', '单位');
-tz_def('CRANNY_DESC', '在村庄被攻击时，山洞隐藏的资源可以不被掠夺。');
+tz_def('CRANNY_DESC', '在村庄被攻击时，地窖隐藏的资源可以不被掠夺。');
 
 tz_def('TOWNHALL', '市政厅');
 tz_def('CELEBRATIONS_COMMENCE_TOWNHALL', '市政厅建造完成后才可以开始举办庆典。');
@@ -2637,8 +2637,8 @@ tz_def('CONF_SERV_STORMULTIPLER', '仓储容量倍率');
 tz_def('CONF_SERV_STORMULTIPLER_TOOLTIP', '倍率为 1 时，满级仓库可存放每种资源 80,000 单位；倍率为 2 时为 160,000。无主绿洲每种资源的储量上限也按此倍率调整，基础值为 800。');
 tz_def('CONF_SERV_TRADCAPACITY', '商人运量倍率');
 tz_def('CONF_SERV_TRADCAPACITY_TOOLTIP', '倍率为 1 时，罗马、高卢和条顿商人的基础运量分别为 500、750 和 1,000；倍率为 2 时运量翻倍。');
-tz_def('CONF_SERV_CRANCAPACITY', '山洞容量倍率');
-tz_def('CONF_SERV_CRANCAPACITY_TOOLTIP', '倍率为 1 时，罗马和条顿山洞可保护 1,000 单位资源，高卢为 2,000；倍率为 2 时容量翻倍。');
+tz_def('CONF_SERV_CRANCAPACITY', '地窖容量倍率');
+tz_def('CONF_SERV_CRANCAPACITY_TOOLTIP', '倍率为 1 时，罗马和条顿地窖可保护 1,000 单位资源，高卢为 2,000；倍率为 2 时容量翻倍。');
 tz_def('CONF_SERV_TRAPCAPACITY', '陷阱容量倍率');
 tz_def('CONF_SERV_TRAPCAPACITY_TOOLTIP', '倍率为 1 时，20 级高卢陷阱机可容纳 400 个陷阱；倍率为 2 时为 800。');
 tz_def('CONF_SERV_NATUNITSMULTIPLIER', '纳塔驻军倍率');
@@ -2898,6 +2898,12 @@ tz_def('TZ_PREVIEW', '预览');
 tz_def('TZ_PREVIEW_2', '预览');
 tz_def('TZ_PROGRESS_OF_YOUR_INVITED_FRIENDS', '您邀请的好友的进度');
 tz_def('TZ_QUIT_ALLIANCE', '退出联盟');
+tz_def('NO_EVENTS', '暂无事件');
+tz_def('NO_ALLIANCES_FOUND', '未找到联盟');
+tz_def('TZ_MANAGE_FORUMS', '管理论坛');
+tz_def('TZ_IGMS_TO_EVERY_ALLIANCE_MEMBER', '向全体联盟成员发送私信');
+tz_def('TZ_HERE_YOU_CAN_GRANT_THE_PLAYERS', '您可以在此授予联盟成员权限与职位。');
+tz_def('TZ_CHANGE_ALLIANCE_DESCRIPTION', '修改联盟描述');
 tz_def('TZ_REGISTER_FOR_THE_GAME', '注册游戏');
 tz_def('TZ_REGISTRATION', '注册');
 tz_def('TZ_SENT', '已发送：');
@@ -2906,7 +2912,7 @@ tz_def('TZ_SMILIES_2', '表情');
 tz_def('TZ_STONEMASON_S_LODGE', '石匠铺');
 tz_def('TZ_TAG', '标签：');
 tz_def('TZ_TARGET_VILLAGE', '目标村庄：');
-tz_def('TZ_TASK_10_CRANNY', '任务 10：藏匿处');
+tz_def('TZ_TASK_10_CRANNY', '任务 10：地窖');
 tz_def('TZ_TASK_11_TO_TWO', '任务 11：升至二级。');
 tz_def('TZ_TASK_12_INSTRUCTIONS', '任务 12：说明');
 tz_def('TZ_TASK_13_MAIN_BUILDING', '任务 13：主建筑');
@@ -2993,7 +2999,7 @@ tz_def('TZ_COMBAT_SIMULATOR', '战斗模拟器');
 tz_def('TZ_COMPLETE_DEMOLITION_10', '完全拆除（10');
 tz_def('TZ_CONFEDERATION_FORUM', '联邦论坛');
 tz_def('TZ_CONFIRM_WITH_PASSWORD', '用密码确认：');
-tz_def('TZ_CONSTRUCT_A_CRANNY', '建造藏匿处。');
+tz_def('TZ_CONSTRUCT_A_CRANNY', '建造地窖。');
 tz_def('TZ_CONSTRUCT_A_GRANARY', '建造粮仓。');
 tz_def('TZ_CONSTRUCT_A_RALLY_POINT', '建造集结点。');
 tz_def('TZ_CONSTRUCT_A_WOODCUTTER', '建造伐木场。');
@@ -3287,7 +3293,7 @@ tz_def('TZ_AFTER_TAKING_CARE_OF_YOUR_RESOURCE', '在保证资源供应后，您�
 tz_def('TZ_ANY_SALES_OR_PURCHASES_CONCERNING', '任何涉及真实货币、关于账户、单位、村庄、资源、服务或 Travian 任何其他方面的买卖均不允许。出售 Travian 账户以及与拍卖网站或其他金钱交易相关的任何间接转让（即使作为礼物）均不允许。');
 tz_def('TZ_AS_A_LEADER_YOU_CAN_ONLY_CHANGE_YO', '作为领袖，您只能更改您的头衔。您的权限保持最高。');
 tz_def('TZ_A_SITTER_CAN_LOG_INTO_YOUR_ACCOUNT', '代理人可以使用您的名字和他/她的密码登录您的账户。您最多可以有两名代理人。');
-tz_def('TZ_A_WAREHOUSE_AND_A_GRANARY_ENABLE_Y', '仓库和粮仓让您能储存更多资源。藏匿处可保护您的资源不被敌方掠夺者偷走。');
+tz_def('TZ_A_WAREHOUSE_AND_A_GRANARY_ENABLE_Y', '仓库和粮仓让您能储存更多资源。地窖可保护您的资源不被敌方掠夺者偷走。');
 tz_def('TZ_BECAUSE_YOU_ARE_THE_ALLIANCE_FOUND', '由于您是联盟创始人，离开前需要选择一位接替的创始人。');
 tz_def('TZ_BEFORE_YOU_EXPAND_YOUR_VILLAGE_S_B', '在扩建村庄建筑之前，您应该开发一些资源田以增加资源供应。');
 tz_def('TZ_BLACKMAILING_PLAYERS_IN_A_WAY_THAT', '以违反 Travian 任何规则（依据一般条款与条件）的方式勒索玩家。');
@@ -4396,6 +4402,12 @@ tz_def('TZ_THE_LARGEST_VIKINGS', '最强大的维京人');
 tz_def('TZ_WILL_SPAWN_IN_ARTIFACTS', '宝物');
 tz_def('TZ_WILL_SPAWN_IN_PLAN', '世界奇观图纸');
 tz_def('TZ_WILL_SPAWN_IN_WW', '世界奇观村庄');
+tz_def('TZ_WS_ATTACK_TYPE', '攻击方式');
+tz_def('TZ_WS_NORMAL_ATTACK', '普通攻击');
+tz_def('TZ_WS_RAM_HINT', '掠夺时冲撞车不会破坏城墙。');
+tz_def('TZ_WS_CATAPULT_HINT', '掠夺时投石车不会射击。');
+tz_def('TZ_WS_RAM_DAMAGE', '冲撞车攻击后，城墙从 <b>%1$d</b> 级变为 <b>%2$d</b> 级。');
+tz_def('TZ_WS_CATAPULT_DAMAGE', '投石车攻击后，目标建筑从 <b>%1$d</b> 级变为 <b>%2$d</b> 级。');
 tz_def('TZ_WS_APPLIED', '本次模拟已自动计入：');
 tz_def('TZ_WS_ITEM_STRENGTH', '装备强度');
 tz_def('TZ_WS_ITEM_UNIT', '武器加成');

@@ -51,7 +51,7 @@ include("alli_menu.tpl");
 
         <tr>
             <th colspan="2">
-                Here you can grant the players from your alliance rights & positions.
+                <?php echo TZ_HERE_YOU_CAN_GRANT_THE_PLAYERS; ?>
             </th>
         </tr>
 

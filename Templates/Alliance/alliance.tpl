@@ -116,7 +116,7 @@ if ($totalRanks > 0) {
 
 } else {
 
-    echo "<tr><td class=\"none\" colspan=\"5\">No alliance's found</td></tr>";
+    echo "<tr><td class=\"none\" colspan=\"5\"><?php echo NO_ALLIANCES_FOUND; ?></td></tr>";
 
 }
 ?>
