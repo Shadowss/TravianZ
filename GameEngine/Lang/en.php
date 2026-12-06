@@ -946,6 +946,11 @@ tz_def('VILLAGE_OF_THE_ELDERS_TROOPS', 'village of the elders troops');
 
 //SEND TROOP
 tz_def('REINFORCE', 'Reinforcement');
+tz_def('TZ_DISPATCH_TO', '%1$s to %2$s');
+tz_def('TZ_DISPATCH_MILITARY', 'Military');
+tz_def('TZ_DISPATCH_ONLY', 'only');
+tz_def('TZ_DISPATCH_LOSE_PROTECTION', 'Caution: attacking another player will end your beginner protection!');
+tz_def('TZ_DISPATCH_TARGET_PROTECTED', 'This player currently has beginner protection.');
 tz_def('NORMALATTACK', 'Normal Attack');
 tz_def('RAID', 'Raid');
 tz_def('OR', 'or');

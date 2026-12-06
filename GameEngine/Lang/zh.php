@@ -1808,6 +1808,11 @@ tz_def('VILLAGE_OF_THE_ELDERS_TROOPS', '旧部队的村庄');
 
 //SEND TROOP
 tz_def('REINFORCE', '增援');
+tz_def('TZ_DISPATCH_TO', '%1$s：%2$s');
+tz_def('TZ_DISPATCH_MILITARY', '军事设施');
+tz_def('TZ_DISPATCH_ONLY', '只会');
+tz_def('TZ_DISPATCH_LOSE_PROTECTION', '注意：攻击其他玩家将结束你的新手保护！');
+tz_def('TZ_DISPATCH_TARGET_PROTECTED', '该玩家目前处于新手保护期。');
 tz_def('NORMALATTACK', '强攻');
 tz_def('RAID', '掠夺');
 tz_def('OR', '或');
