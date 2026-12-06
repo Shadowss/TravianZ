@@ -34,10 +34,9 @@ if($bid > 0){
     $rep = $database->getNotice2($bid);
     if(!$rep) die(sprintf(ADM_LOOKUP_REPORT_MISSING,$bid));
     $isAdmin = true;
-    $message = new Message();
     // Archived entries retain their original notice type in the archive column.
     if ((int)$rep['ntype'] === 9) $rep['ntype'] = (int)$rep['archive'];
-    $message->readingNotice = $rep;
+    $message = new Message($rep);
    ?>
     <link href="../<?php echo GP_LOCATE;?>lang/en/lang.css?f4b7d" rel="stylesheet" type="text/css">
     <link href="../<?php echo GP_LOCATE;?>lang/en/compact.css?f4b7i" rel="stylesheet" type="text/css">
