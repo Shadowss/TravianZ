@@ -145,7 +145,7 @@ if ($hasHero) {
 <tr>
     <th><?php echo UPKEEP; ?></th>
     <td colspan="11">
-        <?php echo $technology->getUpkeep($unitarray, $dataarray[2]); ?>
+        <?php echo $technology->getUpkeep($unitarray, $dataarray[2], !empty($isAdmin) ? (int)$message->readingNotice['toWref'] : 0); ?>
         <img src="img/x.gif" class="r4" title="<?php echo CROP; ?>" alt="<?php echo CROP; ?>" /> per hour
     </td>
 </tr>
