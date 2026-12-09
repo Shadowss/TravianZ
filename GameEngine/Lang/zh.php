@@ -2084,7 +2084,7 @@ tz_def('ACCEPT', '接受');
 tz_def('NO_INVITATIONS', '没有有效的邀请。');
 tz_def('NO_CREATE_ALLIANCE', '被封禁的玩家不能创建联盟。');
 tz_def('FOUND_ALLIANCE', '创建联盟');
-tz_def('EMBASSY_DESC', '大使馆是进行外交活动的场所。 The higher its level the more options the king gains.');
+tz_def('EMBASSY_DESC', '大使馆是处理外交事务的场所。大使馆达到 1 级即可加入联盟，达到 3 级即可创建联盟。一个联盟最多可容纳 60 名成员。');
 
 tz_def('BARRACKS', '兵营');
 tz_def('QUANTITY', '数量');
@@ -2199,7 +2199,7 @@ tz_def('CRANNY_DECRESE', '地窖容量减少');
 tz_def('WW_BUILDING_PLAN', '你可以建造世界奇观');
 tz_def('NO_WW', '当前没有世界奇观');
 tz_def('NO_PREVIOUS_OWNERS', '没有前任主人。');
-tz_def('TREASURY_DESC', '帝国最珍贵的财富保存在宝物库中。宝物库只能存下一件宝物。获得宝物后需要存放一段时间才开始生效。After you have captured an artefact it takes 24 hours on a normal server or 12 hours on a thrice speed server to be effective.');
+tz_def('TREASURY_DESC', '宝物库用于存放宝物，每座宝物库同时只能存放一件。存放小型宝物需要 10 级宝物库，存放大型宝物需要 20 级宝物库。');
 
 tz_def('TRADEOFFICE', '交易所');
 tz_def('CURRENT_MERCHANT', '当前商人运载量:');
