@@ -223,7 +223,7 @@ if ($page !== '') {
             break;
 
         case 'map_tile':
-            $subpage                 = 'Map Tile';
+            $subpage                 = ADMIN_MAP_TILE;
             $not_include_mootools_js = true;
             break;
 
@@ -345,7 +345,7 @@ if ($page !== '') {
             if ($uid !== null) {
                 $displayarray = $database->getUserArray($uid, 1);
                 $user         = $displayarray;
-                $subpage      = 'Player Details (' . e($user['username']) . ')';
+                $subpage      = ADMIN_PLAYER_DETAILS . ' (' . e($user['username']) . ')';
             } else {
                 $subpage = ADMIN_PLAYER_DETAILS . ' (' . ADMIN_NO_PLAYER . ')';
             }
@@ -446,8 +446,8 @@ if ($page !== '') {
             if ($uid !== null) {
                 $player  = admin_get_user_by_id($uid);
                 $subpage = $player
-                    ? 'User Logins (' . e($player['username']) . ')'
-                    : 'User Logins (player not found)';
+                    ? ADMIN_USER_LOGINS . ' (' . e($player['username']) . ')'
+                    : ADMIN_USER_LOGINS . ' (' . ADMIN_NO_PLAYER . ')';
             } else {
                 $subpage = ADMIN_USER_LOGINS . ' (' . ADMIN_NO_PLAYER . ')';
             }
@@ -458,8 +458,8 @@ if ($page !== '') {
             if ($uid !== null) {
                 $player  = admin_get_user_by_id($uid);
                 $subpage = $player
-                    ? 'User Illegals Log (' . e($player['username']) . ')'
-                    : 'User Illegals Log (player not found)';
+                    ? ADMIN_USER_ILLEGALS_LOG . ' (' . e($player['username']) . ')'
+                    : ADMIN_USER_ILLEGALS_LOG . ' (' . ADMIN_NO_PLAYER . ')';
             } else {
                 $subpage = ADMIN_USER_ILLEGALS_LOG . ' (' . ADMIN_NO_PLAYER . ')';
             }
@@ -564,7 +564,7 @@ if ($page !== '') {
             $aid = admin_input_id($_GET, 'aid');
             if ($aid !== null) {
                 $alidata = $database->getAlliance($aid);
-                $subpage = $alidata ? 'Alliance (' . e($alidata['tag']) . ')' : 'Alliance (ID ' . $aid . ' not found)';
+                $subpage = $alidata ? ADMIN_ALLIANCE . ' (' . e($alidata['tag']) . ')' : sprintf(ADM_TAB_ALLY_MISSING,$aid);
             } else {
                 $subpage = ADMIN_ALLIANCE;
             }
@@ -574,7 +574,7 @@ if ($page !== '') {
             $aid = admin_input_id($_GET, 'aid');
             if ($aid !== null) {
                 $alidata = $database->getAlliance($aid);
-                $subpage = $alidata ? 'Edit Alliance (' . e($alidata['tag']) . ')' : 'Edit Alliance';
+                $subpage = $alidata ? ADMIN_EDIT_ALLIANCE . ' (' . e($alidata['tag']) . ')' : ADMIN_EDIT_ALLIANCE;
             } else {
                 $subpage = ADMIN_EDIT_ALLIANCE;
             }
@@ -584,7 +584,7 @@ if ($page !== '') {
             $aid = admin_input_id($_GET, 'aid');
             if ($aid !== null) {
                 $alidata = $database->getAlliance($aid);
-                $subpage = $alidata ? 'Delete Alliance (' . e($alidata['tag']) . ')' : 'Delete Alliance';
+                $subpage = $alidata ? ADMIN_DELETE_ALLIANCE . ' (' . e($alidata['tag']) . ')' : ADMIN_DELETE_ALLIANCE;
             } else {
                 $subpage = ADMIN_DELETE_ALLIANCE;
             }

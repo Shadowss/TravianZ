@@ -58,7 +58,7 @@ if (isset($_GET['z'])) {
                     <input class="radio" name="c" value="2" type="radio"
                         <?php if ($reinforcementChecked) echo 'checked="checked"'; ?>
                         <?php echo $disabledr; ?>>
-                    Reinforcement
+                    <?= REINFORCEMENT ?>
                 </label>
             </td>
             <td class="vil">
@@ -71,7 +71,7 @@ if (isset($_GET['z'])) {
             <td class="sel">
                 <label>
                     <input class="radio" name="c" value="3" type="radio" <?php echo $disabled; ?>>
-                    Normal attack
+                    <?= NORMALATTACK ?>
                 </label>
             </td>
             <td class="or"><?php echo constant('OR'); ?></td>
@@ -81,7 +81,7 @@ if (isset($_GET['z'])) {
                 <label>
                     <input class="radio" name="c" value="4" type="radio"
                         <?php if ($raidChecked) echo 'checked="checked"'; ?>>
-                    Raid
+                    <?= RAID ?>
                 </label>
             </td>
             <td class="target">
@@ -94,7 +94,7 @@ if (isset($_GET['z'])) {
     </tbody>
 </table>
 
-<button value="ok" name="s1" id="btn_ok" class="trav_buttons" alt="OK" onclick="this.disabled=true;this.form.submit();"><?php echo TZ_OK_2; ?></button>
+<button value="ok" name="s1" id="btn_ok" class="trav_buttons" alt="<?= TZ_OK_2 ?>" onclick="this.disabled=true;this.form.submit();"><?php echo TZ_OK_2; ?></button>
 </form>
 <p class="error"><?php echo $form->getError('error'); ?></p>
 </div>

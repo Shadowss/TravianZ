@@ -4,6 +4,48 @@ if (!function_exists('tz_def')) {
     function tz_def($k, $v) { if (!defined($k)) { define($k, $v); } }
 }
 
+// Administration pages and filters
+tz_def('ADM_LOOKUP_NOW_COUNT', '%d online');
+tz_def('ADM_LOOKUP_LAST_ACTION', 'Last action');
+tz_def('ADM_LOOKUP_JUST_NOW', 'just now');
+tz_def('ADM_LOOKUP_MIN_AGO', '%d min ago');
+tz_def('ADM_LOOKUP_ACCESS_LEVEL', 'Level %d');
+tz_def('ADM_LOOKUP_KIND', 'Search %s');
+tz_def('ADM_LOOKUP_PLAYERS', 'Players');
+tz_def('ADM_LOOKUP_ALLIANCES', 'Alliances');
+tz_def('ADM_LOOKUP_VILLAGES', 'Villages');
+tz_def('ADM_LOOKUP_EMAILS', 'E-mails');
+tz_def('ADM_LOOKUP_IPS', 'IP addresses');
+tz_def('ADM_LOOKUP_DELETED', 'Deleted players');
+tz_def('ADM_LOOKUP_REMOVED', 'User was deleted successfully.');
+tz_def('ADM_LOOKUP_FOUND', '%s found: %d');
+tz_def('ADM_LOOKUP_NO_MATCHES', 'No results');
+tz_def('ADM_LOOKUP_VILLAGE_QUERY', 'Village name: %s');
+tz_def('ADM_LOOKUP_REPORT_MISSING', 'Report #%d does not exist.');
+tz_def('ADM_TAB_SETTLE', 'Settlement');
+tz_def('ADM_TAB_SPY', 'Spy');
+tz_def('ADM_TAB_INVENTORY', 'Inventory');
+tz_def('ADM_TAB_AUCTIONS', 'Open auctions');
+tz_def('ADM_TAB_BIDS', 'Bids');
+tz_def('ADM_TAB_NO_OASES', 'No oases');
+tz_def('ADM_TAB_REASON_PUSH', 'Pushing');
+tz_def('ADM_TAB_REASON_CHEAT', 'Cheat');
+tz_def('ADM_TAB_REASON_HACK', 'Hack');
+tz_def('ADM_TAB_REASON_BUG', 'Bug');
+tz_def('ADM_TAB_REASON_NAME', 'Bad name');
+tz_def('ADM_TAB_REASON_MULTI', 'Multi-account');
+tz_def('ADM_TAB_REASON_SWEAR', 'Swearing');
+tz_def('ADM_TAB_SYSTEM', 'System');
+tz_def('ADM_TAB_TRADES', 'Trades');
+tz_def('ADM_TAB_UNBAN', 'Unban');
+tz_def('ADM_TAB_POOL', 'Resources in pool');
+tz_def('ADM_TAB_RANGE', '%s days');
+tz_def('ADM_TAB_EMPTY_RANGE', 'No users in this range');
+tz_def('ADM_TAB_AGO', '%d d %d h ago');
+tz_def('ADM_TAB_FOUND', '%d found');
+tz_def('ADM_TAB_ALLY_MISSING', 'Alliance (ID %d not found)');
+
+
 // Administration interface
 tz_def('ADM_UI_ACTIVE', 'Enabled');
 tz_def('ADM_UI_INACTIVE', 'Disabled');
@@ -904,6 +946,11 @@ tz_def('VILLAGE_OF_THE_ELDERS_TROOPS', 'village of the elders troops');
 
 //SEND TROOP
 tz_def('REINFORCE', 'Reinforcement');
+tz_def('TZ_DISPATCH_TO', '%1$s to %2$s');
+tz_def('TZ_DISPATCH_MILITARY', 'Military');
+tz_def('TZ_DISPATCH_ONLY', 'only');
+tz_def('TZ_DISPATCH_LOSE_PROTECTION', 'Caution: attacking another player will end your beginner protection!');
+tz_def('TZ_DISPATCH_TARGET_PROTECTED', 'This player currently has beginner protection.');
 tz_def('NORMALATTACK', 'Normal Attack');
 tz_def('RAID', 'Raid');
 tz_def('OR', 'or');
@@ -2087,6 +2134,12 @@ tz_def('TZ_PREVIEW', 'Preview');
 tz_def('TZ_PREVIEW_2', 'preview');
 tz_def('TZ_PROGRESS_OF_YOUR_INVITED_FRIENDS', 'Progress of your invited friends');
 tz_def('TZ_QUIT_ALLIANCE', 'Quit alliance');
+tz_def('NO_EVENTS', 'No events');
+tz_def('NO_ALLIANCES_FOUND', "No alliance's found");
+tz_def('TZ_MANAGE_FORUMS', 'Manage forums');
+tz_def('TZ_IGMS_TO_EVERY_ALLIANCE_MEMBER', 'IGMs to every alliance member');
+tz_def('TZ_HERE_YOU_CAN_GRANT_THE_PLAYERS', 'Here you can grant the players from your alliance rights & positions.');
+tz_def('TZ_CHANGE_ALLIANCE_DESCRIPTION', 'Change alliance description');
 tz_def('TZ_REGISTER_FOR_THE_GAME', 'register for the game');
 tz_def('TZ_REGISTRATION', 'registration');
 tz_def('TZ_SENT', 'Sent:');
@@ -4349,6 +4402,12 @@ tz_def('CONF_SERV_NATARS_WW_START_DELAY_TOOLTIP', 'How many days after the const
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 // SIMULATOR - bonusuri proprii incluse automat
 //////////////////////////////////////////////////////////////////////////////////////////////////////
+tz_def('TZ_WS_ATTACK_TYPE', 'Type of attack');
+tz_def('TZ_WS_NORMAL_ATTACK', 'Normal attack');
+tz_def('TZ_WS_RAM_HINT', 'Rams do not damage walls during raids.');
+tz_def('TZ_WS_CATAPULT_HINT', 'Catapults do not fire during raids.');
+tz_def('TZ_WS_RAM_DAMAGE', 'Wall level after ram attack: <b>%1$d</b> → <b>%2$d</b>');
+tz_def('TZ_WS_CATAPULT_DAMAGE', 'Building level after catapult attack: <b>%1$d</b> → <b>%2$d</b>');
 tz_def('TZ_WS_APPLIED', 'Automatically included in this simulation:');
 tz_def('TZ_WS_ITEM_STRENGTH', 'Equipment strength');
 tz_def('TZ_WS_ITEM_UNIT', 'Weapon bonus');

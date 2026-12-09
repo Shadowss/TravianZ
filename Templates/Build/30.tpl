@@ -38,7 +38,7 @@ $level = (int)$village->resarray['f'.$id];
             <thead><tr><td><?php echo NAME;?></td><td><?php echo QUANTITY;?></td><td><?php echo MAX;?></td></tr></thead>
             <tbody><?php include("30_train.tpl");?></tbody>
         </table>
-        <p><input type="image" id="btn_train" class="dynamic_img" value="ok" name="s1" src="img/x.gif" alt="<?php echo TRAIN; ?>" /></p>
+        <p><button type="submit" id="btn_train" class="trav_buttons" name="s1" value="ok"><?php echo TRAIN; ?></button></p>
     </form>
     <?php else:?>
         <b><?php echo TRAINING_COMMENCE_GREATSTABLE;?></b><br />

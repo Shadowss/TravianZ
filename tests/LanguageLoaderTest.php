@@ -49,7 +49,7 @@ function run_language_case($language)
         'zh' => [
             'tribe' => '罗马',
             'welcome' => '欢迎来到 Test Server',
-            'fallback' => ['TRIBE7', 'Egyptians'],
+            'egyptians' => '埃及人',
         ],
     ];
 
@@ -78,6 +78,10 @@ function run_language_case($language)
         $language . ': selected $lang values must survive the English fallback'
     );
     assert_same($loaded, $GLOBALS['lang'], $language . ': loader must publish the merged global array');
+
+    if (isset($expected[$language]['egyptians'])) {
+        assert_same($expected[$language]['egyptians'], TRIBE7, 'Chinese tribe name must be localized');
+    }
 
     if (isset($expected[$language]['fallback'])) {
         [$constant, $value] = $expected[$language]['fallback'];

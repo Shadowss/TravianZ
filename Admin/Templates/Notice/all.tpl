@@ -28,8 +28,8 @@ $noticeClass =
 		class="row_table_data">
 		<thead>
 			<tr>
-				<th colspan="1">Subject:</th>
-				<th class="sent"><a href="admin.php?p=report&s=0&amp;o=1">Sent</a></th>
+				<th colspan="1"><?= SUBJECT ?></th>
+				<th class="sent"><a href="admin.php?p=report&s=0&amp;o=1"><?= SENT ?></a></th>
 			</tr>
 		</thead>
 		<tfoot>

@@ -151,9 +151,9 @@ function logCategory($entry) {
   <div class="log-filters" id="logFilters">
     <?php
     $cats = [
-        'all'=>'All','BAN'=>'🔨 Ban','UNBAN'=>'🔓 Unban','GOLD'=>'💰 Gold',
-        'PLUS'=>'⭐ Plus','BONUS'=>'📈 Bonus','VILLAGE'=>'🏘 Village',
-        'MESSAGE'=>'✉ Message','RESET'=>'⚙ Reset','OTHER'=>'📝 Other'
+        'all'=>ADM_ALL,'BAN'=>'🔨 '.ADMIN_BAN,'UNBAN'=>'🔓 '.ADM_TAB_UNBAN,'GOLD'=>'💰 '.ADMIN_GOLD,
+        'PLUS'=>'⭐ Plus','BONUS'=>'📈 '.ADM_BONUS,'VILLAGE'=>'🏘 '.ADM_VILLAGE,
+        'MESSAGE'=>'✉ '.ADM_MESSAGE,'RESET'=>'⚙ '.ADM_RESET,'OTHER'=>'📝 '.TZ_OTHER
     ];
     $curCat = ($catFilter === '' ? 'ALL' : $catFilter);
     foreach ($cats as $key=>$label):
@@ -192,7 +192,7 @@ foreach($paged as $e) {
 <tr data-cat="<?php echo $cat; ?>">
   <td>#<?php echo $e['id'] % 1000000; ?></td>
   <td><?php echo $adminLink; ?></td>
-  <td><span class="logCat <?php echo $class; ?>"><?php echo $icon.' '.$cat; ?></span></td>
+  <td><span class="logCat <?php echo $class; ?>"><?php echo $cats[$cat]; ?></span></td>
   <td><?php echo $details; ?></td>
   <td><?php echo $date; ?></td>
 </tr>

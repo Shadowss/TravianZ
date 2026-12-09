@@ -2,7 +2,7 @@
 				<thead>
 					<tr>
 						<td class="role">
-							Defender
+							<?php echo DEFENDER; ?>
 						</td><td>
 								<img src="img/x.gif" class="unit u11" title="<?php echo U11; ?>" alt="<?php echo U11; ?>" />
 							</td><td>
@@ -22,13 +22,13 @@
 							</td><td>
 								<img src="img/x.gif" class="unit u19" title="<?php echo U19; ?>" alt="<?php echo U19; ?>" />
 							</td><td>
-								<img src="img/x.gif" class="unit u20" title="<?php echo U10; ?>" alt="<?php echo U10; ?>" />
+								<img src="img/x.gif" class="unit u20" title="<?php echo U20; ?>" alt="<?php echo U20; ?>" />
 							</td></tr>
 				</thead>
 				<tbody>
 					<tr>
 						<th>
-							Troops
+							<?php echo TROOPS; ?>
 						</th>
                                 <td <?php if (!$form->getValue('a2_11')) { echo "class=\"none\">0"; }else{ echo ">".$form->getValue('a2_11');} ?></td>
                                 <td <?php if (!$form->getValue('a2_12')) { echo "class=\"none\">0"; }else{ echo ">".$form->getValue('a2_12');} ?></td>
@@ -43,7 +43,7 @@
                                 </tr>
 					<tr>
 						<th>
-							Casualties
+							<?php echo CASUALTIES; ?>
 						</th>
                         <td <?php if (!$troops = $form->getValue('a2_11')) { echo "class=\"none\">0"; }else{ echo ">".$dead = round($troops * $_POST['result'][2]);} ?></td>
                         <td <?php if (!$troops = $form->getValue('a2_12')) { echo "class=\"none\">0"; }else{ echo ">".$dead = round($troops * $_POST['result'][2]);} ?></td>

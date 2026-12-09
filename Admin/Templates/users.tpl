@@ -115,13 +115,13 @@ function shortEmail($e){if(!$e)return '-';if(strlen($e)>22)return substr($e,0,19
 <div class="users-wrap">
   <div class="users-head">
     <h2><?php echo ADM_USERS_H; ?></h2>
-    <div style="font-size:11px;color:#94a3b8"><?php echo number_format($totalUsers);?> found</div>
+    <div style="font-size:11px;color:#94a3b8"><?= sprintf(ADM_TAB_FOUND,$totalUsers) ?></div>
   </div>
 
 <div class="users-filters">
   <a href="?p=users&filter=all" class="<?php echo $filter=='all'?'active':'';?>"><?php echo ADM_ALL; ?></a>
   <a href="?p=users&filter=admins" class="<?php echo $filter=='admins'?'active':'';?>"><?php echo ADM_ADMINS; ?></a>
-  <a href="?p=users&filter=normal" class="<?php echo $filter=='normal'?'active':'';?>"><?php echo ADM_NORMAL; ?></a>
+  <a href="?p=users&filter=normal" class="<?php echo $filter=='normal'?'active':'';?>"><?php echo ADM_NORMAL_USER; ?></a>
   <a href="?p=users&filter=banned" class="<?php echo $filter=='banned'?'active':'';?>"><?php echo ADM_BANNED; ?></a>
   <a href="?p=users&filter=online" class="<?php echo $filter=='online'?'active':'';?>"><?php echo ADM_ONLINE; ?></a>
 </div>

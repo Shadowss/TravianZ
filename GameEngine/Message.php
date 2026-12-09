@@ -38,8 +38,13 @@ class Message
 
     private $totalMessage;
 
-    public function __construct()
+    public function __construct(?array $report = null)
     {
+        // Admin report views have a selected notice but no game-player session.
+        if ($report !== null) {
+            $this->readingNotice = $report;
+            return;
+        }
         $req_file = basename($_SERVER['PHP_SELF']);
 
         $this->unread  = $this->checkUnread();
