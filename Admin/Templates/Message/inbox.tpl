@@ -26,9 +26,9 @@
 <table class="msg-table" cellpadding="0" cellspacing="0">
 	<thead>
 		<tr>
-			<th colspan="2">Subject</th>
-			<th>Sender</th>
-			<th class="sent"><a href="nachrichten.php?o=1">Sent</a></th>
+			<th colspan="2"><?= SUBJECT ?></th>
+			<th><?= SENDER ?></th>
+			<th class="sent"><a href="nachrichten.php?o=1"><?= SENT ?></a></th>
 		</tr>
 	</thead>
 	<tbody>

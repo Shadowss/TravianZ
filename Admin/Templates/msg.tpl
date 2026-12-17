@@ -119,10 +119,10 @@ $msgs = $database->query("SELECT * FROM ".TB_PREFIX."mdata WHERE $where ORDER BY
   <div class="msg-head">
     <h1>
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7l-3 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="#3498db"/></svg>
-      Players Messages (<?php echo number_format($total);?>)
+      <?= ADMIN_PLAYERS_MESSAGE ?> (<?php echo number_format($total);?>)
     </h1>
     <div class="filters">
-      <?php foreach(['all'=>'All','inbox'=>'Inbox','sent'=>'Sent','system'=>'System'] as $k=>$v){?>
+      <?php foreach(['all'=>ADM_ALL,'inbox'=>INBOX,'sent'=>SENT,'system'=>ADM_TAB_SYSTEM] as $k=>$v){?>
         <a href="?p=msg&f=<?php echo $k;?>&q=<?php echo urlencode($search);?>" class="<?php echo $filter==$k?'active':'';?>"><?php echo $v;?></a>
       <?php }?>
     </div>
@@ -135,7 +135,7 @@ $msgs = $database->query("SELECT * FROM ".TB_PREFIX."mdata WHERE $where ORDER BY
 
   <div class="msg-grid">
     <?php foreach($msgs as $m){
-        $from = $m['owner']? $database->getUserField($m['owner'],'username',0) : 'System';
+        $from = $m['owner']? $database->getUserField($m['owner'],'username',0) : ADM_TAB_SYSTEM;
         $to = $m['target']? $database->getUserField($m['target'],'username',0) : '-';
         $time = date('d.m H:i',$m['time']);
         $preview = strip_tags($m['message']);

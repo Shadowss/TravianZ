@@ -147,10 +147,10 @@ $historyCount = $banHistory ? mysqli_num_rows($banHistory) : 0;
         <input type="hidden" name="action" value="addBan">
         <div class="row">
           <input type="number" name="uid" placeholder="<?php echo ADM_USER_ID; ?>" required>
-          <select name="reason"><?php foreach(['Pushing','Cheat','Hack','Bug','Bad Name','Multi Account','Swearing'] as $r){ echo "<option>$r</option>"; }?></select>
+          <select name="reason"><?php foreach (['Pushing'=>ADM_TAB_REASON_PUSH,'Cheat'=>ADM_TAB_REASON_CHEAT,'Hack'=>ADM_TAB_REASON_HACK,'Bug'=>ADM_TAB_REASON_BUG,'Bad Name'=>ADM_TAB_REASON_NAME,'Multi Account'=>ADM_TAB_REASON_MULTI,'Swearing'=>ADM_TAB_REASON_SWEAR] as $value=>$label) { echo '<option value="'.$value.'">'.$label.'</option>'; }?></select>
         </div>
         <div class="row two">
-          <select name="time"><?php foreach([1,2,5,10,12] as $h) echo "<option value='".($h*3600)."'>$h hour/s</option>"; foreach([1,2,5,10,30,50,90] as $d) echo "<option value='".($d*86400)."'>$d day/s</option>"; ?><option value="0"><?php echo ADM_FOREVER; ?></option></select>
+          <select name="time"><?php foreach([1,2,5,10,12] as $h) echo "<option value='".($h*3600)."'>$h".ADM_UI_HOURS."</option>"; foreach([1,2,5,10,30,50,90] as $d) echo "<option value='".($d*86400)."'>$d".ADM_UI_DAYS."</option>"; ?><option value="0"><?php echo ADM_FOREVER; ?></option></select>
           <button type="submit"><?php echo ADM_BAN_USER; ?></button>
         </div>
       </form>
@@ -177,10 +177,10 @@ $historyCount = $banHistory ? mysqli_num_rows($banHistory) : 0;
         <input type="hidden" name="action" value="addIpBan">
         <div class="row">
           <input type="text" name="ip" placeholder="<?php echo ADM_IPV4_OR_IPV6; ?>" required>
-          <select name="reason"><?php foreach(['Pushing','Cheat','Hack','Bug','Bad Name','Multi Account','Swearing'] as $r){ echo "<option>$r</option>"; }?></select>
+          <select name="reason"><?php foreach (['Pushing'=>ADM_TAB_REASON_PUSH,'Cheat'=>ADM_TAB_REASON_CHEAT,'Hack'=>ADM_TAB_REASON_HACK,'Bug'=>ADM_TAB_REASON_BUG,'Bad Name'=>ADM_TAB_REASON_NAME,'Multi Account'=>ADM_TAB_REASON_MULTI,'Swearing'=>ADM_TAB_REASON_SWEAR] as $value=>$label) { echo '<option value="'.$value.'">'.$label.'</option>'; }?></select>
         </div>
         <div class="row two">
-          <select name="time"><?php foreach([1,2,5,10,12] as $h) echo "<option value='".($h*3600)."'>$h hour/s</option>"; foreach([1,2,5,10,30,50,90] as $d) echo "<option value='".($d*86400)."'>$d day/s</option>"; ?><option value="0"><?php echo ADM_FOREVER; ?></option></select>
+          <select name="time"><?php foreach([1,2,5,10,12] as $h) echo "<option value='".($h*3600)."'>$h".ADM_UI_HOURS."</option>"; foreach([1,2,5,10,30,50,90] as $d) echo "<option value='".($d*86400)."'>$d".ADM_UI_DAYS."</option>"; ?><option value="0"><?php echo ADM_FOREVER; ?></option></select>
           <button type="submit"><?php echo ADM_BAN_IP; ?></button>
         </div>
       </form>

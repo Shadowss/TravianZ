@@ -57,7 +57,7 @@ $t4SlotNames = [1=>'Helmet',2=>'Body',3=>'Right hand',4=>'Left hand',5=>'Shoes',
 .t4a-msg.err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;}
 </style>
 
-<h2>T4 Hero controls — user #<?php echo $id; ?>
+<h2><?= ADMIN_T4_HERO_CONTROLS ?> — <?= ADM_PLAYER ?> #<?php echo $id; ?>
     <small><a href="admin.php?p=editHero&uid=<?php echo $id; ?>"><?php echo ADM_CLASSIC_HERO_EDITOR; ?></a></small>
 </h2>
 
@@ -95,7 +95,7 @@ $t4SlotNames = [1=>'Helmet',2=>'Body',3=>'Right hand',4=>'Left hand',5=>'Shoes',
 </div>
 
 <div class="t4a-card">
-    <h3>Inventory (<?php echo count($t4Inventory); ?>)</h3>
+    <h3><?= ADM_TAB_INVENTORY ?> (<?php echo count($t4Inventory); ?>)</h3>
     <div class="body">
     <?php if (count($t4Inventory)) { ?>
         <table class="t4a-table">
@@ -125,7 +125,7 @@ $t4SlotNames = [1=>'Helmet',2=>'Body',3=>'Right hand',4=>'Left hand',5=>'Shoes',
 </div>
 
 <div class="t4a-card">
-    <h3>Open auctions by this player (<?php echo count($t4Sales); ?>) / bids (<?php echo count($t4Bids); ?>)</h3>
+    <h3><?= ADM_TAB_AUCTIONS ?> (<?php echo count($t4Sales); ?>) / <?= ADM_TAB_BIDS ?> (<?php echo count($t4Bids); ?>)</h3>
     <div class="body">
     <?php if (count($t4Sales) || count($t4Bids)) { ?>
         <table class="t4a-table">

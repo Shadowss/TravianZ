@@ -46,7 +46,7 @@ if($result){
 </style>
 
 <div class="search-wrap">
-  <div class="search-head">Found IPs (<?php echo count($rows);?>)</div>
+  <div class="search-head"><?= sprintf(ADM_LOOKUP_FOUND, ADM_LOOKUP_IPS, count($rows)) ?></div>
 
   <table class="search-table">
 	<tr>
@@ -63,7 +63,7 @@ echo '
 	</tr>
 ';
 }} else {
-echo '<tr><td colspan="2" class="no-res">No results</td></tr>';
+echo '<tr><td colspan="2" class="no-res">'.ADM_LOOKUP_NO_MATCHES.'</td></tr>';
 }
 ?>
   </table>

@@ -192,7 +192,7 @@ if($_GET['aid']) {
         <?php require_once __DIR__ . '/../../GameEngine/AllianceBonus.php'; ?>
         <?php if (AllianceBonus::enabled()): ?>
         <table class="mini-table">
-            <thead><tr><th><?php echo ALLYBONUS_TAB; ?></th><th><?php echo ALLYBONUS_LEVEL; ?></th><th>Bonus</th><th>Resources in pool</th><th><?php echo ADM_STATUS; ?></th></tr></thead>
+            <thead><tr><th><?php echo ALLYBONUS_TAB; ?></th><th><?php echo ALLYBONUS_LEVEL; ?></th><th><?= ADM_BONUS ?></th><th><?= ADM_TAB_POOL ?></th><th><?php echo ADM_STATUS; ?></th></tr></thead>
             <tbody>
             <?php foreach ((new AllianceBonus())->getState($aid) as $btype => $bonus):
                 $bonusType = AllianceBonus::types()[$btype];

@@ -49,19 +49,19 @@ if (!function_exists('getFieldData')) {
 if ($building->walling()) {
 
     $wtitle = Building::procResType($building->walling()) .
-              " Level " .
+              ' ' . LEVEL . ' ' .
               (int)$village->resarray['f40'];
 
 } else {
 
     if ((int)$village->resarray['f40'] === 0) {
 
-        $wtitle = "Outer building site";
+        $wtitle = CITYWALL . ' - ' . TZ_BUILDING_SITE;
 
     } else {
 
         $wtitle = Building::procResType($village->resarray['f40t'], 0) .
-                  " Level " .
+                  ' ' . LEVEL . ' ' .
                   (int)$village->resarray['f40'];
     }
 }
@@ -138,7 +138,7 @@ for ($t = 19; $t <= 39; $t++) {
             if ((int)$village->resarray['f99'] > 0) {
 
                 $title = Building::procResType(40) .
-                         " Level " .
+                         ' ' . LEVEL . ' ' .
                          (int)$village->resarray['f99'];
 
             } else {
@@ -161,15 +161,15 @@ for ($t = 19; $t <= 39; $t++) {
     if ($field['type'] > 0) {
 
         $title = Building::procResType($field['type']) .
-                 " Level " .
+                 ' ' . LEVEL . ' ' .
                  $field['level'];
 
     } else {
 
-        $title = "Building site";
+        $title = TZ_BUILDING_SITE;
 
         if ($t == 39 && $field['level'] == 0) {
-            $title = "Rally Point building site";
+            $title = RALLYPOINT . ' - ' . TZ_BUILDING_SITE;
         }
     }
 
@@ -251,14 +251,14 @@ for ($i = 1; $i <= 20; $i++) {
 
     $field = getFieldData($village->resarray, $fieldId);
 
-    $text = "Building site";
+    $text = TZ_BUILDING_SITE;
     $img  = "iso";
 
     // Clădire existentă
     if ($field['type'] != 0) {
 
         $text = Building::procResType($field['type']) .
-                " Level " .
+                ' ' . LEVEL . ' ' .
                 $field['level'];
 
         $img = "g" . $field['type'];
@@ -276,7 +276,7 @@ for ($i = 1; $i <= 20; $i++) {
                 $img = 'g' . (int)$job['type'] . 'b';
 
                 $text = Building::procResType($job['type']) .
-                        " Level " .
+                        ' ' . LEVEL . ' ' .
                         $field['level'];
 
                 break;
@@ -336,20 +336,20 @@ if ((int)$village->resarray['f39'] == 0) {
 
         echo '<img src="img/x.gif"
                    class="dx1 g16b"
-                   alt="Rally Point Level ' . (int)$village->resarray['f39'] . '" />';
+                   alt="' . safeHTML(RALLYPOINT . ' ' . LEVEL) . ' ' . (int)$village->resarray['f39'] . '" />';
 
     } else {
 
         echo '<img src="img/x.gif"
                    class="dx1 g16e"
-                   alt="Rally Point building site" />';
+                   alt="' . safeHTML(RALLYPOINT . ' - ' . TZ_BUILDING_SITE) . '" />';
     }
 
 } else {
 
     echo '<img src="img/x.gif"
                class="dx1 g16"
-               alt="Rally Point Level ' . (int)$village->resarray['f39'] . '" />';
+               alt="' . safeHTML(RALLYPOINT . ' ' . LEVEL) . ' ' . (int)$village->resarray['f39'] . '" />';
 }
 ?>
 

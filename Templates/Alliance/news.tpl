@@ -88,7 +88,7 @@ if (!empty($noticeArray)) {
 } else {
 
     // optional fallback (keeps table valid)
-    echo "<tr><td class=\"none\" colspan=\"2\">No events</td></tr>";
+    echo "<tr><td class=\"none\" colspan=\"2\"><?php echo NO_EVENTS; ?></td></tr>";
 }
 ?>
 

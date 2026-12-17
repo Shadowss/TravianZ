@@ -43,7 +43,7 @@ $senderName = $database->getUserField($senderId, 'username', 0);
 $senderUid  = $database->getUserField($senderId, 'id', 0);
 
 if ($senderName != "[?]" || $senderId == 0) {
-    $user_url = "<a href=\"".$playerUrl.$senderUid."\">".($senderId == 0 ? "taskmaster" : $senderName)."</a>";
+    $user_url = "<a href=\"".$playerUrl.$senderUid."\">".($senderId == 0 ? TASKMASTER : $senderName)."</a>";
 } else {
     $user_url = "<font color=\"grey\"><b>[?]</b></font>";
 }
@@ -54,7 +54,7 @@ $fromName = $database->getVillageField($fromId, 'name');
 
 if ($fromName != "[?]" || $fromId == 0) {
     $from_url = ($fromId == 0)
-        ? "village of the elders"
+        ? VILLAGE_OF_THE_ELDERS
         : "<a href=\"".$mapUrl.$fromId."&c=".$generator->getMapCheck($fromId)."\">".$fromName."</a>";
 } else {
     $from_url = "<font color=\"grey\"><b>[?]</b></font>";
@@ -145,7 +145,7 @@ if ($hasHero) {
 <tr>
     <th><?php echo UPKEEP; ?></th>
     <td colspan="11">
-        <?php echo $technology->getUpkeep($unitarray, $dataarray[2]); ?>
+        <?php echo $technology->getUpkeep($unitarray, $dataarray[2], (int)($village->wid ?? $message->readingNotice['toWref'])); ?>
         <img src="img/x.gif" class="r4" title="<?php echo CROP; ?>" alt="<?php echo CROP; ?>" /> per hour
     </td>
 </tr>

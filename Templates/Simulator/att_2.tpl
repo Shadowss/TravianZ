@@ -17,7 +17,7 @@
 							</td>
 
 							<td class="desc">
-								Clubswinger
+								<?php echo U11; ?>
 							</td><td class="value">
 									<input class="text" type="text" name="a1_1" value="<?php echo $form->getValue('a1_1'); ?>" maxlength="10" title="<?php echo TZ_NUMBER; ?> <?php echo U11; ?>" />
 								</td>
@@ -29,7 +29,7 @@
 								<img src="img/x.gif" class="unit u12" title="<?php echo U12; ?>" alt="<?php echo U12; ?>" />
 							</td>
 							<td class="desc">
-								Spearman
+								<?php echo U12; ?>
 							</td><td class="value">
 									<input class="text" type="text" name="a1_2" value="<?php echo $form->getValue('a1_2'); ?>" maxlength="10" title="<?php echo TZ_NUMBER; ?> <?php echo U12; ?>" />
 								</td>
@@ -41,7 +41,7 @@
 								<img src="img/x.gif" class="unit u13" title="<?php echo U13; ?>" alt="<?php echo U13; ?>" />
 							</td>
 							<td class="desc">
-								Axeman
+								<?php echo U13; ?>
 							</td><td class="value">
 									<input class="text" type="text" name="a1_3" value="<?php echo $form->getValue('a1_3'); ?>" maxlength="10" title="<?php echo TZ_NUMBER; ?> <?php echo U13; ?>" />
 								</td>
@@ -53,7 +53,7 @@
 								<img src="img/x.gif" class="unit u14" title="<?php echo U14; ?>" alt="<?php echo U14; ?>" />
 							</td>
 							<td class="desc">
-								Scout
+								<?php echo U14; ?>
 							</td><td class="value">
 
 									<input class="text" type="text" name="a1_4" value="<?php echo $form->getValue('a1_4'); ?>" maxlength="10" title="<?php echo TZ_NUMBER; ?> <?php echo U14; ?>" />
@@ -66,7 +66,7 @@
 							</td>
 							<td class="desc">
 
-								Paladin
+								<?php echo U15; ?>
 							</td><td class="value">
 									<input class="text" type="text" name="a1_5" value="<?php echo $form->getValue('a1_5'); ?>" maxlength="10" title="<?php echo TZ_NUMBER; ?> <?php echo U15; ?>" />
 								</td>
@@ -78,7 +78,7 @@
 
 							</td>
 							<td class="desc">
-								Teutonic Knight
+								<?php echo U16; ?>
 							</td><td class="value">
 									<input class="text" type="text" name="a1_6" value="<?php echo $form->getValue('a1_6'); ?>" maxlength="10" title="<?php echo TZ_NUMBER; ?> <?php echo U16; ?>" />
 								</td>
@@ -90,7 +90,7 @@
 								<img src="img/x.gif" class="unit u17" title="<?php echo U17; ?>" alt="<?php echo U17; ?>" />
 							</td>
 							<td class="desc">
-								Ram
+								<?php echo U17; ?>
 							</td><td class="value">
 									<input class="text" type="text" name="a1_7" value="<?php echo $form->getValue('a1_7'); ?>" maxlength="10" title="<?php echo TZ_NUMBER; ?> <?php echo U17; ?>" />
 								</td>
@@ -102,7 +102,7 @@
 								<img src="img/x.gif" class="unit u18" title="<?php echo U18; ?>" alt="<?php echo U18; ?>" />
 							</td>
 							<td class="desc">
-								Catapult
+								<?php echo U18; ?>
 							</td><td class="value">
 									<input class="text" type="text" name="a1_8" value="<?php echo $form->getValue('a1_8'); ?>" maxlength="10" title="<?php echo TZ_NUMBER; ?> <?php echo U18; ?>" />
 
@@ -114,20 +114,20 @@
 								<img src="img/x.gif" class="unit u19" title="<?php echo U19; ?>" alt="<?php echo U19; ?>" />
 							</td>
 							<td class="desc">
-								Chief
+								<?php echo U19; ?>
 							</td><td class="value">
 
 									<input class="text" type="text" name="a1_9" value="<?php echo $form->getValue('a1_9'); ?>" maxlength="6" title="<?php echo TZ_NUMBER; ?> <?php echo U19; ?>" />
 								</td>
 								<td class="research"></td></tr><tr>
 							<td class="ico">
-								<img src="img/x.gif" class="unit u20" title="<?php echo U10; ?>" alt="<?php echo U10; ?>" />
+								<img src="img/x.gif" class="unit u20" title="<?php echo U20; ?>" alt="<?php echo U20; ?>" />
 							</td>
 							<td class="desc">
-								Settler
+								<?php echo U20; ?>
 							</td><td class="value">
 
-									<input class="text" type="text" name="a1_10" value="<?php echo $form->getValue('a1_10'); ?>" maxlength="6" title="<?php echo TZ_NUMBER; ?> <?php echo U10; ?>" />
+									<input class="text" type="text" name="a1_10" value="<?php echo $form->getValue('a1_10'); ?>" maxlength="6" title="<?php echo TZ_NUMBER; ?> <?php echo U20; ?>" />
 								</td>
 								<td class="research"></td></tr></table>
 			</td>

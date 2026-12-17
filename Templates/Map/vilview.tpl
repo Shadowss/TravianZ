@@ -208,7 +208,7 @@ if($isOasis){
     } else {
         echo '&raquo; '.RAID.' '.$otext.' ('.BUILDRALLY.')';
     }
-    if($oasislink) echo '</td></tr><tr><td><a href="'.$oasislink.'">&raquo; Combat Simulator</a>';
+    if($oasislink) echo '</td></tr><tr><td><a href="'.$oasislink.'">&raquo; '.COMBAT_SIMULATOR.'</a>';
 } else {
     $total = count($database->getProfileVillages($session->uid));
     $need = ${'cp'.CP}[$total+1];
