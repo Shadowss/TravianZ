@@ -33,12 +33,12 @@ if (isset($_GET['z'])) {
     $currentcoor = $database->getCoor($_GET['z']);
     $y = $currentcoor['y'];
     $x = $currentcoor['x'];
-    $bigmid = $_GET['z'];
+    $bigmid = (int) $_GET['z'];
 
 } else if(isset($_POST['xp']) && isset($_POST['yp'])) {
 
-    $x = $_POST['xp'];
-    $y = $_POST['yp'];
+    $x = (int) $_POST['xp'];
+    $y = (int) $_POST['yp'];
     $bigmid = $generator->getBaseID($x, $y);
 
 } else {
