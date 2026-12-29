@@ -35,3 +35,8 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+
+# Not needed at runtime
+.github
+tests/
+scripts/

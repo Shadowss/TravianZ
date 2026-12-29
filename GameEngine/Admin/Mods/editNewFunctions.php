@@ -31,7 +31,7 @@ if (!admin_config_template_available()) {
         '<strong>https://raw.githubusercontent.com/Shadowss/TravianZ/master/install/data/constant_format.tpl</strong>');
 }
 
-$myFile = "../../config.php";
+$myFile = realpath("../../config.php") ?: "../../config.php";
 
         // Aceste setari trebuie trimise prin $overrides, NU prin tz_config_set
         // dupa ce functia a returnat: rezerva centrala din

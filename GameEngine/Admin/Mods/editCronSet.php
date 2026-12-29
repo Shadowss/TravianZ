@@ -83,7 +83,7 @@ if ($regenerateKey || $cronKey === '') {
 // ---------------------------------------------------------------------------
 // Editarea chirurgicala a fisierului de configuratie
 // ---------------------------------------------------------------------------
-$configFile = "../../config.php";
+$configFile = realpath("../../config.php") ?: "../../config.php";
 $config     = @file_get_contents($configFile);
 
 if ($config === false) {
