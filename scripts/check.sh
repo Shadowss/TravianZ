@@ -24,6 +24,36 @@ lint_php()
 	echo "PHP syntax check passed for ${linted} tracked files."
 }
 
+# Mago also checks style, which would report most of the existing code. Only
+# rules that find security problems and forgotten debug code are used.
+MAGO_VERSION="1.74.0"
+MAGO_RULES="tainted-data-to-sink,no-literal-password,no-insecure-comparison,no-eval,no-debug-symbols"
+
+run_mago()
+{
+	if command -v mago > /dev/null 2>&1; then
+		mago "$@"
+	elif command -v docker > /dev/null 2>&1; then
+		docker run --rm --user "$(id -u):$(id -g)" -v "$repository_root:/app" -w /app \
+			"ghcr.io/carthage-software/mago:${MAGO_VERSION}" "$@"
+	else
+		echo "Mago or Docker is required for the Mago check." >&2
+		exit 1
+	fi
+}
+
+lint_mago()
+{
+	run_mago lint --only "$MAGO_RULES"
+	echo "Mago found no new problems."
+}
+
+# Records the current findings, after some were fixed or accepted.
+update_mago_baseline()
+{
+	run_mago lint --only "$MAGO_RULES" --generate-baseline --baseline lint-baseline.toml
+}
+
 run_php_tests()
 {
 	local file
@@ -82,13 +112,14 @@ validate_compose()
 
 usage()
 {
-	echo "Usage: $0 {all|php|lint|test|shell|compose}" >&2
+	echo "Usage: $0 {all|php|lint|mago|mago-baseline|test|shell|compose}" >&2
 	exit 2
 }
 
 case "${1:-all}" in
 	all)
 		lint_php
+		lint_mago
 		run_php_tests
 		validate_compose
 		run_shell_tests
@@ -99,6 +130,12 @@ case "${1:-all}" in
 		;;
 	lint)
 		lint_php
+		;;
+	mago)
+		lint_mago
+		;;
+	mago-baseline)
+		update_mago_baseline
 		;;
 	test)
 		run_php_tests

@@ -433,6 +433,9 @@ docker compose logs -f web
 # Run only PHP syntax checks and regression tests
 ./scripts/check.sh php
 
+# Check for new security problems with Mago (uses Docker if it is not installed)
+./scripts/check.sh mago
+
 # Run all zero-dependency regression and contract tests
 ./scripts/check.sh test
 
