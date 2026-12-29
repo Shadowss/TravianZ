@@ -4555,3 +4555,17 @@ tz_def('DET_PROD_CROP', '产量加成：粮食');
 tz_def('DET_PROD_IRON', '产量加成：铁');
 tz_def('DET_PROD_LUMBER', '产量加成：木材');
 tz_def('DET_REG_BONUS', '注册奖励');
+
+// Admin panel: menu and overview
+tz_def('ADM_NAV_OVERVIEW', '概览');
+tz_def('ADM_NAV_PLAYERS', '玩家');
+tz_def('ADM_NAV_MODERATION', '管理');
+tz_def('ADM_NAV_WORLD', '世界');
+tz_def('ADM_NAV_ECONOMY', '经济');
+tz_def('ADM_NAV_ANNOUNCEMENTS', '公告');
+tz_def('ADM_NAV_SERVER', '服务器');
+tz_def('ADM_NAV_OPEN_GAME', '打开游戏');
+tz_def('ADM_NAV_MENU', '菜单');
+tz_def('ADM_NAV_AUTOMATION', '自动化');
+tz_def('ADM_NAV_SECONDS_AGO', '%d 秒前');
+tz_def('ADM_NAV_NOT_RUNNING', '未运行');

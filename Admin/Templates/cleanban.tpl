@@ -19,13 +19,13 @@
 #################################################################################
 ?>
 <style>
-.clean-card{max-width:480px;margin:12px auto;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;font-family:system-ui}
-.clean-head{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:10px 14px;font-weight:600;font-size:14px}
+.clean-card{max-width:480px;margin:12px auto;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:inherit}
+.clean-head{background:var(--sub);color:var(--ink);padding:10px 14px;font-weight:600;font-size:14px}
 .clean-body{display:flex;justify-content:space-between;align-items:center;padding:14px}
-.clean-desc{font-size:13.5px;color:#334155}
-.clean-desc strong{color:#dc2626}
-.clean-btn{padding:8px 14px;background:#dc2626;color:#fff;border:0;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
-.clean-btn:hover{background:#b91c1c}
+.clean-desc{font-size:14px;color:var(--ink)}
+.clean-desc strong{color:var(--danger)}
+.clean-btn{padding:8px 14px;background:var(--danger);color:#fff;border:0;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
+.clean-btn:hover{background:var(--danger)}
 .clean-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
 </style>
 

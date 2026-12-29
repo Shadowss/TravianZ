@@ -24,25 +24,25 @@ if($_SESSION['access'] < 9) die(ACCESS_DENIED_ADMIN);
 $editIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
 ?>
 <style>
-.config-wrap{max-width:1100px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto}
-.config-title{text-align:center;font-size:20px;font-weight:800;margin:8px 0 12px;color:#ffffff}
-.config-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.config-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#0f172a;color:#fff;font-weight:600;font-size:13px;line-height:1}
+.config-wrap{max-width:1100px;margin:0 auto;font-family:inherit}
+.config-title{text-align:center;font-size:20px;font-weight:800;margin:8px 0 12px;color:var(--ink)}
+.config-card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden;box-shadow:none}
+.config-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--sub);color:var(--ink);font-weight:600;font-size:14px;line-height:1}
 .edit-btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;transition:.15s}
-.edit-btn:hover{background:rgba(255,255,255,.12)}
+.edit-btn:hover{background:var(--sub)}
 .edit-btn svg{width:14px;height:14px;transition:.15s}
 .edit-btn:hover svg{stroke:#fff;transform:scale(1.05)}
 .config-table{width:100%;border-collapse:collapse}
-.config-table tr{border-top:1px solid #f1f5f9}
+.config-table tr{border-top:1px solid var(--line)}
 .config-table tr:first-child{border-top:0}
-.config-table td{padding:5px 8px;vertical-align:middle;font-size:13px;line-height:1.25}
-.config-table td.b{background:#f8fafc;font-weight:700;color:#334155;text-transform:uppercase;font-size:11px;letter-spacing:.3px;padding:4px 8px}
-.config-table td:first-child{color:#475569;width:60%}
-.config-table td:last-child{color:#0f172a;font-weight:500}
-.badge.green{background:#dcfce7;color:#166534}
-.badge.red{background:#fee2e2;color:#991b1b}
-.badge.blue{background:#dbeafe;color:#1e40af}
-.badge.gray{background:#f1f5f9;color:#475569}
+.config-table td{padding:5px 8px;vertical-align:middle;font-size:14px;line-height:1.25}
+.config-table td.b{background:var(--sub);font-weight:700;color:var(--ink);text-transform:none;font-size:13px;letter-spacing:normal;padding:4px 8px}
+.config-table td:first-child{color:var(--ink);width:60%}
+.config-table td:last-child{color:var(--ink);font-weight:500}
+.badge.green{background:var(--accent-soft);color:var(--accent)}
+.badge.red{background:var(--danger-soft);color:var(--danger)}
+.badge.blue{background:var(--accent-soft);color:var(--accent)}
+.badge.gray{background:var(--sub);color:var(--ink)}
 </style>
 
 <div class="config-wrap">
@@ -169,7 +169,7 @@ $cronKeyMasked = ($cronKey === '')
       <td><?php echo ADM_LAST_CRON_TICK; ?><em class="tooltip">?<span class="classic"><?php echo ADM_WRITTEN_BY_CRON_PHP_ON_EVERY_TICK_INTO_GAMEE; ?></span></em></td>
       <td><?php
             if ($cronLastRun > 0) {
-                echo date('d.m.Y H:i:s', $cronLastRun) . ' <span style="color:#777">(' . $cronAge . ADM_UI_AGO . ')</span>';
+                echo date('d.m.Y H:i:s', $cronLastRun) . ' <span style="color:var(--soft)">(' . $cronAge . ADM_UI_AGO . ')</span>';
             } else {
                 echo "<span class='badge red'>" . ADM_UI_NEVER . "</span>";
             }
@@ -179,7 +179,7 @@ $cronKeyMasked = ($cronKey === '')
     <tr>
       <td><?php echo ADM_INVOCATION_LENGTH; ?><em class="tooltip">?<span class="classic"><?php echo ADM_CRON_LOOP_SECONDS_HOW_LONG_ONE_CRON_PHP_INVO; ?></span></em></td>
       <td><?php echo $cronLoop > 0
-            ? $cronLoop . ' s <span style="color:#777">(' . (int) floor($cronLoop / max($cronTick, 1)) . ADM_UI_TICKS . ')</span>'
+            ? $cronLoop . ' s <span style="color:var(--soft)">(' . (int) floor($cronLoop / max($cronTick, 1)) . ADM_UI_TICKS . ')</span>'
             : "<span class='badge blue'>" . ADM_UI_ONCE . "</span>"; ?></td>
     </tr>
 
@@ -202,7 +202,7 @@ $cronKeyMasked = ($cronKey === '')
     <?php if ($cronUrl !== '') { ?>
     <tr>
       <td><?php echo ADM_HTTP_TRIGGER_URL; ?><em class="tooltip">?<span class="classic"><?php echo ADM_OPTIONAL_USE_THIS_WITH_AN_EXTERNAL_CRON_SERV; ?></span></em></td>
-      <td><span style="color:#777"><?php echo ADM_HIDDEN_USE_SHOW_ABOVE; ?></span>
+      <td><span style="color:var(--soft)"><?php echo ADM_HIDDEN_USE_SHOW_ABOVE; ?></span>
           <span id="cronUrlFull" style="display:none;word-break:break-all"><?php echo htmlspecialchars($cronUrl, ENT_QUOTES, 'UTF-8'); ?></span></td>
     </tr>
     <?php } ?>
@@ -224,7 +224,7 @@ $cronKeyMasked = ($cronKey === '')
             if (is_array($cleanupInfo) && !empty($cleanupInfo['time'])) {
                 $r = isset($cleanupInfo['removed']) ? $cleanupInfo['removed'] : array();
                 echo date('d.m.Y H:i:s', (int) $cleanupInfo['time'])
-                   . ' <span style="color:#777">(' . (int) ($r['reports'] ?? 0) . ' ' . ADM_UI_REPORTS . ', '
+                   . ' <span style="color:var(--soft)">(' . (int) ($r['reports'] ?? 0) . ' ' . ADM_UI_REPORTS . ', '
                    . (int) ($r['chat'] ?? 0) . ' ' . ADM_UI_CHAT . ', '
                    . (int) ($r['messages'] ?? 0) . ' ' . ADM_UI_MESSAGES . ')</span>';
             } else {

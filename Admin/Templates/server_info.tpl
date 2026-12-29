@@ -53,23 +53,23 @@ $uv = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."units");
 $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
 ?>
 <style>
-.sinfo-wrap{max-width:1100px;margin:20px auto;font-family:Verdana;color:#222}
+.sinfo-wrap{max-width:1100px;margin:20px auto;font-family:inherit;color:var(--ink)}
 .sinfo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.scard{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.05);color:#222}
-.scard h3{margin:0 0 8px;font-size:13px;color:#111;border-bottom:1px solid #eee;padding-bottom:6px}
-.scard .row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px dotted #f0f0f0;color:#444}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;box-shadow:none;color:var(--ink)}
+.scard h3{margin:0 0 8px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:6px}
+.scard .row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;border-bottom:1px dotted var(--line);color:var(--ink)}
 .scard .row:last-child{border:0}
-.scard .val{font-weight:bold;color:#000}
-.tribe-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:4px 0}
+.scard .val{font-weight:bold;color:var(--ink)}
+.tribe-bar{height:8px;background:var(--sub);border-radius:4px;overflow:hidden;margin:4px 0}
 .tribe-bar span{display:block;height:100%}
-.romans{background:#c0392b}.teutons{background:#2980b9}.gauls{background:#27ae60}.huns{background:#8e44ad}.egyptians{background:#d4a017}.spartans{background:#b03a2e}.vikings{background:#16a085}
-.troops-wrap{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;color:#222}
+.romans{background:var(--danger)}.teutons{background:var(--accent)}.gauls{background:var(--accent)}.huns{background:var(--accent)}.egyptians{background:var(--warn)}.spartans{background:var(--danger)}.vikings{background:var(--accent)}
+.troops-wrap{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
 .troops-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.tribe-box{border:1px solid #eee;border-radius:6px;padding:8px;background:#fff}
-.tribe-box h4{margin:0 0 6px;font-size:12px;text-align:center;color:#111}
-.unit{display:flex;align-items:center;justify-content:space-between;padding:3px 0;font-size:11px;border-bottom:1px dotted #f5f5f5;color:#444}
+.tribe-box{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card)}
+.tribe-box h4{margin:0 0 6px;font-size:14px;text-align:center;color:var(--ink)}
+.unit{display:flex;align-items:center;justify-content:space-between;padding:3px 0;font-size:13px;border-bottom:1px dotted var(--line);color:var(--ink)}
 .unit img{width:16px;height:16px;margin-right:4px}
-.unit .cnt{font-weight:bold;color:#000}
+.unit .cnt{font-weight:bold;color:var(--ink)}
 .unit svg{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
 @media(max-width:900px){.sinfo-grid{grid-template-columns:1fr}.troops-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -81,8 +81,8 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
     <h3><?php echo ADM_WORLD_INFO; ?></h3>
     <div class="row"><span><?php echo ADM_REGISTERED_PLAYERS; ?></span><span class="val"><?php echo number_format($users); ?></span></div>
     <div class="row"><span><?php echo ADM_ACTIVE_PLAYERS; ?></span><span class="val"><?php echo $active; ?></span></div>
-    <div class="row"><span><?php echo ADM_PLAYERS_ONLINE; ?></span><span class="val" style="color:#27ae60"><?php echo $online; ?></span></div>
-    <div class="row"><span><?php echo ADM_PLAYERS_BANNED; ?></span><span class="val" style="color:#c0392b"><?php echo $banned; ?></span></div>
+    <div class="row"><span><?php echo ADM_PLAYERS_ONLINE; ?></span><span class="val" style="color:var(--accent)"><?php echo $online; ?></span></div>
+    <div class="row"><span><?php echo ADM_PLAYERS_BANNED; ?></span><span class="val" style="color:var(--danger)"><?php echo $banned; ?></span></div>
     <div class="row"><span><?php echo ADM_VILLAGES_SETTLED; ?></span><span class="val"><?php echo number_format($villages); ?></span></div>
     <div class="row"><span><?php echo ADM_TOTAL_POPULATION; ?></span><span class="val"><?php echo number_format($pop); ?></span></div>
   </div>

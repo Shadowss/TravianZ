@@ -18,7 +18,7 @@
 #################################################################################
 
 if (!isset($_SESSION['access']) || $_SESSION['access'] < ADMIN) {
-    echo '<p style="color:#f87171;padding:16px;">Access denied.</p>';
+    echo '<p style="color:var(--danger);padding:16px;">Access denied.</p>';
     return;
 }
 
@@ -30,28 +30,28 @@ $native = QuestConfig::nativeQuests($variant);
 $msg  = isset($_GET['msg']) ? (string)$_GET['msg'] : '';
 ?>
 <style>
-.qe-wrap{color:#e2e8f0;font-family:Verdana,Arial,sans-serif;font-size:12px;padding:6px 4px 26px;}
-.qe-wrap h2{font-size:18px;margin:0 0 4px;color:#fff;}
-.qe-wrap h2 span{color:#f59e0b;}
-.qe-intro{color:#94a3b8;font-size:11px;margin:0 0 14px;max-width:880px;line-height:1.5;}
-.qe-msg{background:#14532d;border:1px solid #166534;color:#bbf7d0;border-radius:6px;padding:8px 12px;font-size:11px;margin-bottom:14px;}
-.qe-warn{background:#422006;border:1px solid #92400e;color:#fbbf24;border-radius:6px;padding:8px 12px;font-size:11px;margin-bottom:14px;}
+.qe-wrap{color:var(--ink);font-family:inherit;font-size:14px;padding:6px 4px 26px;}
+.qe-wrap h2{font-size:18px;margin:0 0 4px;color:var(--ink);}
+.qe-wrap h2 span{color:var(--warn);}
+.qe-intro{color:var(--soft);font-size:13px;margin:0 0 14px;max-width:880px;line-height:1.5;}
+.qe-msg{background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:14px;}
+.qe-warn{background:var(--warn-soft);border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:14px;}
 .qe-tabs{display:flex;gap:8px;margin-bottom:14px;}
-.qe-tabs a{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6px;padding:8px 18px;text-decoration:none;font-size:12px;}
-.qe-tabs a.active{background:#f59e0b;color:#111827;border-color:#f59e0b;font-weight:bold;}
+.qe-tabs a{background:var(--sub);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 18px;text-decoration:none;font-size:14px;}
+.qe-tabs a.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:bold;}
 .qe-scroll{overflow-x:auto;border-radius:8px;}
-.qe-table{width:100%;border-collapse:collapse;background:#0b1220;border:1px solid #1f2937;border-radius:8px;}
-.qe-table th{background:#111827;text-align:left;padding:7px 6px;font-size:9px;text-transform:uppercase;letter-spacing:.3px;color:#94a3b8;border-bottom:1px solid #1f2937;white-space:nowrap;}
-.qe-table td{padding:4px 6px;border-bottom:1px solid #14203a;vertical-align:middle;}
-.qe-table tr:hover td{background:#0f1a30;}
-.qe-table input[type=number]{background:#0b1220;border:1px solid #334155;border-radius:5px;color:#e2e8f0;padding:4px 5px;width:58px;font-variant-numeric:tabular-nums;}
-.qe-qname{color:#cbd5e1;cursor:help;border-bottom:1px dotted #475569;white-space:nowrap;}
-.qe-qname:hover{color:#fde68a;}
-.qe-qid{font-weight:bold;color:#fde68a;font-family:monospace;}
+.qe-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;}
+.qe-table th{background:var(--sub);text-align:left;padding:7px 6px;font-size:13px;text-transform:none;letter-spacing:normal;color:var(--soft);border-bottom:1px solid var(--line);white-space:nowrap;}
+.qe-table td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.qe-table tr:hover td{background:var(--sub);}
+.qe-table input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:5px;color:var(--ink);padding:4px 5px;width:58px;font-variant-numeric:tabular-nums;}
+.qe-qname{color:var(--ink);cursor:help;border-bottom:1px dotted var(--line);white-space:nowrap;}
+.qe-qname:hover{color:var(--warn);}
+.qe-qid{font-weight:bold;color:var(--warn);font-family:monospace;}
 .qe-bar{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap;}
-.qe-save{background:#f59e0b;color:#111827;font-weight:bold;border:0;border-radius:6px;padding:10px 22px;cursor:pointer;font-size:13px;}
-.qe-reset{background:#7f1d1d;color:#fecaca;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;font-size:12px;}
-.qe-note{color:#64748b;font-size:10px;}
+.qe-save{background:var(--warn);color:#fff;font-weight:bold;border:0;border-radius:6px;padding:10px 22px;cursor:pointer;font-size:14px;}
+.qe-reset{background:var(--danger);color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;font-size:14px;}
+.qe-note{color:var(--soft);font-size:13px;}
 </style>
 
 <div class="qe-wrap">
@@ -87,7 +87,7 @@ $msg  = isset($_GET['msg']) ? (string)$_GET['msg'] : '';
             <tbody>
             <?php foreach ($rows as $qid => $r): $isNative = in_array((int)$qid, $native, true); $dis = $isNative ? 'disabled' : ''; ?>
                 <tr<?php echo $isNative ? ' style="opacity:.55;"' : ''; ?>>
-                    <td class="qe-qid"><?php echo (int)$qid; ?><?php if ($isNative): ?><br><span style="font-size:9px;color:#f59e0b;font-family:Verdana;font-weight:normal;"><?php echo ADM_FIXED; ?></span><?php endif; ?></td>
+                    <td class="qe-qid"><?php echo (int)$qid; ?><?php if ($isNative): ?><br><span style="font-size:13px;color:var(--warn);font-family:inherit;font-weight:normal;"><?php echo ADM_FIXED; ?></span><?php endif; ?></td>
                     <td><input type="checkbox" name="q[<?php echo (int)$qid; ?>][enabled]" value="1" <?php echo ((int)$r['enabled']===1)?'checked':''; ?> <?php echo $dis; ?>></td>
                     <td><input type="number" name="q[<?php echo (int)$qid; ?>][wood]" value="<?php echo (int)$r['wood']; ?>" <?php echo $dis; ?>></td>
                     <td><input type="number" name="q[<?php echo (int)$qid; ?>][clay]" value="<?php echo (int)$r['clay']; ?>" <?php echo $dis; ?>></td>

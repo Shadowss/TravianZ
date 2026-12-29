@@ -4180,3 +4180,17 @@ tz_def('GCHAT_ERROR_GENERIC', 'A aparut o eroare.');
 tz_def('GCHAT_SHARE_REPORT',    'Distribuie in chat');
 tz_def('GCHAT_SHARE_REPORT_OK', 'Distribuit in chat!');
 tz_def('GCHAT_REPORT_FALLBACK', 'Raport de lupta');
+
+// Admin panel: menu and overview
+tz_def('ADM_NAV_OVERVIEW', 'Prezentare generala');
+tz_def('ADM_NAV_PLAYERS', 'Jucatori');
+tz_def('ADM_NAV_MODERATION', 'Moderare');
+tz_def('ADM_NAV_WORLD', 'Lume');
+tz_def('ADM_NAV_ECONOMY', 'Economie');
+tz_def('ADM_NAV_ANNOUNCEMENTS', 'Anunturi');
+tz_def('ADM_NAV_SERVER', 'Server');
+tz_def('ADM_NAV_OPEN_GAME', 'Deschide jocul');
+tz_def('ADM_NAV_MENU', 'Meniu');
+tz_def('ADM_NAV_AUTOMATION', 'Automatizare');
+tz_def('ADM_NAV_SECONDS_AGO', 'acum %d s');
+tz_def('ADM_NAV_NOT_RUNNING', 'Oprita');

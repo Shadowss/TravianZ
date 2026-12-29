@@ -60,84 +60,40 @@ function tribeLabel($t){
 }
 function accessBadge($a){
     $a = (int)$a;
-    if($a == 9) return array('Admin','#c0392b');
-    if($a == 8) return array('MH','#e67e22');
-    if($a == 2) return array('Normal','#3498db'); 
-    if($a == 0) return array('Banned','#7f8c8d');
-    return array('Lvl '.$a,'#95a5a6');
+    if($a == 9) return array('Admin','high');
+    if($a == 8) return array('Multihunter','high');
+    if($a == 2) return array('Normal','good');
+    if($a == 0) return array('Banned','bad');
+    return array('Lvl '.$a,'');
 }
-function shortEmail($e){if(!$e)return '-';if(strlen($e)>22)return substr($e,0,19).'...';return $e;}
 ?>
-<style>
-.users-wrap{max-width:100%;margin:8px 0;font-family:Tahoma,Verdana,Arial,sans-serif;color:#e2e8f0}
-.users-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.users-head h2{margin:0;font-size:15px;display:flex;align-items:center;gap:6px;color:#f1f5f9}
-.users-filters{display:flex;gap:5px;margin-bottom:6px;flex-wrap:wrap}
-.users-filters a{padding:3px 10px;font-size:10px;border:1px solid #334155;border-radius:12px;text-decoration:none;color:#cbd5e1;background:#111827;line-height:15px}
-.users-filters a:hover{border-color:#f59e0b;color:#fde68a}
-.users-filters a.active{background:#f59e0b;color:#1a1a2e;border-color:#f59e0b;font-weight:bold}
-.search-box{margin-bottom:6px}
-.search-box input{width:200px;padding:5px 8px;border:1px solid #334155;border-radius:5px;font-size:11px;background:#0b1220;color:#e2e8f0}
-
-.table-wrap{overflow-x:auto;border:1px solid #1f2937;border-radius:8px;background:#0b1220}
-.users-table{width:100%;border-collapse:collapse;border-spacing:0;font-size:11px;table-layout:fixed}
-.users-table thead th{background:#111827;color:#94a3b8;padding:6px 5px;text-align:left;white-space:nowrap;font-weight:bold;border-bottom:1px solid #1f2937;font-size:9px;text-transform:uppercase;letter-spacing:.3px}
-.users-table tbody td{padding:4px 5px;border-bottom:1px solid #14203a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:18px;color:#cbd5e1}
-.users-table tbody tr:hover td{background:#0f1a30}
-.users-table a{color:#7dd3fc;text-decoration:none}
-.users-table a:hover{text-decoration:underline;color:#bae6fd}
-
-/* LATIMI MINIME */
-.users-table th:nth-child(1),.users-table td:nth-child(1){width:34px;text-align:center}
-.users-table th:nth-child(2),.users-table td:nth-child(2){width:90px}
-.users-table th:nth-child(3),.users-table td:nth-child(3){width:130px}
-.users-table th:nth-child(4),.users-table td:nth-child(4){width:50px;text-align:center}
-.users-table th:nth-child(5),.users-table td:nth-child(5){width:52px;text-align:center;padding:2px}
-.users-table th:nth-child(6),.users-table td:nth-child(6){width:44px;text-align:right;padding-right:6px}
-.users-table th:nth-child(7),.users-table td:nth-child(7){width:78px;text-align:center}
-
-.badge{display:inline-block;padding:1px 5px;border-radius:3px;color:#fff;font-size:9px;line-height:13px;font-weight:bold}
-.gold{color:#fde68a;font-weight:bold}
-.last{color:#64748b;font-size:10px}
-.email-cell a{color:#7dd3fc}
-
-/* TRIBE CU NUME SUB ICON */
-.tribe-box{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
-.tribe-icon{display:inline-block;width:18px;height:16px;line-height:16px;text-align:center;border-radius:3px;color:#fff;font-size:11px}
-.tribe-name{font-size:8px;color:#94a3b8;text-transform:uppercase;letter-spacing:.2px}
-
-.pagination{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:10px;font-size:10px}
-.pagination a{padding:3px 8px;background:#111827;border:1px solid #334155;border-radius:4px;text-decoration:none;color:#cbd5e1}
-.pagination a:hover{border-color:#f59e0b;color:#fde68a}
-.pagination .current{padding:3px 8px;background:#f59e0b;color:#1a1a2e;border-radius:4px;font-weight:bold}
-</style>
-
-<div class="users-wrap">
-  <div class="users-head">
-    <h2><?php echo ADM_USERS_H; ?></h2>
-    <div style="font-size:11px;color:#94a3b8"><?= sprintf(ADM_TAB_FOUND,$totalUsers) ?></div>
+<div class="page-head">
+  <div>
+    <h1><?php echo ADMIN_USERS; ?></h1>
+    <p><?= sprintf(ADM_TAB_FOUND,$totalUsers) ?></p>
   </div>
-
-<div class="users-filters">
-  <a href="?p=users&filter=all" class="<?php echo $filter=='all'?'active':'';?>"><?php echo ADM_ALL; ?></a>
-  <a href="?p=users&filter=admins" class="<?php echo $filter=='admins'?'active':'';?>"><?php echo ADM_ADMINS; ?></a>
-  <a href="?p=users&filter=normal" class="<?php echo $filter=='normal'?'active':'';?>"><?php echo ADM_NORMAL_USER; ?></a>
-  <a href="?p=users&filter=banned" class="<?php echo $filter=='banned'?'active':'';?>"><?php echo ADM_BANNED; ?></a>
-  <a href="?p=users&filter=online" class="<?php echo $filter=='online'?'active':'';?>"><?php echo ADM_ONLINE; ?></a>
+  <?php if ($_SESSION['access'] == ADMIN) { ?><a class="btn main" href="admin.php?p=addUsers"><?php echo ADMIN_CREATE_USERS; ?></a><?php } ?>
 </div>
 
-  <div class="search-box"><input type="text" id="userSearch" placeholder="<?php echo ADM_SEARCH_PH; ?>" onkeyup="filterUsers()"></div>
-
-  <div class="table-wrap">
-    <table class="users-table" id="usersTable">
+<section class="box">
+  <header>
+    <div class="tabs">
+      <?php foreach (['all'=>ADM_ALL,'admins'=>ADM_ADMINS,'normal'=>ADM_NORMAL_USER,'banned'=>ADM_BANNED,'online'=>ADM_ONLINE] as $k=>$label) { ?>
+      <a href="?p=users&filter=<?php echo $k;?>"<?php echo $filter==$k?' class="on"':'';?>><?php echo $label;?></a>
+      <?php } ?>
+    </div>
+    <input type="search" id="userSearch" style="width:240px" placeholder="<?php echo ADM_SEARCH_PH; ?>" aria-label="<?php echo ADM_SEARCH_PH; ?>" oninput="filterUsers()">
+  </header>
+  <div class="scroll">
+    <table class="list" id="usersTable">
       <thead>
         <tr>
-          <th><?php echo ADM_ID; ?></th>
+          <th class="n"><?php echo ADM_ID; ?></th>
           <th><?php echo ADM_USERNAME; ?></th>
           <th><?php echo ADM_EMAIL; ?></th>
           <th><?php echo ADM_ACCESS; ?></th>
           <th><?php echo ADM_TRIBE; ?></th>
-          <th><?php echo ADM_GOLD; ?></th>
+          <th class="n"><?php echo ADM_GOLD; ?></th>
           <th><?php echo ADM_LAST_ACTIVITY; ?></th>
         </tr>
       </thead>
@@ -146,33 +102,30 @@ function shortEmail($e){if(!$e)return '-';if(strlen($e)>22)return substr($e,0,19
             $t=tribeLabel($r['tribe']); $a=accessBadge($r['access']);
             $last = $r['timestamp']? date('d.m H:i',$r['timestamp']) : '-';
             $isOnline = $r['timestamp'] && $r['timestamp'] > time()-900;
-            $emailTitle = htmlspecialchars($r['email']??'');
+            $email = htmlspecialchars($r['email']??'');
      ?>
         <tr>
-          <td>#<?php echo (int)$r['id'];?></td>
-          <td><a href="?p=player&uid=<?php echo (int)$r['id'];?>" title="<?php echo htmlspecialchars($r['username']).($emailTitle?' | '.$emailTitle:'');?>"><?php echo htmlspecialchars($r['username']);?></a><?php if($isOnline)echo ' <span style="color:#27ae60">●</span>';?></td>
-          <td class="email-cell" title="<?php echo $emailTitle;?>"><?php echo $r['email']? '<a href="mailto:'.htmlspecialchars($r['email']).'">'.shortEmail($r['email']).'</a>' : '-';?></td>
-          <td><span class="badge" style="background:<?php echo $a[1];?>"><?php echo $a[0];?></span></td>
-          <td>
-            <div class="tribe-box">
-              <span class="tribe-icon" style="background:<?php echo $t[2];?>"><?php echo $t[1];?></span>
-              <span class="tribe-name"><?php echo $t[0];?></span>
-            </div>
-          </td>
-          <td class="gold"><?php echo (int)$r['gold'];?></td>
-          <td class="last"><?php echo $last;?></td>
+          <td class="n"><?php echo (int)$r['id'];?></td>
+          <td><a href="?p=player&uid=<?php echo (int)$r['id'];?>"><b><?php echo htmlspecialchars($r['username']);?></b></a></td>
+          <td><?php echo $email!==''? '<a href="mailto:'.$email.'">'.$email.'</a>' : '-';?></td>
+          <td><span class="tag <?php echo $a[1];?>"><?php echo $a[0];?></span></td>
+          <td><?php echo $t[0];?></td>
+          <td class="n"><?php echo (int)$r['gold'];?></td>
+          <td><?php if($isOnline) echo '<span class="dot"></span>'; echo $last;?></td>
         </tr>
         <?php }?>
       </tbody>
     </table>
   </div>
+</section>
 
-  <div class="pagination">
-    <?php if($page>1){?><a href="?p=users&filter=<?php echo $filter;?>&upage=<?php echo $page-1;?>"><?php echo ADM_PREV; ?></a><?php }?>
-    <span class="current"><?php echo $page;?> / <?php echo $totalPages;?></span>
-    <?php if($page<$totalPages){?><a href="?p=users&filter=<?php echo $filter;?>&upage=<?php echo $page+1;?>"><?php echo ADM_NEXT; ?></a><?php }?>
-  </div>
+<?php if($totalPages>1){?>
+<div class="tabs" style="justify-content:center">
+  <?php if($page>1){?><a href="?p=users&filter=<?php echo urlencode((string) $filter);?>&upage=<?php echo $page-1;?>"><?php echo ADM_PREV; ?></a><?php }?>
+  <a class="on" aria-current="page"><?php echo $page;?> / <?php echo $totalPages;?></a>
+  <?php if($page<$totalPages){?><a href="?p=users&filter=<?php echo urlencode((string) $filter);?>&upage=<?php echo $page+1;?>"><?php echo ADM_NEXT; ?></a><?php }?>
 </div>
+<?php }?>
 
 <script>
 function filterUsers(){

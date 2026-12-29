@@ -31,26 +31,26 @@ if($aid) {
     $calcMax = max(3, $embLevel * 3);
 ?>
 <style>
-.editAli-wrap{max-width:900px;margin:0 auto;font-family:Verdana,Arial;}
-.editAli-head{background:linear-gradient(#fff,#f2f2f2);border:1px solid #c9c9c9;border-radius:5px;padding:14px 16px;margin-bottom:12px;}
-.editAli-head h2{margin:0;font-size:20px;color:#222;}
-.editAli-head h2 span{color:#71D000;}
-.card{background:#fff;border:1px solid #d5d5d5;border-radius:4px;margin-bottom:12px;overflow:hidden;}
-.card h3{margin:0;padding:8px 12px;background:#f7f7f7;border-bottom:1px solid #e0e0e0;font-size:13px;text-transform:uppercase;color:#444;}
+.editAli-wrap{max-width:900px;margin:0 auto;font-family:inherit;}
+.editAli-head{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:14px 16px;margin-bottom:12px;}
+.editAli-head h2{margin:0;font-size:20px;color:var(--ink);}
+.editAli-head h2 span{color:var(--accent);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;margin-bottom:12px;overflow:hidden;}
+.card h3{margin:0;padding:8px 12px;background:var(--sub);border-bottom:1px solid var(--line);font-size:14px;text-transform:none;color:var(--ink);}
 .card .body{padding:14px;}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 @media(max-width:700px){.form-grid{grid-template-columns:1fr;}}
 .form-row{margin-bottom:12px;}
-.form-row label{display:block;font-size:12px;font-weight:bold;color:#333;margin-bottom:4px;}
+.form-row label{display:block;font-size:14px;font-weight:bold;color:var(--ink);margin-bottom:4px;}
 .form-row input[type=text], .form-row select, .form-row input[type=number]{
-    width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid #bbb;border-radius:3px;font-size:13px;
+    width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--line);border-radius:3px;font-size:14px;
 }
-.form-row input:focus, select:focus, textarea:focus{border-color:#71D000;outline:none;box-shadow:0 0 3px rgba(113,208,0,.3);}
-textarea{width:100%;box-sizing:border-box;min-height:120px;padding:8px;border:1px solid #bbb;border-radius:3px;font-family:Verdana,Arial;font-size:12px;resize:vertical;}
-.btn-save{background:linear-gradient(#7ed321,#5eae0f);border:1px solid #4a8a0c;color:#fff;padding:9px 26px;font-size:14px;font-weight:bold;border-radius:4px;cursor:pointer;}
+.form-row input:focus, select:focus, textarea:focus{border-color:var(--accent);outline:none;box-shadow:none;}
+textarea{width:100%;box-sizing:border-box;min-height:120px;padding:8px;border:1px solid var(--line);border-radius:3px;font-family:inherit;font-size:14px;resize:vertical;}
+.btn-save{background:var(--accent);border:1px solid var(--accent);color:#fff;padding:9px 26px;font-size:14px;font-weight:bold;border-radius:4px;cursor:pointer;}
 .btn-save:hover{filter:brightness(1.05);}
 .actions{text-align:center;margin-top:16px;}
-.hint{font-size:11px;color:#777;margin-top:3px;}
+.hint{font-size:13px;color:var(--soft);margin-top:3px;}
 </style>
 
 <div class="editAli-wrap">
@@ -143,7 +143,7 @@ textarea{width:100%;box-sizing:border-box;min-height:120px;padding:8px;border:1p
 
         <div class="actions">
             <button type="submit" class="btn-save"><?php echo ADM_SAVE_ALLIANCE; ?></button>
-            <a href="admin.php?p=alliance&aid=<?php echo $aid; ?>" style="margin-left:12px;color:#555;text-decoration:none;"><?php echo ADM_CANCEL_2; ?></a>
+            <a href="admin.php?p=alliance&aid=<?php echo $aid; ?>" style="margin-left:12px;color:var(--ink);text-decoration:none;"><?php echo ADM_CANCEL_2; ?></a>
         </div>
     </form>
 </div>

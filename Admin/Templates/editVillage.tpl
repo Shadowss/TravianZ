@@ -28,20 +28,20 @@ if(isset($id)) { include("search2.tpl"); ?>
 <style>
 #content.village1 {float: none !important;margin: 0 auto !important;width: 300px;display: block;padding: 20px 0;}
 #content.village1 #village_map {float: none !important;margin: 0 auto !important;left: 0 !important;right: 0 !important;position: relative !important;display: block;}
-.village-page{font-family:system-ui;max-width:1100px;margin:0 auto;padding:0 6px;color:#1f2937}
-.vcard{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:12px;color:#1f2937}
-.vhead{background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;padding:8px 12px;font-weight:600;font-size:13px;display:flex;align-items:center}
-.vtable{width:100%;border-collapse:collapse;font-size:12.5px;color:#1f2937}
-.vtable th{background:#f8fafc;padding:6px;border-bottom:1px solid #e5e7eb;text-align:left;font-weight:600;color:#334155}
-.vtable td{padding:5px 6px;border-bottom:1px solid #f1f5f9;vertical-align:middle;color:#111}
+.village-page{font-family:inherit;max-width:1100px;margin:0 auto;padding:0 6px;color:var(--ink)}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:none;margin-bottom:12px;color:var(--ink)}
+.vhead{background:var(--sub);color:var(--ink);padding:8px 12px;font-weight:600;font-size:14px;display:flex;align-items:center}
+.vtable{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink)}
+.vtable th{background:var(--sub);padding:6px;border-bottom:1px solid var(--line);text-align:left;font-weight:600;color:var(--ink)}
+.vtable td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
 .vtable tr:last-child td{border-bottom:0}
-.input-mini{width:60px;padding:4px 6px;border:1px solid #d1d5db;border-radius:5px;font-size:12.5px;text-align:center;background:#fff;color:#111}
-.btn-save{padding:8px 18px;background:#16a34a;color:#fff;border:0;border-radius:6px;font-weight:600;cursor:pointer}
-.btn-save:hover{background:#15803d}
-.instr-link{margin-left:auto;color:#e0f2fe;font-size:12px;text-decoration:none;cursor:pointer}
+.input-mini{width:60px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;font-size:14px;text-align:center;background:var(--card);color:var(--ink)}
+.btn-save{padding:8px 18px;background:var(--accent);color:#fff;border:0;border-radius:6px;font-weight:600;cursor:pointer}
+.btn-save:hover{background:var(--accent)}
+.instr-link{margin-left:auto;color:var(--accent);font-size:14px;text-decoration:none;cursor:pointer}
 .map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:900px){.map-wrap{grid-template-columns:1fr}}
-.map-box{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px;text-align:center;color:#1f2937}
+.map-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;color:var(--ink)}
 </style>
 <div class="village-page">
 <form action="../GameEngine/Admin/Mods/editBuildings.php" method="POST">
@@ -66,7 +66,7 @@ if(isset($id)) { include("search2.tpl"); ?>
     </div>
 
     <div style="text-align:center">
-      <h4 style="margin:0 0 8px;font-size:12px;color:#475569"><?php echo ADM_VILLAGE_CENTER_19_38; ?></h4>
+      <h4 style="margin:0 0 8px;font-size:14px;color:var(--ink)"><?php echo ADM_VILLAGE_CENTER_19_38; ?></h4>
       <div id="content" class="village2" style="padding:0">
         <div id="village_map" class="d2_0" style="margin:0 auto;transform:scale(.85);transform-origin:top">
           <?php for($b=1;$b<21;$b++) echo '<img src="../img/x.gif" class="building d'.$b.' iso">'; ?>
@@ -77,8 +77,8 @@ if(isset($id)) { include("search2.tpl"); ?>
 
   </div>
   <!-- tabelul cu GID rămâne sub ele -->
-    <div style="margin-top:10px;max-height:180px;overflow:auto;border:1px solid #e5e7eb;border-radius:6px">
-      <table class="vtable" style="font-size:11.5px">
+    <div style="margin-top:10px;max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:6px">
+      <table class="vtable" style="font-size:13px">
         <thead><tr><th style="width:50px"><?php echo ADM_GID; ?></th><th><?php echo ADM_NAME; ?></th></tr></thead>
         <tbody><?php for($i=1;$i<=50;$i++){ echo '<tr><td>'.$i.'</td><td>'.$funct->procResType($i).'</td></tr>'; } ?></tbody>
       </table>
@@ -98,7 +98,7 @@ if(isset($id)) { include("search2.tpl"); ?>
         $gid=(int)$fdata['f'.$i.'t']; $lvl=(int)$fdata['f'.$i];
         $bu=$gid==0?'-':$funct->procResType($gid);
         echo '<tr>
-          <td style="text-align:center;color:#64748b">'.$i.'</td>
+          <td style="text-align:center;color:var(--soft)">'.$i.'</td>
           <td><input class="input-mini" name="id'.$i.'gid" value="'.$gid.'"></td>
           <td>'.$bu.'</td>
           <td><input class="input-mini" name="id'.$i.'level" value="'.$lvl.'"></td>
@@ -108,7 +108,7 @@ if(isset($id)) { include("search2.tpl"); ?>
       </tbody>
     </table>
   </div>
-  <div style="text-align:center;padding:12px;border-top:1px solid #f1f5f9">
+  <div style="text-align:center;padding:12px;border-top:1px solid var(--line)">
     <button type="submit" class="btn-save"><?php echo ADM_SAVE_CHANGES; ?></button>
   </div>
 </div>
@@ -120,7 +120,7 @@ if(isset($id)) { include("search2.tpl"); ?>
     
     <!-- 1. Resource Fields -->
     <div style="text-align:center">
-      <div style="font-size:12px;font-weight:600;color:#475569;margin-bottom:8px"><?php echo ADM_RESOURCE_FIELDS; ?></div>
+      <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px"><?php echo ADM_RESOURCE_FIELDS; ?></div>
       <div id="content" class="village1" style="min-height:auto">
         <div id="village_map" class="f<?php echo $type; ?>" style="float:none;margin:0 auto">
           <?php for($f=1;$f<19;$f++){ $level=$fdata['f'.$f]; echo '<img src="../img/x.gif" class="reslevel rf'.$f.' level'.$level.'">'; } ?>
@@ -130,7 +130,7 @@ if(isset($id)) { include("search2.tpl"); ?>
 
     <!-- 2. Village Center -->
     <div style="text-align:center">
-      <div style="font-size:12px;font-weight:600;color:#475569;margin-bottom:8px"><?php echo ADM_VILLAGE_CENTER; ?></div>
+      <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px"><?php echo ADM_VILLAGE_CENTER; ?></div>
       <?php $WW=$fdata['f99t']; $wall=$fdata['f40t']; $wallGfx=[1=>'d2_11',2=>'d2_12',3=>'d2_1',6=>'d2_16',7=>'d2_17',8=>'d2_18',9=>'d2_19']; /* 6-9: bg16-bg19.jpg */ $wallType=$wall==0?'d2_0':($wallGfx[$user['tribe']] ?? 'd2_11'); ?>
       <div id="content" class="village2" style="padding:0">
         <div id="village_map" class="<?php echo $wallType; ?>" style="margin:0 auto;transform:scale(.9);transform-origin:top">

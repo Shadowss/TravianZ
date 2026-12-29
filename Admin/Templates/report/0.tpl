@@ -5,8 +5,8 @@ error_reporting(0);
 <table cellpadding="1" cellspacing="1" id="report_surround">
 	<thead>
 		<tr>
-			<th style="color: black;"><?= SUBJECT ?></th>
-			<th style="color: black;"><?php echo $rep['topic']; ?></th>
+			<th style="color: var(--ink);"><?= SUBJECT ?></th>
+			<th style="color: var(--ink);"><?php echo $rep['topic']; ?></th>
 		</tr>
 		<tr>
 			<?php
@@ -37,7 +37,7 @@ error_reporting(0);
 							{
 								echo "<td><img src=\"../img/x.gif\" class=\"unit u$i\" /></td>";
 							}
-							echo "</tr><tr><th style=\"color: black;\">Troops</th>";
+							echo "</tr><tr><th style=\"color: var(--ink);\">Troops</th>";
 							for($i=3;$i<=12;$i++)
 							{
 								if($dataarray[$i] == 0)
@@ -49,7 +49,7 @@ error_reporting(0);
 									echo "<td>".$dataarray[$i]."</td>";
 								}
 							}
-							echo "</tr><tr><th style=\"color: black;\">Casualties</th>";
+							echo "</tr><tr><th style=\"color: var(--ink);\">Casualties</th>";
 							for($i=13;$i<=22;$i++)
 							{
 								if($dataarray[$i] == 0)
@@ -66,7 +66,7 @@ error_reporting(0);
 							{ //ram ?>
 								<tbody class="goods">
 									<tr>
-										<th style="color: black;"><?= INFORMATION ?></th>
+										<th style="color: var(--ink);"><?= INFORMATION ?></th>
 										<td colspan="10">
 											<img class="unit u<?php echo $dataarray[139]; ?>" src="../img/x.gif" alt="Ram" title="Ram" />
 											<?php
@@ -80,7 +80,7 @@ error_reporting(0);
 							{ //cata ?>
 								<tbody class="goods">
 									<tr>
-										<th style="color: black;"><?= INFORMATION ?></th>
+										<th style="color: var(--ink);"><?= INFORMATION ?></th>
 										<td colspan="10">
 											<img class="unit u<?php echo $dataarray[141]; ?>" src="../img/x.gif" alt="Catapult" title="Catapult" />
 											<?php
@@ -94,7 +94,7 @@ error_reporting(0);
 							{ //chief ?>
 								<tbody class="goods">
 									<tr>
-										<th style="color: black;"><?= INFORMATION ?></th>
+										<th style="color: var(--ink);"><?= INFORMATION ?></th>
 										<td colspan="10">
 											<img class="unit u<?php echo $dataarray[143]; ?>" src="../img/x.gif" alt="Chief" title="Chief" />
 											<?php
@@ -108,7 +108,7 @@ error_reporting(0);
 							{ //spy ?>
 								<tbody class="goods">
 									<tr>
-										<th style="color: black;"><?= INFORMATION ?></th>
+										<th style="color: var(--ink);"><?= INFORMATION ?></th>
 										<td colspan="10">
 											<?php
 												echo $dataarray[146];
@@ -119,7 +119,7 @@ error_reporting(0);
 							} ?>
 								<tbody class="goods">
 									<tr>
-										<th style="color: black;"><?= BOUNTY ?></th>
+										<th style="color: var(--ink);"><?= BOUNTY ?></th>
 										<td colspan="10">
 											<div class="res">
 												<img class="r1" src="../img/x.gif" alt="Lumber" title="Lumber" /><?php echo $dataarray[23]; ?> | <img class="r2" src="../img/x.gif" alt="Clay" title="Clay" /><?php echo $dataarray[24]; ?> | <img class="r3" src="../img/x.gif" alt="Iron" title="Iron" /><?php echo $dataarray[25]; ?> | <img class="r4" src="../img/x.gif" alt="Crop" title="Crop" /><?php echo $dataarray[26]; ?></div><div class="carry"><img class="car" src="../img/x.gif" alt="carry" title="carry" /><?php echo ($dataarray[23]+$dataarray[24]+$dataarray[25]+$dataarray[26])."/".$dataarray[27]; ?>
@@ -149,7 +149,7 @@ error_reporting(0);
 													{
 														echo "<td><img src=\"../img/x.gif\" class=\"unit u$i\" /></td>";
 													}
-													echo "</tr><tr><th style=\"color: black;\">Troops</th>";
+													echo "</tr><tr><th style=\"color: var(--ink);\">Troops</th>";
 													for($i=35;$i<=44;$i++)
 													{
 														if($dataarray[$i] == 0)
@@ -161,7 +161,7 @@ error_reporting(0);
 															echo "<td>".$dataarray[$i]."</td>";
 														}
 													}
-													echo "</tr><tr><th style=\"color: black;\">Casualties</th>";
+													echo "</tr><tr><th style=\"color: var(--ink);\">Casualties</th>";
 													for($i=45;$i<=54;$i++)
 													{
 														if($dataarray[$i] == 0)
@@ -196,7 +196,7 @@ error_reporting(0);
 													{
 														echo "<td><img src=\"../img/x.gif\" class=\"unit u$i\" /></td>";
 													}
-													echo "</tr><tr><th style=\"color: black;\">Troops</th>";
+													echo "</tr><tr><th style=\"color: var(--ink);\">Troops</th>";
 													for($i=56;$i<=65;$i++)
 													{
 														if($dataarray[$i] == 0)
@@ -208,7 +208,7 @@ error_reporting(0);
 															echo "<td>".$dataarray[$i]."</td>";
 														}
 													}
-													echo "</tr><tr><th style=\"color: black;\">Casualties</th>";
+													echo "</tr><tr><th style=\"color: var(--ink);\">Casualties</th>";
 													for($i=66;$i<=75;$i++)
 													{
 														if($dataarray[$i] == 0)
@@ -243,7 +243,7 @@ error_reporting(0);
 												{
 													echo "<td><img src=\"../img/x.gif\" class=\"unit u$i\" /></td>";
 												}
-												echo "</tr><tr><th style=\"color: black;\">Troops</th>";
+												echo "</tr><tr><th style=\"color: var(--ink);\">Troops</th>";
 												for($i=77;$i<=86;$i++)
 												{
 													if($dataarray[$i] == 0)
@@ -255,7 +255,7 @@ error_reporting(0);
 														echo "<td>".$dataarray[$i]."</td>";
 													}
 												}
-												echo "</tr><tr><th style=\"color: black;\">Casualties</th>";
+												echo "</tr><tr><th style=\"color: var(--ink);\">Casualties</th>";
 												for($i=87;$i<=96;$i++)
 												{
 													if($dataarray[$i] == 0)
@@ -290,7 +290,7 @@ error_reporting(0);
 												{
 													echo "<td><img src=\"../img/x.gif\" class=\"unit u$i\" /></td>";
 												}
-												echo "</tr><tr><th style=\"color: black;\">Troops</th>";
+												echo "</tr><tr><th style=\"color: var(--ink);\">Troops</th>";
 												for($i=98;$i<=107;$i++)
 												{
 													if($dataarray[$i] == 0)
@@ -302,7 +302,7 @@ error_reporting(0);
 														echo "<td>".$dataarray[$i]."</td>";
 													}
 												}
-												echo "</tr><tr><th style=\"color: black;\">Casualties</th>";
+												echo "</tr><tr><th style=\"color: var(--ink);\">Casualties</th>";
 												for($i=108;$i<=117;$i++)
 												{
 													if($dataarray[$i] == 0)
@@ -337,7 +337,7 @@ error_reporting(0);
 												{
 													echo "<td><img src=\"../img/x.gif\" class=\"unit u$i\" /></td>";
 												}
-												echo "</tr><tr><th style=\"color: black;\">Troops</th>";
+												echo "</tr><tr><th style=\"color: var(--ink);\">Troops</th>";
 												for($i=119;$i<=128;$i++)
 												{
 													if($dataarray[$i] == 0)
@@ -349,7 +349,7 @@ error_reporting(0);
 														echo "<td>".$dataarray[$i]."</td>";
 													}
 												}
-												echo "</tr><tr><th style=\"color: black;\">Casualties</th>";
+												echo "</tr><tr><th style=\"color: var(--ink);\">Casualties</th>";
 												for($i=129;$i<=138;$i++)
 												{
 													if($dataarray[$i] == 0)

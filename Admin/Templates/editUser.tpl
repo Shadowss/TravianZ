@@ -25,47 +25,47 @@ if(isset($id) && $id > 0) {
     $uid = $id;
 ?>
 <style>
-.editUser-wrap { max-width:1100px; margin:0 auto; font-family:system-ui; }
+.editUser-wrap { max-width:1100px; margin:0 auto; font-family:inherit; }
 .editUser-head {
-    background: linear-gradient(135deg,#66CCFF,#66CCCC); color:#fff;
+    background: var(--sub); color:var(--ink);
     padding:10px 14px; margin-bottom:12px;
     border-radius:10px; display:flex; align-items:center; justify-content:space-between;
 }
 .editUser-head h2 { margin:0; font-size:16px; }
-.editUser-head h2 a { color:#86efac; text-decoration:none; }
-.editUser-head .meta { font-size:12px; color:#cbd5e1; }
+.editUser-head h2 a { color:var(--accent); text-decoration:none; }
+.editUser-head .meta { font-size:14px; color:var(--ink); }
 @media(max-width:900px){ .editUser-grid{grid-template-columns:1fr;} }
 
-.card { background:#fff; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
-.card h3 { margin:0; padding:9px 12px; background:#f8fafc; border-bottom:1px solid #e5e7eb; font-size:12px; text-transform:uppercase; color:#475569; letter-spacing:.5px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:12px; box-shadow:none; }
+.card h3 { margin:0; padding:9px 12px; background:var(--sub); border-bottom:1px solid var(--line); font-size:14px; text-transform:none; color:var(--ink); letter-spacing:normal; }
 .card .body { padding:12px; }
 
 .form-row { display:flex; margin-bottom:10px; align-items:center; }
-.form-row label { width:110px; font-size:12px; color:#333; font-weight:bold; }
-.form-row input.fm, .form-row select.dropdown { flex:1; border:1px solid #bbb; padding:5px 6px; font-size:12px; border-radius:3px; background:#fff; }
-.form-row input.fm:focus, select.dropdown:focus { border-color:#71D000; outline:none; box-shadow:0 0 3px rgba(113,208,0,.4); }
+.form-row label { width:110px; font-size:14px; color:var(--ink); font-weight:bold; }
+.form-row input.fm, .form-row select.dropdown { flex:1; border:1px solid var(--line); padding:5px 6px; font-size:14px; border-radius:3px; background:var(--card); }
+.form-row input.fm:focus, select.dropdown:focus { border-color:var(--accent); outline:none; box-shadow:none; }
 select.dropdown { width:100%; }
 
-.username-row { background:#f9fff0; border:1px solid #d4edaa; border-radius:3px; padding:8px; margin-bottom:12px; }
+.username-row { background:var(--sub); border:1px solid var(--accent); border-radius:3px; padding:8px; margin-bottom:12px; }
 .username-row .form-row { margin-bottom:0; }
-.btn-mini { background:linear-gradient(#7ed321,#5eae0f); border:1px solid #4a8a0c; color:#fff; padding:5px 10px; font-size:11px; font-weight:bold; border-radius:3px; cursor:pointer; margin-left:6px; }
+.btn-mini { background:var(--accent); border:1px solid var(--accent); color:#fff; padding:5px 10px; font-size:13px; font-weight:bold; border-radius:3px; cursor:pointer; margin-left:6px; }
 .btn-mini:hover { filter:brightness(1.05); }
 
-.desc-box textarea { width:100%; box-sizing:border-box; border:1px solid #cbd5e1; border-radius:6px; padding:8px; font-family:system-ui; font-size:13px; resize:vertical; }
-.desc-box textarea:focus { border-color:#71D000; outline:none; }
+.desc-box textarea { width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:6px; padding:8px; font-family:inherit; font-size:14px; resize:vertical; }
+.desc-box textarea:focus { border-color:var(--accent); outline:none; }
 
-.medals-table { width:100%; border-collapse:collapse; font-size:12px; }
-.medals-table th { background:#f5f5f5; padding:6px; border:1px solid #ddd; text-align:left; }
-.medals-table td { padding:6px; border:1px solid #eee; }
-.medals-table tr:nth-child(even){ background:#fafafa; }
-.badge { display:inline-block; padding:2px 6px; border-radius:3px; font-size:11px; color:#fff; }
-.badge.att { background:#c00; } .badge.def { background:#069; } .badge.climb { background:#e67e00; } .badge.rob { background:#6a0dad; }
+.medals-table { width:100%; border-collapse:collapse; font-size:14px; }
+.medals-table th { background:var(--sub); padding:6px; border:1px solid var(--line); text-align:left; }
+.medals-table td { padding:6px; border:1px solid var(--line); }
+.medals-table tr:nth-child(even){ background:var(--sub); }
+.badge { display:inline-block; padding:2px 6px; border-radius:3px; font-size:13px; color:#fff; }
+.badge.att { background:var(--danger); } .badge.def { background:var(--accent); } .badge.climb { background:var(--warn); } .badge.rob { background:var(--accent); }
 
 .actions { margin-top:14px; text-align:center; }
-.btn-save { background:linear-gradient(#7ed321,#5eae0f); border:1px solid #4a8a0c; color:#fff; padding:8px 24px; font-size:14px; font-weight:bold; border-radius:4px; cursor:pointer; text-shadow:0 -1px 0 rgba(0,0,0,.2); }
+.btn-save { background:var(--accent); border:1px solid var(--accent); color:#fff; padding:8px 24px; font-size:14px; font-weight:bold; border-radius:4px; cursor:pointer; text-shadow:none; }
 .btn-save:hover { filter:brightness(1.05); }
-.back-link { font-size:12px; margin-left:12px; }
-.back-link a { color:#0066cc; text-decoration:none; }
+.back-link { font-size:14px; margin-left:12px; }
+.back-link a { color:var(--accent); text-decoration:none; }
 .back-link a:hover { text-decoration:underline; }
 </style>
 
@@ -129,8 +129,8 @@ select.dropdown { width:100%; }
                         <input class="fm" name="quest" value="<?php echo (int)$user['quest']; ?>">
                     </div>
 
-                    <div style="margin-top:14px; border-top:1px dashed #ddd; padding-top:10px;">
-                        <label style="font-weight:bold; font-size:12px; display:block; margin-bottom:4px;"><?php echo ADM_PROFILE_DESCRIPTION_LEFT; ?></label>
+                    <div style="margin-top:14px; border-top:1px dashed var(--line); padding-top:10px;">
+                        <label style="font-weight:bold; font-size:14px; display:block; margin-bottom:4px;"><?php echo ADM_PROFILE_DESCRIPTION_LEFT; ?></label>
                         <div class="desc-box">
                             <textarea name="desc1" rows="10"><?php echo htmlspecialchars($user['desc1']); ?></textarea>
                         </div>
@@ -144,7 +144,7 @@ select.dropdown { width:100%; }
             <h3><?php echo ADM_PROFILE_DESCRIPTION_RIGHT; ?></h3>
             <div class="body desc-box">
                 <textarea name="desc2" rows="22"><?php echo htmlspecialchars($user['desc2']); ?></textarea>
-                <div style="font-size:11px; color:#777; margin-top:4px;"><?php echo ADM_SUPORT_BBCODE_FOLOSE_TE_ENTER_PENTRU_LINII_N; ?></div>
+                <div style="font-size:13px; color:var(--soft); margin-top:4px;"><?php echo ADM_SUPORT_BBCODE_FOLOSE_TE_ENTER_PENTRU_LINII_N; ?></div>
             </div>
         </div>
     </div>
@@ -181,7 +181,7 @@ select.dropdown { width:100%; }
                 }
                 ?>
                 <tr>
-                    <td><span class="badge" style="background:#999;">🔰</span><?php echo ADM_BEGINNERS_PROTECTION; ?></td>
+                    <td><span class="badge" style="background:var(--sub);">🔰</span><?php echo ADM_BEGINNERS_PROTECTION; ?></td>
                     <td>-</td><td>-</td><td><code>[#0]</code></td>
                 </tr>
                 </tbody>

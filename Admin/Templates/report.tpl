@@ -43,13 +43,13 @@ if($bid > 0){
     <link href="../<?php echo GP_LOCATE;?>travian.css?e21d2" rel="stylesheet" type="text/css">
     <style>
     /* FIX: cifre negre - forteaza vizibilitate */
-    #content.reports { background:#fff; padding:15px; border-radius:6px; color:#000; }
-    #content.reports h1 { color:#000 !important; }
+    #content.reports { background:var(--card); padding:15px; border-radius:6px; color:var(--ink); }
+    #content.reports h1 { color:var(--ink) !important; }
     #content.reports table td,
     #content.reports table th,
     #content.reports div,
     #content.reports span {
-        color:#000 !important;
+        color:var(--ink) !important;
         opacity:1 !important;
     }
     #content.reports td { font-weight:600 !important; }
@@ -89,27 +89,27 @@ $total = $database->dblink->execute_query("SELECT COUNT(*) FROM $table WHERE $wh
 $reps = $database->dblink->execute_query("SELECT * FROM $table WHERE $where ORDER BY time DESC,id DESC LIMIT $offset,$limit",$params)->fetch_all(MYSQLI_ASSOC);
 ?>
 <style>
-.reports-wrap{max-width:1100px;margin:20px auto;font-family:Verdana;color:#222}
+.reports-wrap{max-width:1100px;margin:20px auto;font-family:inherit;color:var(--ink)}
 .reports-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-.reports-head h1{margin:0;font-size:18px;color:#ffffff}
+.reports-head h1{margin:0;font-size:18px;color:var(--ink)}
 .filters{display:flex;gap:6px}
-.filters a{padding:6px 10px;border:1px solid #ddd;background:#f7f7f7;border-radius:4px;font-size:12px;text-decoration:none;color:#333}
-.filters a.active{background:#333;color:#fff;border-color:#333}
-.search-box input{padding:6px 8px;border:1px solid #ccc;border-radius:4px;font-size:12px;width:200px;background:#fff;color:#111}
+.filters a{padding:6px 10px;border:1px solid var(--line);background:var(--sub);border-radius:4px;font-size:14px;text-decoration:none;color:var(--ink)}
+.filters a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-box input{padding:6px 8px;border:1px solid var(--line);border-radius:4px;font-size:14px;width:200px;background:var(--card);color:var(--ink)}
 .reports-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
-.rep-card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px;font-size:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:.15s;color:#222}
-.rep-card:hover{box-shadow:0 2px 6px rgba(0,0,0,.1);transform:translateY(-1px)}
+.rep-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:14px;box-shadow:none;transition:.15s;color:var(--ink)}
+.rep-card:hover{box-shadow:none;transform:translateY(-1px)}
 .rep-top{display:flex;justify-content:space-between;margin-bottom:6px}
-.rep-id{font-weight:bold;color:#111}
-.rep-time{color:#666;font-size:11px}
-.rep-body{color:#333;line-height:1.4;max-height:38px;overflow:hidden}
-.rep-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#555}
-.badge{padding:2px 6px;border-radius:3px;background:#eee;font-size:10px;text-transform:uppercase;color:#333}
-.badge.attack{background:#ffe0e0;color:#c00}.badge.defence{background:#e0f0ff;color:#0066cc}
-.badge.scout{background:#fff4e0;color:#e67e22}.badge.trade{background:#e8f5e9;color:#2e7d32}
+.rep-id{font-weight:bold;color:var(--ink)}
+.rep-time{color:var(--soft);font-size:13px}
+.rep-body{color:var(--ink);line-height:1.4;max-height:38px;overflow:hidden}
+.rep-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--ink)}
+.badge{padding:2px 6px;border-radius:3px;background:var(--sub);font-size:13px;text-transform:none;color:var(--ink)}
+.badge.attack{background:var(--danger-soft);color:var(--danger)}.badge.defence{background:var(--accent-soft);color:var(--accent)}
+.badge.scout{background:var(--warn-soft);color:var(--warn)}.badge.trade{background:var(--sub);color:var(--accent)}
 .pagination{margin-top:14px;text-align:center}
-.pagination a{padding:5px 9px;margin:0 2px;border:1px solid #ddd;text-decoration:none;color:#333;font-size:12px;border-radius:3px;background:#fff}
-.pagination a.active{background:#333;color:#fff}
+.pagination a{padding:5px 9px;margin:0 2px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;border-radius:3px;background:var(--card)}
+.pagination a.active{background:var(--accent);color:#fff}
 </style>
 
 <div class="reports-wrap">
@@ -145,7 +145,7 @@ $reps = $database->dblink->execute_query("SELECT * FROM $table WHERE $where ORDE
         <div class="rep-body"><?php echo htmlspecialchars($preview);?>...</div>
         <div class="rep-foot">
           <span class="badge <?php echo $type;?>"><?= $label ?></span>
-          <span style="color:#666"><?php echo ADM_VIEW_ARROW; ?></span>
+          <span style="color:var(--soft)"><?php echo ADM_VIEW_ARROW; ?></span>
         </div>
       </div>
     </a>

@@ -1,25 +1,25 @@
 
 <style>
-.msg-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;font-family:system-ui}
+.msg-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:inherit}
 .msg-table{width:100%;border-collapse:collapse}
-.msg-table thead th{background:#0f172a;color:#fff;padding:8px 10px;font-size:12px;font-weight:600;text-align:left}
+.msg-table thead th{background:var(--sub);color:var(--ink);padding:8px 10px;font-size:14px;font-weight:600;text-align:left}
 .msg-table thead th.sent{text-align:right}
-.msg-table thead a{color:#93c5fd;text-decoration:none}
+.msg-table thead a{color:var(--accent);text-decoration:none}
 .msg-table thead a:hover{text-decoration:underline}
-.msg-table tbody td{padding:9px 10px;font-size:13px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
-.msg-table tbody tr:hover{background:#f8fafc}
-.msg-table tbody tr.sup td{background:#fef3c7}
-.msg-table tbody tr.multihunterMsg td{background:#fff7ed}
-.msg-table tbody tr.multihunterMsg td.sel{background:orange!important;color:#fff}
-.msg-table.top a{color:#0f172a;text-decoration:none;font-weight:500}
-.msg-table.top a:hover{color:#2563eb;text-decoration:underline}
-.msg-table.send a{color:#334155;text-decoration:none}
+.msg-table tbody td{padding:9px 10px;font-size:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.msg-table tbody tr:hover{background:var(--sub)}
+.msg-table tbody tr.sup td{background:var(--warn-soft)}
+.msg-table tbody tr.multihunterMsg td{background:var(--sub)}
+.msg-table tbody tr.multihunterMsg td.sel{background:var(--warn)!important;color:#fff}
+.msg-table.top a{color:var(--ink);text-decoration:none;font-weight:500}
+.msg-table.top a:hover{color:var(--accent);text-decoration:underline}
+.msg-table.send a{color:var(--ink);text-decoration:none}
 .msg-table.send a:hover{text-decoration:underline}
-.msg-table.dat{font-family:monospace;font-size:12px;color:#64748b;text-align:right;white-space:nowrap}
-.msg-table.none{padding:20px;text-align:center;color:#94a3b8}
-.msg-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f8fafc;border-top:1px solid #e5e7eb}
-.msg-foot.navi a{padding:4px 8px;margin:0 2px;background:#fff;border:1px solid #d1d5db;border-radius:4px;color:#374151;text-decoration:none;font-size:12px}
-.msg-foot.navi a:hover{background:#f3f4f6}
+.msg-table.dat{font-family:monospace;font-size:14px;color:var(--soft);text-align:right;white-space:nowrap}
+.msg-table.none{padding:20px;text-align:center;color:var(--soft)}
+.msg-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--sub);border-top:1px solid var(--line)}
+.msg-foot.navi a{padding:4px 8px;margin:0 2px;background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;font-size:14px}
+.msg-foot.navi a:hover{background:var(--sub)}
 </style>
 
 <div class="msg-card">

@@ -23,7 +23,7 @@ function fmt_bonus($ts){
     $now = time();
     $ts = (int)$ts;
     if($ts == 0 || $ts <= $now){
-        return '<span style="color:#cc0000;">✗ No Bonus</span>';
+        return '<span style="color:var(--danger);">✗ No Bonus</span>';
     }
     $diff = $ts - $now;
     $days = floor($diff / 86400);
@@ -34,7 +34,7 @@ function fmt_bonus($ts){
     if($days > 0) $out .= $days.'d ';
     $out .= $hours.'h '.sprintf('%02dm', $mins);
     
-    return '<span style="color:#0066cc;font-weight:bold;white-space:nowrap;">✓ '.$out.'</span>';
+    return '<span style="color:var(--accent);font-weight:bold;white-space:nowrap;">✓ '.$out.'</span>';
 }
 ?>
 <tr>

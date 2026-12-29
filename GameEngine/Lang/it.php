@@ -2258,3 +2258,17 @@ tz_def('MANUAL_NEW_FEATURES_DESC', "Queste sono novità che non troverai nella v
 tz_def('MANUAL_FAQ', 'FAQ Travian');
 tz_def('MANUAL_FAQ_DESC', "Questo aiuto di gioco fornisce solo brevi informazioni. Maggiori informazioni sono disponibili sul");
 tz_def('ADM_SPANISH', 'Spagnolo');
+
+// Admin panel: menu and overview
+tz_def('ADM_NAV_OVERVIEW', 'Panoramica');
+tz_def('ADM_NAV_PLAYERS', 'Giocatori');
+tz_def('ADM_NAV_MODERATION', 'Moderazione');
+tz_def('ADM_NAV_WORLD', 'Mondo');
+tz_def('ADM_NAV_ECONOMY', 'Economia');
+tz_def('ADM_NAV_ANNOUNCEMENTS', 'Annunci');
+tz_def('ADM_NAV_SERVER', 'Server');
+tz_def('ADM_NAV_OPEN_GAME', 'Apri il gioco');
+tz_def('ADM_NAV_MENU', 'Menu');
+tz_def('ADM_NAV_AUTOMATION', 'Automazione');
+tz_def('ADM_NAV_SECONDS_AGO', '%d s fa');
+tz_def('ADM_NAV_NOT_RUNNING', 'Ferma');

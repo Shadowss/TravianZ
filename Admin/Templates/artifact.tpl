@@ -26,17 +26,17 @@ $artifactOfTheFool = !empty($artifact) && $artifact['type'] == 8;
 $artifactInfo = $artifact ? Artifacts::getArtifactInfo($artifact) : null;
 ?>
 <style>
-.artifact-modern{font-family:system-ui}
-.artifact-table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
-.artifact-table th{background:#f8fafc;padding:6px 4px;text-align:center;font-weight:600;color:#475569;border-bottom:1px solid #e5e7eb;font-size:11px;text-transform:uppercase;letter-spacing:.2px}
-.artifact-table td{padding:8px 4px;border-bottom:1px solid #f1f5f9;text-align:center;vertical-align:middle;color:#334155;word-break:break-word}
+.artifact-modern{font-family:inherit}
+.artifact-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.artifact-table th{background:var(--sub);padding:6px 4px;text-align:center;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line);font-size:13px;text-transform:none;letter-spacing:normal}
+.artifact-table td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;color:var(--ink);word-break:break-word}
 .artifact-table td.icon{width:26px}
 .artifact-table td.del{width:26px}
-.artifact-table td.name{font-weight:600;color:#0f172a}
+.artifact-table td.name{font-weight:600;color:var(--ink)}
 .artifact-table tr:last-child td{border-bottom:0}
-.artifact-empty{padding:14px;text-align:center;color:#94a3b8;font-style:italic;font-size:12.5px}
-.artifact-foot{padding:6px 2px 0;font-size:12.5px}
-.artifact-foot a{color:#16a34a;text-decoration:none;font-weight:500}
+.artifact-empty{padding:14px;text-align:center;color:var(--soft);font-style:italic;font-size:14px}
+.artifact-foot{padding:6px 2px 0;font-size:14px}
+.artifact-foot a{color:var(--accent);text-decoration:none;font-weight:500}
 .artifact-foot a:hover{text-decoration:underline}
 </style>
 

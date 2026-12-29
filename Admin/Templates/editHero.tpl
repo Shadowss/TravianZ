@@ -44,55 +44,55 @@ if(isset($_GET['uid'])){
     $isMax = $hero['level'] >= 99; // <-- nou
 ?>
 <style>
-.hero-wrap{width:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;}
-.hero-head{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;border-radius:10px;padding:14px 18px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.hero-wrap{width:100%;margin:0;font-family:inherit;}
+.hero-head{background:var(--sub);color:var(--ink);border-radius:10px;padding:14px 18px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;box-shadow:none;}
 .hero-head.left{display:flex;align-items:center;gap:14px;}
-.hero-head.avatar{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.4);}
+.hero-head.avatar{width:46px;height:46px;border-radius:50%;background:var(--sub);display:flex;align-items:center;justify-content:center;border:2px solid var(--line);}
 .hero-head.avatar img{width:32px;height:32px;image-rendering:pixelated;}
 .hero-head h2{margin:0;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-.hero-head.lvl{background:#ffffff;color:#0369a1;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.3px;box-shadow:0 2px 4px rgba(0,0,0,.1);border:1px solid rgba(255,255,255,.7);}
-.hero-head.hero-meta{font-size:12px;opacity:.9;margin-top:3px;}
-.hero-head a{color:#e0f7ff;text-decoration:none;font-weight:600;}
+.hero-head.lvl{background:var(--card);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:14px;font-weight:700;letter-spacing:normal;box-shadow:none;border:1px solid var(--line);}
+.hero-head.hero-meta{font-size:14px;opacity:.9;margin-top:3px;}
+.hero-head a{color:var(--accent);text-decoration:none;font-weight:600;}
 .hero-head a:hover{text-decoration:underline;}
 
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:12px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:none;margin-bottom:12px;}
 /* FIX: pe tema inchisa a panoului (admin_dark.css, incarcat ultimul) cardurile
    albe mosteneau text deschis si deveneau ilizibile. Fortam culori inchise pe
    tot ce e in interiorul lor. */
 .card, .card .body, .card .body div, .card .body b, .card .body span,
-.card .form-row, .card .form-row .field, .card table, .card td, .card th{color:#1f2937;}
-.card .body{color:#1f2937;}
-.card .body b{color:#0f172a;}
-.card h3{margin:0;padding:9px 14px;background:#f8fafc;border-bottom:1px solid #e5e7eb;font-size:12px;text-transform:uppercase;color:#475569;letter-spacing:.4px;font-weight:600;display:flex;align-items:center;gap:6px;}
+.card .form-row, .card .form-row .field, .card table, .card td, .card th{color:var(--ink);}
+.card .body{color:var(--ink);}
+.card .body b{color:var(--ink);}
+.card h3{margin:0;padding:9px 14px;background:var(--sub);border-bottom:1px solid var(--line);font-size:14px;text-transform:none;color:var(--ink);letter-spacing:normal;font-weight:600;display:flex;align-items:center;gap:6px;}
 .card.body{padding:14px;}
 
 .form-row{display:flex;align-items:center;margin-bottom:10px;gap:10px;}
 .form-row:last-child{margin-bottom:0;}
-.form-row label{width:120px;font-size:12px;color:#475569;font-weight:600;}
+.form-row label{width:120px;font-size:14px;color:var(--ink);font-weight:600;}
 .form-row.field{flex:1;}
-.form-row input[type=text],.form-row select{width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;background:#fff;box-sizing:border-box;}
-.form-row input:focus,.form-row select:focus{border-color:#66CCCC;outline:none;box-shadow:0 0 0 3px rgba(102,204,204,.2);}
+.form-row input[type=text],.form-row select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:var(--card);box-sizing:border-box;}
+.form-row input:focus,.form-row select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--ring);}
 
 .stat-table{width:100%;border-collapse:collapse;}
-.stat-table th{background:#f8fafc;padding:8px 10px;font-size:11px;text-transform:uppercase;color:#64748b;text-align:left;border-bottom:1px solid #e5e7eb;font-weight:600;}
-.stat-table td{padding:10px;border-bottom:1px solid #f1f5f9;vertical-align:middle;font-size:13px;}
+.stat-table th{background:var(--sub);padding:8px 10px;font-size:13px;text-transform:none;color:var(--soft);text-align:left;border-bottom:1px solid var(--line);font-weight:600;}
+.stat-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px;}
 .stat-table tr:last-child td{border-bottom:0;}
-.stat-table td:first-child{font-weight:600;color:#1f2937;}
+.stat-table td:first-child{font-weight:600;color:var(--ink);}
 
 .ctrl{display:flex;align-items:center;justify-content:center;gap:8px;}
-.btn-step{width:26px;height:26px;border-radius:6px;border:1px solid #d1d5db;background:#fff;cursor:pointer;font-weight:700;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s;color:#475569;}
-.btn-step:hover{background:#66CCCC;color:#fff;border-color:#66CCCC;}
-.btn-step:disabled{opacity:.4;cursor:not-allowed;background:#f9fafb;}
-.val-box{min-width:32px;text-align:center;font-weight:700;font-size:14px;color:#0f172a;}
+.btn-step{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s;color:var(--ink);}
+.btn-step:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-step:disabled{opacity:.4;cursor:not-allowed;background:var(--sub);}
+.val-box{min-width:32px;text-align:center;font-weight:700;font-size:14px;color:var(--ink);}
 
-.unit-preview{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;}
+.unit-preview{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--sub);border:1px solid var(--line);border-radius:6px;}
 
 .actions{display:flex;justify-content:space-between;margin-top:14px;gap:10px;}
-.btn{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
-.btn-save{background:#16a34a;border-color:#15803d;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);}
-.btn-save:hover{background:#15803d;}
-.btn-back{background:#fff;border-color:#d1d5db;color:#374151;}
-.btn-back:hover{background:#f9fafb;}
+.btn{padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.btn-save{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:none;}
+.btn-save:hover{background:var(--accent);}
+.btn-back{background:var(--card);border-color:var(--line);color:var(--ink);}
+.btn-back:hover{background:var(--sub);}
 </style>
 <script>
 var isMaxHero = <?php echo $isMax? 'true' : 'false';?>;
@@ -192,7 +192,7 @@ function go_url(url){ location=url; return false; }
 
     <div class="card">
         <h3><?php echo ADM_CURRENT_STATS; ?></h3>
-        <div class="body" style="font-size:12px;line-height:1.8;">
+        <div class="body" style="font-size:14px;line-height:1.8;">
             <?php
                 // punctele nefolosite, nu suma statisticilor calculate (era gresit)
                 $eMaxLevel  = isset($hero_levels) ? max(array_keys($hero_levels)) - 1 : 120;
@@ -226,7 +226,7 @@ function go_url(url){ location=url; return false; }
         <h3><?php echo ADM_ADD_POINTS; ?></h3>
         <div class="body">
             <?php if($isMax):?>
-            <div style="text-align:center;padding:8px;background:#fef3c7;border:1px solid #fde68a;border-radius:6px;color:#92400e;font-size:12px;margin-bottom:10px;">
+            <div style="text-align:center;padding:8px;background:var(--warn-soft);border:1px solid var(--warn);border-radius:6px;color:var(--warn);font-size:14px;margin-bottom:10px;">
                 ⚠ Hero is at the maximum level (<?php echo isset($hero_levels) ? max(array_keys($hero_levels)) - 1 : 119; ?>) — no more points can be added.
             </div>
             <?php endif;?>
@@ -257,7 +257,7 @@ function go_url(url){ location=url; return false; }
             <div class="form-row" style="margin-top:10px;">
                 <label><?php echo ADM_PRODUCED_RESOURCE; ?></label>
                 <div class="field">
-                    <select name="hrestype" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a;font-size:13px;">
+                    <select name="hrestype" style="padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:14px;">
                         <?php
                             $eResOpts = [0=>'All resources',1=>'Lumber',2=>'Clay',3=>'Iron',4=>'Crop'];
                             $eCur     = (int)($hero['res_type'] ?? 0);
@@ -269,7 +269,7 @@ function go_url(url){ location=url; return false; }
                 </div>
             </div>
             <?php } ?>
-            <div style="text-align:center;margin-top:10px;font-size:12px;"><?php echo ADM_LEVEL_NOU; ?><b><span id="hlvl">0</span></b></div>
+            <div style="text-align:center;margin-top:10px;font-size:14px;"><?php echo ADM_LEVEL_NOU; ?><b><span id="hlvl">0</span></b></div>
         </div>
     </div>
 
@@ -281,5 +281,5 @@ function go_url(url){ location=url; return false; }
 </div>
 <?php
 }
-if(isset($_GET['e'])){ echo '<div style="text-align:center;color:red;margin-top:10px;"><b>Please fill hero name</b></div>'; }
+if(isset($_GET['e'])){ echo '<div style="text-align:center;color:var(--danger);margin-top:10px;"><b>Please fill hero name</b></div>'; }
 ?>

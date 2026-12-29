@@ -1,30 +1,30 @@
 <style>
-#member{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-top:10px;font-family:system-ui}
-#member thead th{background:linear-gradient(135deg,#66CCFF,#66CCCC) !important;color:#fff;padding:6px 10px;font-weight:600;text-align:left;font-size:13px;position:relative}
+#member{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:none;margin-top:10px;font-family:inherit}
+#member thead th{background:var(--sub) !important;color:var(--ink);padding:6px 10px;font-weight:600;text-align:left;font-size:14px;position:relative}
 #member thead th .edit-icon{float:right;display:inline-flex;opacity:.9;transition:.15s}
 #member thead th .edit-icon:hover{opacity:1}
-#member thead th .edit-icon svg{width:14px;height:14px;stroke:#000000;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#member thead th .edit-icon:hover svg{stroke:#000000}
-#member tbody td{padding:3px 8px;border-bottom:1px solid #f1f5f9;font-size:12px;color:#334155;vertical-align:middle;line-height:1.2}
+#member thead th .edit-icon svg{width:14px;height:14px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#member thead th .edit-icon:hover svg{stroke:var(--ink)}
+#member tbody td{padding:3px 8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);vertical-align:middle;line-height:1.2}
 #member tbody tr:last-child td{border-bottom:0}
-#member tbody tr:hover td{background:#f8fafc}
-#member td:first-child{width:35%;color:#64748b;font-weight:500}
+#member tbody tr:hover td{background:var(--sub)}
+#member td:first-child{width:35%;color:var(--soft);font-weight:500}
 
-.badge{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10.5px;font-weight:600;line-height:1.1}
-.badge-banned{background:#fee2e2;color:#991b1b}
-.badge-user{background:#e2e8f0;color:#334155}
-.badge-mh{background:#fef3c7;color:#92400e}
-.badge-admin{background:#dbeafe;color:#1e40af;font-weight:700}
-.badge-on{background:#dcfce7;color:#166534}
-.badge-off{background:#f1f5f9;color:#64748b}
+.badge{display:inline-block;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:600;line-height:1.1}
+.badge-banned{background:var(--danger-soft);color:var(--danger)}
+.badge-user{background:var(--sub);color:var(--ink)}
+.badge-mh{background:var(--warn-soft);color:var(--warn)}
+.badge-admin{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.badge-on{background:var(--accent-soft);color:var(--accent)}
+.badge-off{background:var(--sub);color:var(--soft)}
 
-.gold-val{display:flex;align-items:center;gap:5px;font-weight:600;color:#b45309}
+.gold-val{display:flex;align-items:center;gap:5px;font-weight:600;color:var(--warn)}
 .gold-val img{width:14px;height:14px}
 
 .status-icon{display:inline-flex;vertical-align:middle;margin-right:4px}
 .status-icon svg{width:14px;height:14px;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.status-ok svg{stroke:#16a34a}
-.status-no svg{stroke:#dc2626}
+.status-ok svg{stroke:var(--accent)}
+.status-no svg{stroke:var(--danger)}
 </style>
 
 <table id="member">
@@ -64,11 +64,11 @@
 		</tr>
 		<tr>
 			<td><?php echo ADM_SITTER_1_2; ?></td>
-			<td><?php echo $user['sit1'] >= 1 ? '<a href="admin.php?p=player&uid='.$user['sit1'].'">'.htmlspecialchars($database->getUserField($user['sit1'],"username",0)).'</a>' : '<span style="color:#94a3b8">No Sitter</span>'; ?></td>
+			<td><?php echo $user['sit1'] >= 1 ? '<a href="admin.php?p=player&uid='.$user['sit1'].'">'.htmlspecialchars($database->getUserField($user['sit1'],"username",0)).'</a>' : '<span style="color:var(--soft)">No Sitter</span>'; ?></td>
 		</tr>
 		<tr>
 			<td><?php echo ADM_SITTER_2_2; ?></td>
-			<td><?php echo $user['sit2'] >= 1 ? '<a href="admin.php?p=player&uid='.$user['sit2'].'">'.htmlspecialchars($database->getUserField($user['sit2'],"username",0)).'</a>' : '<span style="color:#94a3b8">No Sitter</span>'; ?></td>
+			<td><?php echo $user['sit2'] >= 1 ? '<a href="admin.php?p=player&uid='.$user['sit2'].'">'.htmlspecialchars($database->getUserField($user['sit2'],"username",0)).'</a>' : '<span style="color:var(--soft)">No Sitter</span>'; ?></td>
 		</tr>
 		<tr>
 			<td><?php echo ADM_BEGINNERS_PROTECTION; ?></td>
@@ -76,11 +76,11 @@
 				<?php
 				$datetime = $user['protect']; $now = time();
 				if($datetime==0 || $datetime <= $now){
-					echo '<span class="status-icon status-no"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg></span> <span style="color:#dc2626;font-weight:600">No Protection</span>';
+					echo '<span class="status-icon status-no"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg></span> <span style="color:var(--danger);font-weight:600">No Protection</span>';
 				}else{
 					$tsdiffact = $datetime - $now;
 					$timetoecho = \App\Utils\DateTime::getTimeFormat($tsdiffact);
-					echo '<span class="status-icon status-ok" title="Ends: '.date('d.m.Y H:i',$user['protect']+3600*2).'"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> <span style="color:#2563eb;font-weight:600">'.$timetoecho.'</span>';
+					echo '<span class="status-icon status-ok" title="Ends: '.date('d.m.Y H:i',$user['protect']+3600*2).'"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> <span style="color:var(--accent);font-weight:600">'.$timetoecho.'</span>';
 				}
 				?>
 			</td>

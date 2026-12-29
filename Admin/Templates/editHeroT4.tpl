@@ -34,27 +34,27 @@ $t4Running   = $t4Adv->getRunning($id);
 $t4SlotNames = [1=>'Helmet',2=>'Body',3=>'Right hand',4=>'Left hand',5=>'Shoes',6=>'Horse',7=>'Bag'];
 ?>
 <style>
-.t4a-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:12px;}
+.t4a-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:none;margin-bottom:12px;}
 /* FIX: pe tema inchisa a panoului (admin_dark.css se incarca ultimul) cardurile
    albe mosteneau text deschis si nu se citea nimic. Fortam culori inchise. */
 .t4a-card, .t4a-card div, .t4a-card span, .t4a-card b, .t4a-card label,
-.t4a-card td, .t4a-card p, .t4a-card li{color:#1f2937;}
-.t4a-card select, .t4a-card input[type=text], .t4a-card input[type=number]{color:#0f172a;background:#fff;}
-.t4a-table td{color:#1f2937;}
-.t4a-card h3{margin:0;padding:9px 14px;background:#f8fafc;border-bottom:1px solid #e5e7eb;font-size:12px;text-transform:uppercase;color:#475569;letter-spacing:.4px;font-weight:600;}
+.t4a-card td, .t4a-card p, .t4a-card li{color:var(--ink);}
+.t4a-card select, .t4a-card input[type=text], .t4a-card input[type=number]{color:var(--ink);background:var(--card);}
+.t4a-table td{color:var(--ink);}
+.t4a-card h3{margin:0;padding:9px 14px;background:var(--sub);border-bottom:1px solid var(--line);font-size:14px;text-transform:none;color:var(--ink);letter-spacing:normal;font-weight:600;}
 .t4a-card .body{padding:14px;}
-.t4a-table{width:100%;border-collapse:collapse;font-size:13px;}
-.t4a-table th{background:#f8fafc;padding:8px 10px;font-size:11px;text-transform:uppercase;color:#64748b;text-align:left;border-bottom:1px solid #e5e7eb;}
-.t4a-table td{padding:8px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle;}
+.t4a-table{width:100%;border-collapse:collapse;font-size:14px;}
+.t4a-table th{background:var(--sub);padding:8px 10px;font-size:13px;text-transform:none;color:var(--soft);text-align:left;border-bottom:1px solid var(--line);}
+.t4a-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
 .t4a-table tr:last-child td{border-bottom:0;}
-.t4a-btn{padding:5px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:#475569;}
-.t4a-btn:hover{background:#66CCCC;color:#fff;border-color:#66CCCC;}
-.t4a-btn.danger:hover{background:#dc2626;border-color:#dc2626;}
+.t4a-btn{padding:5px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);}
+.t4a-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.t4a-btn.danger:hover{background:var(--danger);border-color:var(--accent);}
 .t4a-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.t4a-inline input[type=text],.t4a-inline select{padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;}
-.t4a-msg{padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:13px;font-weight:600;}
-.t4a-msg.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}
-.t4a-msg.err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;}
+.t4a-inline input[type=text],.t4a-inline select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:14px;}
+.t4a-msg{padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:14px;font-weight:600;}
+.t4a-msg.ok{background:var(--sub);color:var(--accent);border:1px solid var(--accent);}
+.t4a-msg.err{background:var(--sub);color:var(--danger);border:1px solid var(--danger);}
 </style>
 
 <h2><?= ADMIN_T4_HERO_CONTROLS ?> — <?= ADM_PLAYER ?> #<?php echo $id; ?>
@@ -103,7 +103,7 @@ $t4SlotNames = [1=>'Helmet',2=>'Body',3=>'Right hand',4=>'Left hand',5=>'Shoes',
             <?php foreach ($t4Inventory as $t4Row) { ?>
             <tr>
                 <td>#<?php echo (int) $t4Row['id']; ?></td>
-                <td><?php echo $t4Row['name']; ?><?php if ($t4Row['orphan']) echo ' <b style="color:#b91c1c;">(orphan itemid ' . (int) $t4Row['itemid'] . ')</b>'; ?></td>
+                <td><?php echo $t4Row['name']; ?><?php if ($t4Row['orphan']) echo ' <b style="color:var(--danger);">(orphan itemid ' . (int) $t4Row['itemid'] . ')</b>'; ?></td>
                 <td><?php echo $t4SlotNames[(int) $t4Row['slot']] ?? (int) $t4Row['slot']; ?></td>
                 <td><?php echo (int) $t4Row['quantity']; ?></td>
                 <td><?php echo $t4Row['equipped'] ? 'yes' : '-'; ?></td>

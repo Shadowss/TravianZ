@@ -29,54 +29,52 @@ $_SESSION['sys_color']   = $_SESSION['sys_color'] ?? 'black';
 ?>
 
 <style>
-.sysmsg-wrap{max-width:700px;margin:30px auto;font-family:Verdana}
+.sysmsg-wrap{max-width:700px;margin:30px auto;font-family:inherit}
 .sysmsg-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .sysmsg-head svg{width:26px;height:26px}
 .sysmsg-head h2{margin:0;font-size:18px}
 
-.sysmsg-card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:20px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.sysmsg-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:none}
 
 .sysmsg-card .top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.sysmsg-card .icon{background:linear-gradient(135deg,#8e44ad,#6c3483);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.sysmsg-card .icon svg{width:24px;height:24px;fill:#fff}
+.sysmsg-card .icon{background:var(--accent);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.sysmsg-card .icon svg{width:24px;height:24px;fill:var(--ink)}
 
 .sysmsg-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .sysmsg-form .field{display:flex;flex-direction:column;gap:4px}
-.sysmsg-form label{font-size:11px;color:#555;font-weight:bold}
+.sysmsg-form label{font-size:13px;color:var(--ink);font-weight:bold}
 /* Previzualizare: fundal alb si text inchis, ca mesajul sa fie lizibil
    indiferent ce culoare a ales adminul pentru titlu. */
-.sysmsg-preview{border:1px solid #ddd;border-radius:8px;overflow:hidden;margin-bottom:15px;background:#fff}
-.sysmsg-preview-head{background:#f4f4f6;border-bottom:1px solid #e2e2e6;padding:7px 12px;
-    font-size:11px;font-weight:bold;color:#666;text-transform:uppercase;letter-spacing:.5px}
+.sysmsg-preview{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:15px;background:var(--card)}
+.sysmsg-preview-head{background:var(--sub);border-bottom:1px solid var(--line);padding:7px 12px;
+    font-size:13px;font-weight:bold;color:var(--soft);text-transform:none;letter-spacing:normal}
 .sysmsg-preview-body{padding:16px 18px}
-.sysmsg-preview-text{color:#2b2b2b;font-size:13px;line-height:1.55;word-wrap:break-word}
+.sysmsg-preview-text{color:var(--ink);font-size:14px;line-height:1.55;word-wrap:break-word}
 /* bara de formatare */
 .bbbar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
-.bbbar button{background:#f2f2f4;border:1px solid #d8d8dc;color:#333;border-radius:5px;
-    padding:4px 10px;font-size:12px;cursor:pointer;line-height:1.2}
-.bbbar button:hover{background:#e6e6ea}
-.bbbar .sw{width:22px;height:22px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.bbbar button{background:var(--sub);border:1px solid var(--line);color:var(--ink);border-radius:5px;
+    padding:4px 10px;font-size:14px;cursor:pointer;line-height:1.2}
+.bbbar button:hover{background:var(--sub)}
+.bbbar .sw{width:22px;height:22px;padding:0;border-radius:50%;border:1px solid var(--line)}
 .sysmsg-form input,.sysmsg-form textarea{
-    padding:9px 10px;border:1px solid #ccc;border-radius:6px;font-size:13px;font-family:Verdana
-}
+    padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-family:inherit}
 .sysmsg-form input:focus,.sysmsg-form textarea:focus{
-    outline:none;border-color:#8e44ad;box-shadow:0 0 0 2px rgba(142,68,173,.2)
-}
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
 .sysmsg-form .full{grid-column:1/-1}
 .sysmsg-form button{
-    grid-column:1/-1;background:#8e44ad;color:#fff;border:0;padding:10px;
+    grid-column:1/-1;background:var(--accent);color:#fff;border:0;padding:10px;
     border-radius:6px;font-weight:bold;cursor:pointer;font-size:14px;
     display:flex;align-items:center;justify-content:center;gap:6px
 }
-.sysmsg-form button:hover{background:#6c3483}
+.sysmsg-form button:hover{background:var(--accent)}
 
 .sysmsg-confirm{
-    background:#fff3cd;border:1px solid #ffeaa7;padding:12px;border-radius:8px;margin-bottom:12px;color:#6b5900
+    background:var(--warn-soft);border:1px solid var(--warn);padding:12px;border-radius:8px;margin-bottom:12px;color:var(--warn)
 }
 
 .sysmsg-success{
-    margin-top:16px;padding:10px;background:#e8f5e9;border:1px solid #2ecc71;
-    color:#1e7e34;border-radius:6px;text-align:center;font-weight:bold
+    margin-top:16px;padding:10px;background:var(--sub);border:1px solid var(--accent);
+    color:var(--accent);border-radius:6px;text-align:center;font-weight:bold
 }
 </style>
 
@@ -139,8 +137,8 @@ $_SESSION['sys_color']   = $_SESSION['sys_color'] ?? 'black';
         <input type="hidden" name="admid" value="<?=$id?>">
         <input type="hidden" name="action" value="execute">
 
-        <button type="submit" name="confirm" value="Yes" style="background:#27ae60"><?php echo ADM_SEND_SYSTEM_MESSAGE; ?></button>
-        <button type="submit" name="confirm" value="No" style="background:#95a5a6;margin-top:8px"><?php echo ADM_CANCEL; ?></button>
+        <button type="submit" name="confirm" value="Yes" style="background:var(--accent)"><?php echo ADM_SEND_SYSTEM_MESSAGE; ?></button>
+        <button type="submit" name="confirm" value="No" style="background:var(--sub);margin-top:8px"><?php echo ADM_CANCEL; ?></button>
     </form>
 
 <?php elseif(isset($_GET['sending'])): ?>

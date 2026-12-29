@@ -28,18 +28,18 @@ $totalpop = 0;
 foreach($varray as $vil) $totalpop += $vil['pop'];
 ?>
 <style>
-#member.search-modern{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-bottom:12px}
-#member.search-modern th{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:10px 12px;font-weight:600;text-align:left;font-size:13px}
-#member.search-modern th font{color:#000000 !important;font-weight:500}
+#member.search-modern{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:none;margin-bottom:12px}
+#member.search-modern th{background:var(--sub);color:var(--ink);padding:10px 12px;font-weight:600;text-align:left;font-size:14px}
+#member.search-modern th font{color:var(--ink) !important;font-weight:500}
 
 .s-info-wrap{display:flex;flex-direction:column;gap:10px;width:100%;margin:0 0 12px}
-.s-card{width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04);box-sizing:border-box}
-.s-card-title{font-size:11px;text-transform:uppercase;color:#64748b;letter-spacing:.5px;margin-bottom:4px;font-weight:600}
-.s-card-main{font-size:14px;font-weight:600;color:#0f172a}
-.s-card-main a{color:#2563eb;text-decoration:none}
+.s-card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:none;box-sizing:border-box}
+.s-card-title{font-size:13px;text-transform:none;color:var(--soft);letter-spacing:normal;margin-bottom:4px;font-weight:600}
+.s-card-main{font-size:14px;font-weight:600;color:var(--ink)}
+.s-card-main a{color:var(--accent);text-decoration:none}
 .s-card-main a:hover{text-decoration:underline}
-.s-card-sub{font-size:12px;color:#475569;margin-top:3px}
-.s-card-sub b{color:#334155;font-weight:600}
+.s-card-sub{font-size:14px;color:var(--ink);margin-top:3px}
+.s-card-sub b{color:var(--ink);font-weight:600}
 </style>
 
 <form action="" method="post">
@@ -55,14 +55,14 @@ foreach($varray as $vil) $totalpop += $vil['pop'];
 	<div class="s-info-wrap">
 		<div class="s-card">
 			<div class="s-card-title"><?php echo ADM_PLAYER_2; ?></div>
-			<div class="s-card-main"><a href="?p=player&uid=<?php echo $user['id'];?>"><?php echo htmlspecialchars($user['username']);?></a> <span style="color:#94a3b8;font-weight:500">(uid: <?php echo $user['id'];?>)</span></div>
+			<div class="s-card-main"><a href="?p=player&uid=<?php echo $user['id'];?>"><?php echo htmlspecialchars($user['username']);?></a> <span style="color:var(--soft);font-weight:500">(uid: <?php echo $user['id'];?>)</span></div>
 			<div class="s-card-sub"><b><?php echo ADM_TRIBE_3; ?></b> <?php echo $tribename; ?> • <b><?php echo ADM_VILLAGES_3; ?></b> <?php echo count($varray);?> • <b><?php echo ADM_POP_3; ?></b> <?php echo number_format($totalpop,0,',','.'); ?></div>
 		</div>
 
 		<?php if(isset($_GET['did']) && isset($village)) { ?>
 		<div class="s-card">
 			<div class="s-card-title"><?php echo ADM_VILLAGE; ?></div>
-			<div class="s-card-main"><a href="?p=village&did=<?php echo $village['wref'];?>"><?php echo htmlspecialchars($village['name']);?></a> <span style="color:#94a3b8;font-weight:500">(did: <?php echo $village['wref'];?>)</span></div>
+			<div class="s-card-main"><a href="?p=village&did=<?php echo $village['wref'];?>"><?php echo htmlspecialchars($village['name']);?></a> <span style="color:var(--soft);font-weight:500">(did: <?php echo $village['wref'];?>)</span></div>
 			<div class="s-card-sub"><b><?php echo ADM_COORDS_2; ?></b> (<?php echo $coor['x'];?>|<?php echo $coor['y'];?>) • <b><?php echo ADM_POP_3; ?></b> <?php echo $village['pop'];?></div>
 		</div>
 		<?php } ?>

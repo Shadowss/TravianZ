@@ -4349,3 +4349,17 @@ tz_def('HERO_COL_ACTION', 'Acción');
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 tz_def('ADM_WW_IMAGE', 'Per-tribe World Wonder');
 tz_def('ADM_WW_IMAGE_TIP', 'Each tribe sees its own World Wonder artwork, both on the village map and on the construction page. Tribes without artwork on disk keep the original image regardless of this setting.');
+
+// Admin panel: menu and overview
+tz_def('ADM_NAV_OVERVIEW', 'Resumen');
+tz_def('ADM_NAV_PLAYERS', 'Jugadores');
+tz_def('ADM_NAV_MODERATION', 'Moderación');
+tz_def('ADM_NAV_WORLD', 'Mundo');
+tz_def('ADM_NAV_ECONOMY', 'Economía');
+tz_def('ADM_NAV_ANNOUNCEMENTS', 'Anuncios');
+tz_def('ADM_NAV_SERVER', 'Servidor');
+tz_def('ADM_NAV_OPEN_GAME', 'Abrir el juego');
+tz_def('ADM_NAV_MENU', 'Menú');
+tz_def('ADM_NAV_AUTOMATION', 'Automatización');
+tz_def('ADM_NAV_SECONDS_AGO', 'hace %d s');
+tz_def('ADM_NAV_NOT_RUNNING', 'Detenida');

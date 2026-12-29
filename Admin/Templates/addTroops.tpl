@@ -30,26 +30,26 @@ if(isset($id)){
 	include("search2.tpl");
 ?>
 <style>
-.addtroops-wrap{max-width:600px;margin:12px auto;font-family:system-ui}
-.addtroops-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.addtroops-head{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:10px 14px;font-weight:600;font-size:14px}
+.addtroops-wrap{max-width:600px;margin:12px auto;font-family:inherit}
+.addtroops-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.addtroops-head{background:var(--sub);color:var(--ink);padding:10px 14px;font-weight:600;font-size:14px}
 .addtroops-grid{display:grid;grid-template-columns:1fr;gap:0}
-.troop-row{display:grid;grid-template-columns:48px 1fr 120px;align-items:center;padding:8px 12px;border-bottom:1px solid #f1f5f9;gap:10px}
+.troop-row{display:grid;grid-template-columns:48px 1fr 120px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);gap:10px}
 .troop-row:last-child{border-bottom:0}
-.troop-row:hover{background:#f8fafc}
+.troop-row:hover{background:var(--sub)}
 .troop-row img{width:22px;height:22px;margin:0 auto;display:block}
-.troop-name{font-size:13px;color:#334155;font-weight:500}
+.troop-name{font-size:14px;color:var(--ink);font-weight:500}
 .troop-input{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-.troop-input input{width:100px;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;text-align:right;font-family:monospace}
-.troop-input input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
-.troop-current{font-size:11px;color:#9ca3af}
-.troop-current b{color:#64748b}
-.addtroops-foot{display:flex;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-top:1px solid #e5e7eb}
-.btn{padding:7px 14px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.btn-back{background:#fff;color:#475569;border:1px solid #d1d5db}
-.btn-back:hover{background:#f8fafc}
-.btn-save{background:#2563eb;color:#fff}
-.btn-save:hover{background:#1d4ed8}
+.troop-input input{width:100px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:14px;text-align:right;font-family:monospace}
+.troop-input input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.troop-current{font-size:13px;color:var(--soft)}
+.troop-current b{color:var(--soft)}
+.addtroops-foot{display:flex;justify-content:space-between;padding:10px 12px;background:var(--sub);border-top:1px solid var(--line)}
+.btn{padding:7px 14px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;border:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn-back{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-back:hover{background:var(--sub)}
+.btn-save{background:var(--accent);color:#fff}
+.btn-save:hover{background:var(--accent)}
 .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
 </style>
 

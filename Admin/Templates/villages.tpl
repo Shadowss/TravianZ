@@ -19,21 +19,21 @@
 #################################################################################
 ?>
 <style>
-.vil-wrap{font-family:system-ui;margin-top:8px}
-.vil-head{width:100%;background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:9px 12px;font-weight:600;text-align:center;font-size:14px;border-radius:10px 10px 0 0;box-sizing:border-box}
-.vil-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.vil-table tr:first-child td{background:#f8fafc;color:#64748b;font-size:11px;text-transform:uppercase;padding:7px 10px;font-weight:600;border-bottom:1px solid #e5e7eb;text-align:center}
-.vil-table td{padding:7px 10px;border-bottom:1px solid #f1f5f9;font-size:13px;color:#334155;text-align:center}
+.vil-wrap{font-family:inherit;margin-top:8px}
+.vil-head{width:100%;background:var(--sub);color:var(--ink);padding:9px 12px;font-weight:600;text-align:center;font-size:14px;border-radius:10px 10px 0 0;box-sizing:border-box}
+.vil-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;overflow:hidden;box-shadow:none}
+.vil-table tr:first-child td{background:var(--sub);color:var(--soft);font-size:13px;text-transform:none;padding:7px 10px;font-weight:600;border-bottom:1px solid var(--line);text-align:center}
+.vil-table td{padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);text-align:center}
 .vil-table tr:last-child td{border-bottom:0}
-.vil-table tr:hover td{background:#f8fafc}
-.vil-table a{color:#2563eb;text-decoration:none;font-weight:500}
+.vil-table tr:hover td{background:var(--sub)}
+.vil-table a{color:var(--accent);text-decoration:none;font-weight:500}
 .vil-table a:hover{text-decoration:underline}
-.vil-table .c{color:#dc2626;font-size:11px;margin-left:4px;font-weight:600}
+.vil-table .c{color:var(--danger);font-size:13px;margin-left:4px;font-weight:600}
 .vil-icon{display:inline-flex;vertical-align:middle;opacity:.7;transition:.15s}
 .vil-icon:hover{opacity:1}
-.vil-icon svg{width:14px;height:14px;stroke:#64748b;stroke-width:2;fill:none}
-.vil-icon:hover svg{stroke:#2563eb}
-.vil-icon.del:hover svg{stroke:#dc2626}
+.vil-icon svg{width:14px;height:14px;stroke:var(--soft);stroke-width:2;fill:none}
+.vil-icon:hover svg{stroke:var(--accent)}
+.vil-icon.del:hover svg{stroke:var(--danger)}
 </style>
 
 <div class="vil-wrap">

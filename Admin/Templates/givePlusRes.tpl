@@ -23,27 +23,27 @@ if($_SESSION['access'] < ADMIN) die("Access Denied: You are not Admin!");
 $id = $_SESSION['id'];
 ?>
 <style>
-.resbonus-wrap{max-width:700px;margin:30px auto;font-family:Verdana}
+.resbonus-wrap{max-width:700px;margin:30px auto;font-family:inherit}
 .resbonus-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .resbonus-head svg{width:26px;height:26px}
 .resbonus-head h2{margin:0;font-size:18px}
-.resbonus-card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:20px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.resbonus-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:none}
 .resbonus-card .top{text-align:center;margin-bottom:18px}
-.resbonus-card .icon-big{width:48px;height:48px;margin:0 auto 8px;background:linear-gradient(135deg,#27ae60,#16a085);border-radius:50%;display:flex;align-items:center;justify-content:center}
-.resbonus-card .icon-big svg{width:26px;height:26px;fill:#fff}
+.resbonus-card .icon-big{width:48px;height:48px;margin:0 auto 8px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.resbonus-card .icon-big svg{width:26px;height:26px;fill:var(--ink)}
 .resbonus-card h3{margin:0;font-size:16px}
-.resbonus-card p{margin:4px 0 0;color:#666;font-size:12px}
+.resbonus-card p{margin:4px 0 0;color:var(--soft);font-size:14px}
 .res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
 @media(max-width:600px){.res-grid{grid-template-columns:1fr}}
-.res-item{background:#fafafa;border:1px solid #eee;border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:space-between}
-.res-item .left{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:13px}
+.res-item{background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:space-between}
+.res-item .left{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:14px}
 .res-item img{width:18px;height:18px}
-.res-item input{width:70px;padding:6px;text-align:center;border:1px solid #ccc;border-radius:6px;font-size:14px}
-.res-item input:focus{outline:none;border-color:#27ae60;box-shadow:0 0 0 2px rgba(39,174,96,.2)}
-.resbonus-form button{margin-top:16px;width:100%;background:#27ae60;color:#fff;border:0;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
-.resbonus-form button:hover{background:#1e8449}
-.resbonus-success{margin-top:18px;padding:12px;background:#eaf1;border:1px solid #27ae60;color:#1e8449;border-radius:6px;font-weight:bold;text-align:center}
-.wood{color:#8b5a2b} .clay{color:#c0392b} .iron{color:#7f8c8d} .crop{color:#f1c40f}
+.res-item input{width:70px;padding:6px;text-align:center;border:1px solid var(--line);border-radius:6px;font-size:14px}
+.res-item input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.resbonus-form button{margin-top:16px;width:100%;background:var(--accent);color:#fff;border:0;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.resbonus-form button:hover{background:var(--accent)}
+.resbonus-success{margin-top:18px;padding:12px;background:#eaf1;border:1px solid var(--accent);color:var(--accent);border-radius:6px;font-weight:bold;text-align:center}
+.wood{color:var(--warn)} .clay{color:var(--danger)} .iron{color:var(--soft)} .crop{color:var(--warn)}
 </style>
 
 <div class="resbonus-wrap">

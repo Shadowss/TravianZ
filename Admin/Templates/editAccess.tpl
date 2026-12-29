@@ -71,7 +71,7 @@ if(isset($_GET['uid']))
 	</form><?php
 	if(isset($_GET['g']))
 	{
-		echo '<br /><br /><font color="Red"><b>Players Access Changed</font></b>';
+		echo '<br /><br /><font color="#b3261e"><b>Players Access Changed</font></b>';
 	}
 }
 else

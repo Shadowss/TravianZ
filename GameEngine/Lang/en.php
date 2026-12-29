@@ -4658,3 +4658,17 @@ tz_def('DET_PROD_CROP', '+25% Production: Crop');
 tz_def('DET_PROD_IRON', '+25% Production: Iron');
 tz_def('DET_PROD_LUMBER', '+25% Production: Lumber');
 tz_def('DET_REG_BONUS', 'Registration bonus');
+
+// Admin panel: menu and overview
+tz_def('ADM_NAV_OVERVIEW', 'Overview');
+tz_def('ADM_NAV_PLAYERS', 'Players');
+tz_def('ADM_NAV_MODERATION', 'Moderation');
+tz_def('ADM_NAV_WORLD', 'World');
+tz_def('ADM_NAV_ECONOMY', 'Economy');
+tz_def('ADM_NAV_ANNOUNCEMENTS', 'Announcements');
+tz_def('ADM_NAV_SERVER', 'Server');
+tz_def('ADM_NAV_OPEN_GAME', 'Open the game');
+tz_def('ADM_NAV_MENU', 'Menu');
+tz_def('ADM_NAV_AUTOMATION', 'Automation');
+tz_def('ADM_NAV_SECONDS_AGO', '%d s ago');
+tz_def('ADM_NAV_NOT_RUNNING', 'Not running');

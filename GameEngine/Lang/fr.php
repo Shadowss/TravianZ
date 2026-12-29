@@ -4347,3 +4347,17 @@ tz_def('TRAIN_BONUS_ARTIFACT', 'Bonus artefact');
 tz_def('TRAIN_BONUS_HERO',     'Bonus héros');
 tz_def('TRAIN_BONUS_ALLIANCE', 'Bonus alliance');
 tz_def('TRAIN_BONUS_FINAL',    'Temps d’entraînement');
+
+// Admin panel: menu and overview
+tz_def('ADM_NAV_OVERVIEW', 'Vue d\'ensemble');
+tz_def('ADM_NAV_PLAYERS', 'Joueurs');
+tz_def('ADM_NAV_MODERATION', 'Modération');
+tz_def('ADM_NAV_WORLD', 'Monde');
+tz_def('ADM_NAV_ECONOMY', 'Économie');
+tz_def('ADM_NAV_ANNOUNCEMENTS', 'Annonces');
+tz_def('ADM_NAV_SERVER', 'Serveur');
+tz_def('ADM_NAV_OPEN_GAME', 'Ouvrir le jeu');
+tz_def('ADM_NAV_MENU', 'Menu');
+tz_def('ADM_NAV_AUTOMATION', 'Automatisation');
+tz_def('ADM_NAV_SECONDS_AGO', 'il y a %d s');
+tz_def('ADM_NAV_NOT_RUNNING', 'Arrêtée');

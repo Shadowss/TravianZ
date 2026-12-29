@@ -23,28 +23,28 @@ if(!isset($_SESSION)) session_start();
 if($_SESSION['access'] < ADMIN) die("Access Denied");
 ?>
 <style>
-.notreg-wrap{max-width:100%;margin:12px auto;font-family:Tahoma,Verdana,Arial,sans-serif;padding:0 10px;box-sizing:border-box}
+.notreg-wrap{max-width:100%;margin:12px auto;font-family:inherit;padding:0 10px;box-sizing:border-box}
 .notreg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
-.notreg-head h2{margin:0;font-size:16px;color:#c0392b;display:flex;align-items:center;gap:6px}
-.notreg-search input{padding:6px 12px;border:1px solid #bbb;border-radius:14px;font-size:12px;width:200px;box-sizing:border-box}
-.notreg-card{background:#fff;border:1px solid #bbb;border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.notreg-table{width:100%;border-collapse:collapse;font-size:12px;min-width:720px}
-.notreg-table th{background:#3a4f63;color:#fff;padding:8px 6px;text-align:left;font-weight:bold;font-size:11px;white-space:nowrap;position:sticky;top:0;z-index:1}
-.notreg-table td{padding:7px 6px;border-bottom:1px solid #eee;vertical-align:middle}
-.notreg-table tr:hover{background:#fff5f5}
-.notreg-table a{color:#004a9f;text-decoration:none;word-break:break-all}
+.notreg-head h2{margin:0;font-size:16px;color:var(--danger);display:flex;align-items:center;gap:6px}
+.notreg-search input{padding:6px 12px;border:1px solid var(--line);border-radius:14px;font-size:14px;width:200px;box-sizing:border-box}
+.notreg-card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.notreg-table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+.notreg-table th{background:var(--sub);color:var(--ink);padding:8px 6px;text-align:left;font-weight:bold;font-size:13px;white-space:nowrap;position:sticky;top:0;z-index:1}
+.notreg-table td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.notreg-table tr:hover{background:var(--sub)}
+.notreg-table a{color:var(--accent);text-decoration:none;word-break:break-all}
 .notreg-table a:hover{text-decoration:underline}
-.badge-tribe{padding:3px 6px;border-radius:3px;color:#fff;font-size:10px;font-weight:bold;white-space:nowrap;display:inline-block}
-.tribe-1{background:#c0392b} .tribe-2{background:#2c3e50} .tribe-3{background:#27ae60}
-.code{font-family:monospace;background:#f4f4f4;padding:2px 5px;border-radius:3px;font-size:10px;word-break:break-all}
-.time{color:#666;font-size:10px;white-space:nowrap}
+.badge-tribe{padding:3px 6px;border-radius:3px;color:#fff;font-size:13px;font-weight:bold;white-space:nowrap;display:inline-block}
+.tribe-1{background:var(--danger)} .tribe-2{background:var(--sub)} .tribe-3{background:var(--accent)}
+.code{font-family:monospace;background:var(--sub);padding:2px 5px;border-radius:3px;font-size:13px;word-break:break-all}
+.time{color:var(--soft);font-size:13px;white-space:nowrap}
 
 /* MOBILE FIX */
 @media (max-width:768px){
   .notreg-wrap{padding:0 5px}
   .notreg-head{flex-direction:column;align-items:stretch}
   .notreg-search input{width:100%}
-  .notreg-table{font-size:11px;min-width:650px}
+  .notreg-table{font-size:13px;min-width:650px}
   .notreg-table th,.notreg-table td{padding:6px 4px}
 }
 </style>

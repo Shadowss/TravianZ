@@ -24,33 +24,33 @@ if (!isset($_SESSION)) {
 if($_SESSION['access'] < 9) die(ACCESS_DENIED_ADMIN);
 ?>
 <style>
-.config-wrap{max-width:1100px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto}
-.config-title{text-align:center;font-size:20px;font-weight:800;margin:8px 0 12px;color:#ffffff}
-.config-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.config-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#0f172a;color:#fff;font-weight:600;font-size:13px;line-height:1}
+.config-wrap{max-width:1100px;margin:0 auto;font-family:inherit}
+.config-title{text-align:center;font-size:20px;font-weight:800;margin:8px 0 12px;color:var(--ink)}
+.config-card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden;box-shadow:none}
+.config-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--sub);color:var(--ink);font-weight:600;font-size:14px;line-height:1}
 .edit-btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;transition:.15s}
-.edit-btn:hover{background:rgba(255,255,255,.12)}
+.edit-btn:hover{background:var(--sub)}
 .edit-btn svg{width:14px;height:14px;transition:.15s}
 .edit-btn:hover svg{stroke:#fff;transform:scale(1.05)}
 .config-table{width:100%;border-collapse:collapse}
-.config-table tr{border-top:1px solid #f1f5f9}
+.config-table tr{border-top:1px solid var(--line)}
 .config-table tr:first-child{border-top:0}
-.config-table td{padding:5px 8px;vertical-align:middle;font-size:13px;line-height:1.25}
-.config-table td.b{background:#f8fafc;font-weight:700;color:#334155;text-transform:uppercase;font-size:11px;letter-spacing:.3px;padding:4px 8px}
-.config-table td:first-child{color:#475569;width:60%}
-.config-table td:last-child{color:#0f172a;font-weight:500}
-.badge.green{background:#dcfce7;color:#166534}
-.badge.red{background:#fee2e2;color:#991b1b}
-.badge.blue{background:#dbeafe;color:#1e40af}
-.badge.gray{background:#f1f5f9;color:#475569}
-.config-table input.fm, .config-table select{padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}
+.config-table td{padding:5px 8px;vertical-align:middle;font-size:14px;line-height:1.25}
+.config-table td.b{background:var(--sub);font-weight:700;color:var(--ink);text-transform:none;font-size:13px;letter-spacing:normal;padding:4px 8px}
+.config-table td:first-child{color:var(--ink);width:60%}
+.config-table td:last-child{color:var(--ink);font-weight:500}
+.badge.green{background:var(--accent-soft);color:var(--accent)}
+.badge.red{background:var(--danger-soft);color:var(--danger)}
+.badge.blue{background:var(--accent-soft);color:var(--accent)}
+.badge.gray{background:var(--sub);color:var(--ink)}
+.config-table input.fm, .config-table select{padding:4px 6px;border:1px solid var(--line);border-radius:4px;font-size:14px}
 .tooltip{cursor:help;margin-left:4px}
 .config-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.btn-back,.btn-save{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-weight:600;font-size:13px;text-decoration:none;cursor:pointer;transition:.15s;border:1px solid transparent}
-.btn-back{background:#f1f5f9;color:#0f172a;border-color:#e5e7eb}
-.btn-back:hover{background:#e2e8f0}
-.btn-save{background:#0f172a;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.btn-save:hover{background:#1e293b;transform:translateY(-1px)}
+.btn-back,.btn-save{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;transition:.15s;border:1px solid transparent}
+.btn-back{background:var(--sub);color:var(--ink);border-color:var(--line)}
+.btn-back:hover{background:var(--sub)}
+.btn-save{background:var(--accent);color:#fff;box-shadow:none}
+.btn-save:hover{background:var(--accent);transform:translateY(-1px)}
 .btn-save:active{transform:translateY(0)}
 .btn-save svg{width:14px;height:14px}
 </style>

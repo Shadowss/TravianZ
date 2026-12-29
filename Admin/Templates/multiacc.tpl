@@ -8,7 +8,7 @@
 
 // Access: admins (9) and multihunters (8) only.
 if (!isset($_SESSION['access']) || $_SESSION['access'] < MULTIHUNTER) {
-    echo '<p style="color:#f87171;padding:16px;">Access denied.</p>';
+    echo '<p style="color:var(--danger);padding:16px;">Access denied.</p>';
     return;
 }
 
@@ -21,34 +21,34 @@ $data  = MultiAccount::riskPairs(['days' => $days, 'min_score' => $minScore, 'fo
 $pairs = $data['pairs'];
 ?>
 <style>
-.mad-wrap{color:#e2e8f0;font-family:Verdana,Arial,sans-serif;font-size:12px;padding:6px 4px 26px;}
-.mad-wrap h2{font-size:18px;margin:0 0 4px;color:#fff;}
-.mad-wrap h2 span{color:#f59e0b;}
-.mad-intro{color:#94a3b8;font-size:11px;margin:0 0 14px;max-width:820px;line-height:1.5;}
-.mad-filter{background:#111827;border:1px solid #1f2937;border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:16px;}
-.mad-filter label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#94a3b8;margin-bottom:4px;}
-.mad-filter input{background:#0b1220;border:1px solid #334155;border-radius:6px;color:#e2e8f0;padding:6px 8px;width:110px;}
-.mad-filter button{background:#f59e0b;color:#111827;font-weight:bold;border:0;border-radius:6px;padding:8px 16px;cursor:pointer;}
-.mad-filter a.reset{color:#94a3b8;font-size:11px;text-decoration:none;padding:8px 4px;}
-.mad-meta{color:#64748b;font-size:11px;margin-bottom:10px;}
-.mad-warn{background:#422006;border:1px solid #92400e;color:#fbbf24;border-radius:6px;padding:8px 12px;font-size:11px;margin-bottom:12px;}
-.mad-table{width:100%;border-collapse:collapse;background:#0b1220;border:1px solid #1f2937;border-radius:8px;overflow:hidden;}
-.mad-table th{background:#111827;text-align:left;padding:9px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#94a3b8;border-bottom:1px solid #1f2937;}
-.mad-table td{padding:9px 10px;border-bottom:1px solid #14203a;vertical-align:top;}
-.mad-table tr:hover td{background:#0f1a30;}
-.mad-acc a{color:#e2e8f0;text-decoration:none;font-weight:bold;}
-.mad-acc a:hover{color:#f59e0b;}
-.mad-acc .uid{color:#475569;font-weight:normal;font-size:10px;}
+.mad-wrap{color:var(--ink);font-family:inherit;font-size:14px;padding:6px 4px 26px;}
+.mad-wrap h2{font-size:18px;margin:0 0 4px;color:var(--ink);}
+.mad-wrap h2 span{color:var(--warn);}
+.mad-intro{color:var(--soft);font-size:13px;margin:0 0 14px;max-width:820px;line-height:1.5;}
+.mad-filter{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:16px;}
+.mad-filter label{display:block;font-size:13px;text-transform:none;letter-spacing:normal;color:var(--soft);margin-bottom:4px;}
+.mad-filter input{background:var(--card);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:6px 8px;width:110px;}
+.mad-filter button{background:var(--accent);color:#fff;font-weight:bold;border:0;border-radius:6px;padding:8px 16px;cursor:pointer;}
+.mad-filter a.reset{color:var(--soft);font-size:13px;text-decoration:none;padding:8px 4px;}
+.mad-meta{color:var(--soft);font-size:13px;margin-bottom:10px;}
+.mad-warn{background:var(--warn-soft);border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:12px;}
+.mad-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.mad-table th{background:var(--sub);text-align:left;padding:9px 10px;font-size:13px;text-transform:none;letter-spacing:normal;color:var(--soft);border-bottom:1px solid var(--line);}
+.mad-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+.mad-table tr:hover td{background:var(--sub);}
+.mad-acc a{color:var(--ink);text-decoration:none;font-weight:bold;}
+.mad-acc a:hover{color:var(--warn);}
+.mad-acc .uid{color:var(--ink);font-weight:normal;font-size:13px;}
 .mad-acc .sub{display:block;margin-top:2px;}
-.mad-acc .sub a{font-size:10px;color:#64748b;font-weight:normal;margin-right:8px;}
+.mad-acc .sub a{font-size:13px;color:var(--soft);font-weight:normal;margin-right:8px;}
 .mad-score{font-weight:bold;font-size:14px;}
-.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;}
-.b-high{background:#7f1d1d;color:#fecaca;}
-.b-med{background:#78350f;color:#fde68a;}
-.b-low{background:#1e3a5f;color:#bfdbfe;}
-.chips span{display:inline-block;background:#1e293b;color:#cbd5e1;border-radius:4px;padding:2px 7px;margin:2px 3px 0 0;font-size:10px;}
-.mad-empty{padding:26px;text-align:center;color:#64748b;}
-.mad-bar{height:6px;background:#1e293b;border-radius:3px;margin-top:4px;overflow:hidden;}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px;font-weight:bold;text-transform:none;letter-spacing:normal;}
+.b-high{background:var(--danger);color:#fff;}
+.b-med{background:var(--warn-soft);color:var(--warn);}
+.b-low{background:var(--accent-soft);color:var(--accent);}
+.chips span{display:inline-block;background:var(--accent);color:#fff;border-radius:4px;padding:2px 7px;margin:2px 3px 0 0;font-size:13px;}
+.mad-empty{padding:26px;text-align:center;color:var(--soft);}
+.mad-bar{height:6px;background:var(--accent);border-radius:3px;margin-top:4px;overflow:hidden;}
 .mad-bar i{display:block;height:100%;}
 </style>
 
@@ -140,12 +140,12 @@ $pairs = $data['pairs'];
                             <span><?php echo e($r); ?></span>
                         <?php endforeach; ?>
                         <?php if (!empty($p['shared_ip_list'])): ?>
-                            <div style="margin-top:5px;color:#475569;font-size:10px;">
+                            <div style="margin-top:5px;color:var(--ink);font-size:13px;">
                                 IPs: <?php echo e(implode(', ', $p['shared_ip_list'])); ?>
                             </div>
                         <?php endif; ?>
                         <?php if ($p['trade_gross'] > 0): ?>
-                            <div style="margin-top:3px;color:#475569;font-size:10px;">
+                            <div style="margin-top:3px;color:var(--ink);font-size:13px;">
                                 transfer volume: <?php echo number_format((int)$p['trade_gross']); ?> res
                                 <?php echo $p['trade_dir'] ? '(one-directional)' : '(two-way)'; ?>
                             </div>

@@ -22,19 +22,19 @@
 if($_SESSION['access'] < ADMIN) die("Access Denied: You are not Admin!");
 ?>
 <style>
-.resetplus-wrap{max-width:600px;margin:30px auto;font-family:Verdana}
+.resetplus-wrap{max-width:600px;margin:30px auto;font-family:inherit}
 .resetplus-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .resetplus-head svg{width:26px;height:26px}
 .resetplus-head h2{margin:0;font-size:18px}
-.resetplus-card{background:#fff;border:1px solid #8e44ad;border-radius:10px;padding:22px;box-shadow:0 2px 8px rgba(142,68,173,.15);text-align:center}
-.resetplus-card .warn-icon{width:60px;height:60px;margin:0 auto 12px;background:linear-gradient(135deg,#8e44ad,#6c3483);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 6px rgba(0,0,0,.2)}
-.resetplus-card .warn-icon svg{width:32px;height:32px;fill:#fff}
-.resetplus-card h3{margin:8px 0 6px;font-size:17px;color:#5b2c6f}
-.resetplus-card p{margin:0 0 18px;color:#555;font-size:13px;line-height:1.4}
-.resetplus-card .danger-box{background:#f5eef8;border:1px dashed #8e44ad;padding:10px;border-radius:6px;font-size:12px;color:#5b2c6f;margin-bottom:16px}
-.resetplus-form button{background:#8e44ad;color:#fff;border:0;padding:12px 24px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:.2s}
-.resetplus-form button:hover{background:#6c3483;transform:translateY(-1px)}
-.resetplus-success{margin-top:18px;padding:12px;background:#f5eef8;border:1px solid #8e44ad;color:#5b2c6f;border-radius:6px;font-weight:bold;text-align:center}
+.resetplus-card{background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:22px;box-shadow:none;text-align:center}
+.resetplus-card .warn-icon{width:60px;height:60px;margin:0 auto 12px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:none}
+.resetplus-card .warn-icon svg{width:32px;height:32px;fill:var(--ink)}
+.resetplus-card h3{margin:8px 0 6px;font-size:17px;color:var(--accent)}
+.resetplus-card p{margin:0 0 18px;color:var(--ink);font-size:14px;line-height:1.4}
+.resetplus-card .danger-box{background:var(--sub);border:1px dashed var(--accent);padding:10px;border-radius:6px;font-size:14px;color:var(--accent);margin-bottom:16px}
+.resetplus-form button{background:var(--accent);color:#fff;border:0;padding:12px 24px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.resetplus-form button:hover{background:var(--accent);transform:translateY(-1px)}
+.resetplus-success{margin-top:18px;padding:12px;background:var(--sub);border:1px solid var(--accent);color:var(--accent);border-radius:6px;font-weight:bold;text-align:center}
 </style>
 
 <div class="resetplus-wrap">
