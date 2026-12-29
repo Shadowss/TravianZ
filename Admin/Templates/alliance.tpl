@@ -139,15 +139,15 @@ if($_GET['aid']) {
     <div class="ali-head">
         <h1><span class="tag"><?php echo htmlspecialchars($alidata['tag']); ?></span> <?php echo htmlspecialchars($alidata['name']); ?></h1>
         <div class="stats">
-            <div><?php echo ADM_FOUNDER; ?><b><a href="?p=player&uid=<?php echo $alidata['leader']; ?>"><?php echo htmlspecialchars($founder); ?></a></b></div>
-            <div><?php echo ADM_MEMBERS; ?><b><?php echo count($aliusers); ?>/<?php echo $maxMembers; ?></b></div>
-            <div><?php echo ADM_POINTS; ?><b><?php echo number_format($totalpop); ?></b></div>
+            <div><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#crown"/></svg> <?php echo ADM_FOUNDER; ?><b><a href="?p=player&uid=<?php echo $alidata['leader']; ?>"><?php echo htmlspecialchars($founder); ?></a></b></div>
+            <div><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo ADM_MEMBERS; ?><b><?php echo count($aliusers); ?>/<?php echo $maxMembers; ?></b></div>
+            <div><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trophy"/></svg> <?php echo ADM_POINTS; ?><b><?php echo number_format($totalpop); ?></b></div>
         </div>
     </div>
 
 <!-- ALLIANCE DETAILS -->
 <div class="card">
-    <h3><?php echo ADM_ALLIANCE_DETAILS; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#clipboard-text"/></svg> <?php echo ADM_ALLIANCE_DETAILS; ?></h3>
     <div class="body">
         <table class="info-list">
             <tr><th><?php echo ADM_TAG; ?></th><td><?php echo htmlspecialchars($alidata['tag']); ?></td></tr>
@@ -161,7 +161,7 @@ if($_GET['aid']) {
         </table>
 
         <div style="margin-top:12px;">
-            <b style="font-size:14px;"><?php echo ADM_ALLIANCE_POSITIONS; ?></b>
+            <b style="font-size:14px;"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg> <?php echo ADM_ALLIANCE_POSITIONS; ?></b>
             <div class="positions">
             <?php
             $sql = "SELECT * FROM ".TB_PREFIX."ali_permission WHERE alliance = $aid";
@@ -180,8 +180,8 @@ if($_GET['aid']) {
         </div>
 
         <div class="btn-row">
-            <a class="btn edit" href="?p=editAli&aid=<?php echo $alidata['id'];?>"><?php echo ADM_EDIT_ALLIANCE; ?></a>
-            <a class="btn del" href="?p=delAli&aid=<?php echo $alidata['id'];?>" onclick="return confirm('Delete alliance?')"><?php echo ADM_DELETE_2; ?></a>
+            <a class="btn edit" href="?p=editAli&aid=<?php echo $alidata['id'];?>"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#pencil-simple"/></svg> <?php echo ADM_EDIT_ALLIANCE; ?></a>
+            <a class="btn del" href="?p=delAli&aid=<?php echo $alidata['id'];?>" onclick="return confirm('Delete alliance?')"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg> <?php echo ADM_DELETE_2; ?></a>
         </div>
     </div>
 </div>
@@ -215,7 +215,7 @@ if($_GET['aid']) {
             <?php endforeach; ?>
             </tbody>
         </table>
-        <div class="btn-row"><a class="btn edit" href="?p=editAli&amp;aid=<?php echo $aid; ?>"><?php echo ADM_EDIT_ALLIANCE; ?></a></div>
+        <div class="btn-row"><a class="btn edit" href="?p=editAli&amp;aid=<?php echo $aid; ?>"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#pencil-simple"/></svg> <?php echo ADM_EDIT_ALLIANCE; ?></a></div>
         <?php else: ?>
             <p>Alliance bonuses are disabled or their database table is unavailable.</p>
         <?php endif; ?>
@@ -224,19 +224,19 @@ if($_GET['aid']) {
 
 <!-- ALLIANCE DESCRIPTION - ACUM SUB DETAILS -->
 <div class="card">
-    <h3><?php echo ADM_ALLIANCE_DESCRIPTION; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#book-open"/></svg> <?php echo ADM_ALLIANCE_DESCRIPTION; ?></h3>
     <div class="body"><div class="desc-box" style="min-height:120px;"><?php echo nl2br(htmlspecialchars($alidata['desc'])); ?></div></div>
 </div>
 
 <!-- ALLIANCE NOTICE - ACUM SUB DESCRIPTION -->
 <div class="card">
-    <h3><?php echo ADM_ALLIANCE_NOTICE; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#megaphone"/></svg> <?php echo ADM_ALLIANCE_NOTICE; ?></h3>
     <div class="body"><div class="desc-box"><?php echo nl2br(htmlspecialchars($alidata['notice'])); ?></div></div>
 </div>
 
     <!-- MEMBERS -->
     <div class="card">
-        <h3>👥 Members (<?php echo count($aliusers); ?>)</h3>
+        <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> Members (<?php echo count($aliusers); ?>)</h3>
         <div class="body" style="padding:0;">
             <table class="members-table">
                 <thead><tr><th>#</th><th><?php echo ADM_PLAYER_2; ?></th><th><?php echo ADM_POPULATION; ?></th><th><?php echo ADM_VILLAGES; ?></th><th></th></tr></thead>
@@ -269,7 +269,7 @@ if($_GET['aid']) {
 
 <!-- NEWS - FULL WIDTH -->
 <div class="card">
-    <h3><?php echo ADM_ALLIANCE_NEWS; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#newspaper"/></svg> <?php echo ADM_ALLIANCE_NEWS; ?></h3>
     <div class="body" style="padding:0;max-height:300px;overflow:auto;">
         <table class="mini-table">
             <thead><tr><th><?php echo ADM_EVENT; ?></th><th style="width:130px;"><?php echo ADM_TIME; ?></th></tr></thead>
@@ -308,7 +308,7 @@ if($_GET['aid']) {
 
 <!-- DIPLOMACY - FULL WIDTH -->
 <div class="card">
-    <h3><?php echo ADM_DIPLOMACY; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#handshake"/></svg> <?php echo ADM_DIPLOMACY; ?></h3>
     <div class="body" style="padding:0;">
         <table class="mini-table">
             <thead><tr><th><?php echo ADMIN_ALLIANCE; ?></th><th><?php echo ADM_TYPE; ?></th><th style="width:60px;"><?php echo ADM_STATUS; ?></th></tr></thead>

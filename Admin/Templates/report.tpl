@@ -114,7 +114,7 @@ $reps = $database->dblink->execute_query("SELECT * FROM $table WHERE $where ORDE
 
 <div class="reports-wrap">
   <div class="reports-head">
-    <h1>📜 <?= ADMIN_PLAYERS_REPORT ?> (<?php echo number_format($total);?>)</h1>
+    <h1><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#scroll"/></svg> <?= ADMIN_PLAYERS_REPORT ?> (<?php echo number_format($total);?>)</h1>
     <div class="filters">
       <?php foreach(['all'=>ADM_ALL,'attacks'=>ATTACK,'defences'=>ADM_DEFENCE_2,'scouts'=>SCOUTING,'trades'=>ADM_TAB_TRADES] as $k=>$v){?>
         <a href="?p=report&f=<?php echo $k;?>&q=<?php echo urlencode($search);?>" class="<?php echo $filter==$k?'active':'';?>"><?php echo $v;?></a>

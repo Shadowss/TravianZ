@@ -78,7 +78,7 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
 
 <div class="sinfo-grid">
   <div class="scard">
-    <h3><?php echo ADM_WORLD_INFO; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#globe-hemisphere-west"/></svg> <?php echo ADM_WORLD_INFO; ?></h3>
     <div class="row"><span><?php echo ADM_REGISTERED_PLAYERS; ?></span><span class="val"><?php echo number_format($users); ?></span></div>
     <div class="row"><span><?php echo ADM_ACTIVE_PLAYERS; ?></span><span class="val"><?php echo $active; ?></span></div>
     <div class="row"><span><?php echo ADM_PLAYERS_ONLINE; ?></span><span class="val" style="color:var(--accent)"><?php echo $online; ?></span></div>
@@ -88,7 +88,7 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
   </div>
 
   <div class="scard">
-    <h3><?php echo ADM_PLAYER_DISTRIBUTION; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo ADM_PLAYER_DISTRIBUTION; ?></h3>
     <?php $names=[1=>TRIBE1,2=>TRIBE2,3=>TRIBE3,6=>TRIBE6,7=>TRIBE7,8=>TRIBE8,9=>TRIBE9]; $colors=[1=>'romans',2=>'teutons',3=>'gauls',6=>'huns',7=>'egyptians',8=>'spartans',9=>'vikings'];
     foreach($names as $id=>$name){
         $pct = $users ? round($tribes[$id]/$users*100,1) : 0;
@@ -98,7 +98,7 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
   </div>
 
   <div class="scard">
-    <h3><?php echo ADM_SERVER_ECONOMY; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#coins"/></svg> <?php echo ADM_SERVER_ECONOMY; ?></h3>
     <div class="row"><span><img src="../<?php echo GP_LOCATE; ?>img/a/gold.gif"><?php echo ADM_TOTAL_GOLD; ?></span><span class="val"><?php echo number_format($gold); ?></span></div>
     <div class="row"><span><?php echo ADM_AVG_GOLD; ?></span><span class="val"><?php echo $users ? number_format($gold/$users,0) : 0; ?></span></div>
     <div class="row"><span><?php echo ADM_SERVER_STARTED; ?></span><span class="val"><?php echo defined('START_DATE') ? date('d.m.Y', strtotime(START_DATE)) : '-'; ?></span></div>
@@ -107,7 +107,7 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
 </div>
 
 <div class="troops-wrap">
-  <h3 style="margin:0 0 10px;font-size:14px"><?php echo ADM_TROOPS_ON_SERVER; ?></h3>
+  <h3 style="margin:0 0 10px;font-size:14px"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo ADM_TROOPS_ON_SERVER; ?></h3>
   <div class="troops-grid">
     <?php
     $tribesUnits = [
@@ -134,7 +134,7 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
         echo "</div>";
     }
 	$heroTotal = (int)($uv['hero'] ?? 0) + (int)($ue['hero'] ?? 0);
-	echo "<div class='tribe-box'><h4>Heroes</h4><div class='unit'><span><svg viewBox='0 0 24 24' fill='#f1c40f' xmlns='http://www.w3.org/2000/svg'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg> Hero</span><span class='cnt'>".formatNum($heroTotal)."</span></div></div>";
+	echo "<div class='tribe-box'><h4>Heroes</h4><div class='unit'><span><svg class='i' aria-hidden='true'><use href='../img/admin/icons.svg#star'/></svg> Hero</span><span class='cnt'>".formatNum($heroTotal)."</span></div></div>";
     ?>
   </div>
 </div>

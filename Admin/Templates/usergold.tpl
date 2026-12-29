@@ -44,14 +44,14 @@ $id = $_SESSION['id'];
 
 <div class="usergold-wrap">
   <div class="usergold-head">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" fill="#3498db"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="#2c3e50"/></svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#coins"/></svg>
     <h2><?php echo ADM_USER_GOLD; ?></h2>
   </div>
 
   <div class="usergold-card">
     <div class="top">
       <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg>
+        <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#coins"/></svg>
       </div>
       <div>
         <h3><?php echo ADM_GIVE_GOLD_TO_SPECIFIC_PLAYER; ?></h3>
@@ -74,11 +74,11 @@ $id = $_SESSION['id'];
       </div>
       
       <button type="submit">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><?php echo ADM_GIVE_GOLD; ?></button>
+        <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#plus"/></svg><?php echo ADM_GIVE_GOLD; ?></button>
     </form>
   </div>
 
   <?php if(isset($_GET['g'])){ ?>
-    <div class="usergold-success"><?php echo ADM_GOLD_SUCCESSFULLY_ADDED_FOR_USER; ?></div>
+    <div class="usergold-success"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> <?php echo ADM_GOLD_SUCCESSFULLY_ADDED_FOR_USER; ?></div>
   <?php } ?>
 </div>

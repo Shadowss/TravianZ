@@ -125,7 +125,7 @@ $historyCount = $banHistory ? mysqli_num_rows($banHistory) : 0;
 
 <div class="ban-wrap">
   <div class="ban-head">
-    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#c0392b"/><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gavel"/></svg>
     <h2><?php echo ADM_BAN_MANAGEMENT; ?></h2>
   </div>
 
@@ -133,15 +133,15 @@ $historyCount = $banHistory ? mysqli_num_rows($banHistory) : 0;
   <?php if($success){?><div class="alert success"><?php echo $success;?></div><?php }?>
 
   <div class="ban-stats">
-    <div class="stat"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zM4 20c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6v1H4v-1z"/></svg></div><div><div class="lbl"><?php echo ADM_ACTIVE_USER_BANS; ?></div><div class="val"><?php echo count($bannedUsers);?></div></div></div>
-    <div class="stat"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg></div><div><div class="lbl"><?php echo ADM_ACTIVE_IP_BANS; ?></div><div class="val"><?php echo count($bannedIps);?></div></div></div>
-    <div class="stat"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><div class="lbl"><?php echo ADM_HISTORY_50; ?></div><div class="val"><?php echo $historyCount;?></div></div></div>
+    <div class="stat"><div class="ico"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#user"/></svg></div><div><div class="lbl"><?php echo ADM_ACTIVE_USER_BANS; ?></div><div class="val"><?php echo count($bannedUsers);?></div></div></div>
+    <div class="stat"><div class="ico"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#globe"/></svg></div><div><div class="lbl"><?php echo ADM_ACTIVE_IP_BANS; ?></div><div class="val"><?php echo count($bannedIps);?></div></div></div>
+    <div class="stat"><div class="ico"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#clock-counter-clockwise"/></svg></div><div><div class="lbl"><?php echo ADM_HISTORY_50; ?></div><div class="val"><?php echo $historyCount;?></div></div></div>
   </div>
 
   <div class="ban-stack">
     <!-- 1. Add New Ban -->
     <div class="ban-card">
-      <h3><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z" fill="#c0392b"/></svg><?php echo ADM_ADD_NEW_BAN; ?></h3>
+      <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#prohibit"/></svg><?php echo ADM_ADD_NEW_BAN; ?></h3>
       <form method="post" class="ban-form">
         <?php echo csrf_field(); ?>
         <input type="hidden" name="action" value="addBan">
@@ -158,12 +158,12 @@ $historyCount = $banHistory ? mysqli_num_rows($banHistory) : 0;
 
     <!-- 2. Active Bans -->
     <div class="ban-card">
-      <h3><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e74c3c"/></svg><?php echo ADM_ACTIVE_BANS; ?><span class="badge-count"><?php echo count($bannedUsers);?></span></h3>
+      <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gavel"/></svg><?php echo ADM_ACTIVE_BANS; ?><span class="badge-count"><?php echo count($bannedUsers);?></span></h3>
       <div class="ban-list">
         <?php if($bannedUsers){ foreach($bannedUsers as $b){ $name = $database->getUserField($b['uid'],'username',0) ?: $b['name']; $end = $b['end'] ? date("d.m H:i",$b['end']) : '∞'; ?>
           <div class="ban-item">
             <div><div class="user"><a href="?p=player&uid=<?php echo $b['uid'];?>"><?php echo htmlspecialchars($name);?></a></div><div class="meta"><?php echo date("d.m H:i",$b['time']);?> → <?php echo $end;?></div></div>
-            <div class="right"><span class="reason"><?php echo htmlspecialchars($b['reason']);?></span><a class="del" href="?action=delBan&uid=<?php echo $b['uid'];?>&id=<?php echo $b['id'];?>" onclick="return confirm('Unban?')">✕</a></div>
+            <div class="right"><span class="reason"><?php echo htmlspecialchars($b['reason']);?></span><a class="del" href="?action=delBan&uid=<?php echo $b['uid'];?>&id=<?php echo $b['id'];?>" onclick="return confirm('Unban?')"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#x"/></svg></a></div>
           </div>
         <?php }} else { echo '<div class="empty">No active bans</div>'; }?>
       </div>
@@ -171,7 +171,7 @@ $historyCount = $banHistory ? mysqli_num_rows($banHistory) : 0;
 
     <!-- 3. Ban IP Address -->
     <div class="ban-card">
-      <h3><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z" fill="#c0392b"/></svg><?php echo ADM_BAN_IP_ADDRESS; ?></h3>
+      <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#prohibit"/></svg><?php echo ADM_BAN_IP_ADDRESS; ?></h3>
       <form method="post" class="ban-form">
         <?php echo csrf_field(); ?>
         <input type="hidden" name="action" value="addIpBan">
@@ -188,12 +188,12 @@ $historyCount = $banHistory ? mysqli_num_rows($banHistory) : 0;
 
     <!-- 4. Active IP Bans -->
     <div class="ban-card">
-      <h3><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e74c3c"/></svg><?php echo ADM_ACTIVE_IP_BANS; ?><span class="badge-count"><?php echo count($bannedIps);?></span></h3>
+      <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#globe"/></svg><?php echo ADM_ACTIVE_IP_BANS; ?><span class="badge-count"><?php echo count($bannedIps);?></span></h3>
       <div class="ban-list">
         <?php if($bannedIps){ foreach($bannedIps as $b){ $end = $b['end'] ? date("d.m H:i",$b['end']) : '∞'; ?>
           <div class="ban-item">
             <div><div class="user"><strong><?php echo htmlspecialchars($b['ip_text']);?></strong></div><div class="meta"><?php echo date("d.m H:i",$b['time']);?> → <?php echo $end;?></div></div>
-            <div class="right"><span class="reason"><?php echo htmlspecialchars($b['reason']);?></span><a class="del" href="?p=ban&action=delIpBan&id=<?php echo (int)$b['id'];?>" onclick="return confirm('Unban this IP?')">✕</a></div>
+            <div class="right"><span class="reason"><?php echo htmlspecialchars($b['reason']);?></span><a class="del" href="?p=ban&action=delIpBan&id=<?php echo (int)$b['id'];?>" onclick="return confirm('Unban this IP?')"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#x"/></svg></a></div>
           </div>
         <?php }} else { echo '<div class="empty">No active IP bans</div>'; }?>
       </div>
@@ -201,7 +201,7 @@ $historyCount = $banHistory ? mysqli_num_rows($banHistory) : 0;
 
     <!-- 5. Ban History -->
     <div class="ban-card">
-      <h3><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 5v7l4 2" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#555" stroke-width="2" fill="none"/></svg><?php echo ADM_BAN_HISTORY; ?></h3>
+      <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#clock-counter-clockwise"/></svg><?php echo ADM_BAN_HISTORY; ?></h3>
       <div class="ban-list" style="max-height:300px">
         <?php if($banHistory && $historyCount>0){ while($h=mysqli_fetch_assoc($banHistory)){ $end = $h['end'] ? date("d.m H:i",$h['end']) : '∞'; ?>
           <div class="ban-item" style="opacity:.8">

@@ -20,12 +20,12 @@
 if($_SESSION['access'] < MULTIHUNTER) die("Access Denied!");
 
 $types = [
-    'player' => [ADM_LOOKUP_PLAYERS,'👤'],
-    'alliances' => [ADM_LOOKUP_ALLIANCES,'🛡️'],
-    'villages' => [ADM_LOOKUP_VILLAGES,'🏘️'],
-    'email' => [ADM_LOOKUP_EMAILS,'✉️'],
-    'ip' => [ADM_LOOKUP_IPS,'🌐'],
-    'deleted_players' => [ADM_LOOKUP_DELETED,'🗑️']
+    'player' => [ADM_LOOKUP_PLAYERS,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#user"/></svg>'],
+    'alliances' => [ADM_LOOKUP_ALLIANCES,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg>'],
+    'villages' => [ADM_LOOKUP_VILLAGES,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#house-line"/></svg>'],
+    'email' => [ADM_LOOKUP_EMAILS,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#envelope"/></svg>'],
+    'ip' => [ADM_LOOKUP_IPS,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#globe"/></svg>'],
+    'deleted_players' => [ADM_LOOKUP_DELETED,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg>']
 ];
 $current = $_POST['p']?? 'player';
 $search = stripslashes($_POST['s']?? '');
@@ -53,10 +53,7 @@ $search = stripslashes($_POST['s']?? '');
 <div class="search-wrap">
   <div class="search-head">
     <!-- ICON INLINE -->
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="11" cy="11" r="7" stroke="#555" stroke-width="2"/>
-      <path d="M20 20l-3.5-3.5" stroke="#555" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#magnifying-glass"/></svg>
     <h2><?php echo ADM_ADMIN_SEARCH; ?></h2>
   </div>
 
@@ -65,7 +62,7 @@ $search = stripslashes($_POST['s']?? '');
       <?php echo csrf_field(); ?>
       <select name="p" id="searchType">
         <?php foreach($types as $k=>$v){?>
-          <option value="<?php echo $k;?>" <?php echo $current==$k?'selected':'';?>><?php echo $v[1].' '.sprintf(ADM_LOOKUP_KIND,$v[0]);?></option>
+          <option value="<?php echo $k;?>" <?php echo $current==$k?'selected':'';?>><?php echo sprintf(ADM_LOOKUP_KIND,$v[0]);?></option>
         <?php }?>
       </select>
       <input type="text" name="s" placeholder="<?php echo ADM_SEARCH_HINT; ?>" value="<?php echo htmlspecialchars($search);?>" autofocus>
@@ -84,7 +81,7 @@ $search = stripslashes($_POST['s']?? '');
 
   <?php if(!empty($_GET['msg'])){?>
     <div class="msg-box">
-      <?php echo $_GET['msg']=='ursdel'? '✓ '.ADM_LOOKUP_REMOVED : htmlspecialchars($_GET['msg']);?>
+      <?php echo $_GET['msg']=='ursdel'? '<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> '.ADM_LOOKUP_REMOVED : htmlspecialchars($_GET['msg']);?>
     </div>
   <?php }?>
 </div>

@@ -65,14 +65,14 @@ $_SESSION['mass_color']   = $_SESSION['mass_color'] ?? 'black';
 
 <div class="massmsg-wrap">
   <div class="massmsg-head">
-    <svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2.9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#e67e22"/></svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#megaphone"/></svg>
     <h2><?php echo ADMIN_MASS_MESSAGE; ?></h2>
   </div>
 
   <div class="massmsg-card">
     <div class="top">
       <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2.9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#megaphone"/></svg>
       </div>
       <div>
         <h3><?php echo ADM_SEND_MESSAGE_TO_ALL_PLAYERS; ?></h3>
@@ -137,7 +137,7 @@ $_SESSION['mass_color']   = $_SESSION['mass_color'] ?? 'black';
       <?php echo csrf_field(); ?>
       <input type="hidden" name="admid" value="<?=$id?>">
       <input type="hidden" name="action" value="execute">
-      <button type="submit" name="confirm" value="Yes" style="background:var(--accent)"><?php echo ADM_YES_SEND; ?></button>
+      <button type="submit" name="confirm" value="Yes" style="background:var(--accent)"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> <?php echo ADM_YES_SEND; ?></button>
       <button type="submit" name="confirm" value="No" style="background:var(--sub);margin-top:8px"><?php echo ADM_CANCEL; ?></button>
     </form>
 
@@ -201,12 +201,12 @@ function bbWrap(open, close) {
       </div>
 
       <button type="submit">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z" fill="#fff"/></svg><?php echo ADM_CONTINUA; ?></button>
+        <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#paper-plane-tilt"/></svg><?php echo ADM_CONTINUA; ?></button>
     </form>
 <?php endif;?>
   </div>
 
   <?php if(isset($_GET['done'])){?>
-    <div class="massmsg-success"><?php echo ADM_MASS_MESSAGE_SUCCESSFULLY_SENT_TO_ALL_PLAYER; ?></div>
+    <div class="massmsg-success"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> <?php echo ADM_MASS_MESSAGE_SUCCESSFULLY_SENT_TO_ALL_PLAYER; ?></div>
   <?php }?>
 </div>

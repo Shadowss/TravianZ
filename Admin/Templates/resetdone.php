@@ -47,7 +47,7 @@ $mh_password = '123456';
 <div class="reset-wrap">
   <div class="reset-card">
     <div class="reset-head">
-      <h2>✓ Server Reset Complete</h2>
+      <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> Server Reset Complete</h2>
     </div>
     
     <div class="reset-body">

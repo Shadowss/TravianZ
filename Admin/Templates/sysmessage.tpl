@@ -81,7 +81,7 @@ $_SESSION['sys_color']   = $_SESSION['sys_color'] ?? 'black';
 <div class="sysmsg-wrap">
 
   <div class="sysmsg-head">
-    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#8e44ad"/></svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#megaphone"/></svg>
     <h2><?php echo ADMIN_SYSTEM_MESSAGE; ?></h2>
   </div>
 
@@ -137,7 +137,7 @@ $_SESSION['sys_color']   = $_SESSION['sys_color'] ?? 'black';
         <input type="hidden" name="admid" value="<?=$id?>">
         <input type="hidden" name="action" value="execute">
 
-        <button type="submit" name="confirm" value="Yes" style="background:var(--accent)"><?php echo ADM_SEND_SYSTEM_MESSAGE; ?></button>
+        <button type="submit" name="confirm" value="Yes" style="background:var(--accent)"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> <?php echo ADM_SEND_SYSTEM_MESSAGE; ?></button>
         <button type="submit" name="confirm" value="No" style="background:var(--sub);margin-top:8px"><?php echo ADM_CANCEL; ?></button>
     </form>
 
@@ -211,7 +211,7 @@ function bbWrap(open, close) {
 <?php endif; ?>
 
 <?php if(isset($_GET['done'])): ?>
-    <div class="sysmsg-success"><?php echo ADM_SYSTEM_MESSAGE_SENT_SUCCESSFULLY; ?></div>
+    <div class="sysmsg-success"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> <?php echo ADM_SYSTEM_MESSAGE_SENT_SUCCESSFULLY; ?></div>
 <?php endif; ?>
 
   </div>

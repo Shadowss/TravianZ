@@ -52,7 +52,7 @@ if($id){
 
 <div class="log-wrap">
     <div class="log-head">
-        <h2><?php echo ADM_LOGIN_LOG_2; ?><a href="admin.php?p=player&uid=<?php echo $player['id'];?>"><?php echo htmlspecialchars($player['username']);?></a></h2>
+        <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#lock-key"/></svg> <?php echo ADM_LOGIN_LOG_2; ?><a href="admin.php?p=player&uid=<?php echo $player['id'];?>"><?php echo htmlspecialchars($player['username']);?></a></h2>
         <div class="uid">UID: <?php echo $id; ?></div>
     </div>
 

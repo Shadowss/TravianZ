@@ -21,7 +21,7 @@
 if(!isset($_SESSION)) session_start();
 if($_SESSION['access'] < 9) die(ACCESS_DENIED_ADMIN);
 
-$editIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+$editIcon = '<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#pencil-simple"/></svg>';
 ?>
 <style>
 .config-wrap{max-width:1100px;margin:0 auto;font-family:inherit}

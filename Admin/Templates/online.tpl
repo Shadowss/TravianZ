@@ -59,7 +59,7 @@ $accessColors = [
 
 <div class="online-wrap">
   <div class="online-head">
-    <h1><?php echo ADM_ONLINE_USERS_H; ?></h1>
+    <h1><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#circle"/></svg> <?php echo ADM_ONLINE_USERS_H; ?></h1>
     <div class="count"><?= sprintf(ADM_LOOKUP_NOW_COUNT,$count) ?></div>
   </div>
 
@@ -89,9 +89,9 @@ $accessColors = [
       </div>
       <div class="uo-time"><?= ADM_LOOKUP_LAST_ACTION ?>: <?= $mins<1 ? ADM_LOOKUP_JUST_NOW : sprintf(ADM_LOOKUP_MIN_AGO,$mins) ?> — <?php echo date("H:i:s",$u['timestamp']);?></div>
       <div class="uo-stats">
-        <span class="uo-stat">👥 <?php echo number_format($totalpop);?></span>
-        <span class="uo-stat">🏘 <?php echo count($varray);?></span>
-        <span class="uo-stat" style="color:<?php echo $color;?> !important">⚔ <?php echo $tribeName[$tribe];?></span>
+        <span class="uo-stat"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo number_format($totalpop);?></span>
+        <span class="uo-stat"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#house-line"/></svg> <?php echo count($varray);?></span>
+        <span class="uo-stat" style="color:<?php echo $color;?> !important"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo $tribeName[$tribe];?></span>
         <span class="uo-gold"><img src="../img/admin/gold.gif" style="vertical-align:-2px"> <?php echo $u['gold'];?></span>
       </div>
     </div>

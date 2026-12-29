@@ -35,7 +35,7 @@
 
 			<?php if($_SESSION['access'] == ADMIN) { ?>
 				<a href='admin.php?p=editAdditional&uid=<?php echo $id; ?>' class="edit-icon" title="<?php echo ADM_EDIT_PLAYER_ADDITIONAL_INFO; ?>">
-					<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+					<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#pencil-simple"/></svg>
 				</a>
 			<?php } ?>
 
@@ -76,11 +76,11 @@
 				<?php
 				$datetime = $user['protect']; $now = time();
 				if($datetime==0 || $datetime <= $now){
-					echo '<span class="status-icon status-no"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg></span> <span style="color:var(--danger);font-weight:600">No Protection</span>';
+					echo '<span class="status-icon status-no"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#x"/></svg></span> <span style="color:var(--danger);font-weight:600">No Protection</span>';
 				}else{
 					$tsdiffact = $datetime - $now;
 					$timetoecho = \App\Utils\DateTime::getTimeFormat($tsdiffact);
-					echo '<span class="status-icon status-ok" title="Ends: '.date('d.m.Y H:i',$user['protect']+3600*2).'"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> <span style="color:var(--accent);font-weight:600">'.$timetoecho.'</span>';
+					echo '<span class="status-icon status-ok" title="Ends: '.date('d.m.Y H:i',$user['protect']+3600*2).'"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check"/></svg></span> <span style="color:var(--accent);font-weight:600">'.$timetoecho.'</span>';
 				}
 				?>
 			</td>

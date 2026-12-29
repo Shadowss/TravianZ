@@ -67,7 +67,7 @@ if(isset($id)) {
 
 <div class="editAdd-wrap">
     <div class="editAdd-head">
-        <h2><?php echo ADM_EDIT_ADDITIONAL; ?><a href="admin.php?p=player&uid=<?php echo $user['id']; ?>"><?php echo htmlspecialchars($user['username']); ?></a></h2>
+        <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gear"/></svg> <?php echo ADM_EDIT_ADDITIONAL; ?><a href="admin.php?p=player&uid=<?php echo $user['id']; ?>"><?php echo htmlspecialchars($user['username']); ?></a></h2>
         <div class="uid">UID: <?php echo $id; ?> | Gold: <?php echo $user['gold']; ?> <img src="../img/admin/gold.gif" style="vertical-align:-2px;"></div>
     </div>
 
@@ -79,7 +79,7 @@ if(isset($id)) {
         <div class="grid-2">
             <!-- LEFT: ACCOUNT CONTROL -->
             <div class="card">
-                <h3><?php echo ADM_ACCOUNT_CONTROL; ?></h3>
+                <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#lock-key"/></svg> <?php echo ADM_ACCOUNT_CONTROL; ?></h3>
                 <div class="body">
                     <div class="form-row">
                         <label><?php echo ADM_ACCESS_LEVEL; ?></label>
@@ -101,7 +101,7 @@ if(isset($id)) {
                     </div>
 	
 			<div class="form-row">
-				<label><?php echo ADM_VACATION_MODE_2; ?></label>
+				<label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#island"/></svg> <?php echo ADM_VACATION_MODE_2; ?></label>
 				<div class="field">
 						<select name="vac_mode">
 							<option value="0" <?php if(!$user['vac_mode']) echo 'selected'; ?>><?php echo ADM_0_DISABLED; ?></option>
@@ -118,7 +118,7 @@ if(isset($id)) {
                     </div>
 
                     <div class="form-row">
-                        <label><?php echo ADM_PROTECTION_2; ?></label>
+                        <label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg> <?php echo ADM_PROTECTION_2; ?></label>
                         <div class="field input-icon">
                             <input type="number" name="protect" value="<?php echo $protect; ?>" min="0" max="30">
                             <span style="font-size:14px;color:var(--soft);"><?php echo ADM_ZILE; ?></span>
@@ -129,7 +129,7 @@ if(isset($id)) {
 
             <!-- RIGHT: SITTERS -->
             <div class="card">
-                <h3><?php echo ADM_SITTERS; ?></h3>
+                <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo ADM_SITTERS; ?></h3>
                 <div class="body">
                     <div class="form-row">
                         <label><?php echo ADM_SITTER_1_UID; ?></label>
@@ -151,22 +151,22 @@ if(isset($id)) {
 
         <!-- STATISTICS -->
         <div class="card">
-            <h3><?php echo ADM_STATISTICS_POINTS; ?></h3>
+            <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-bar"/></svg> <?php echo ADM_STATISTICS_POINTS; ?></h3>
             <div class="body">
                 <div class="grid-2">
-                    <div class="form-row"><label><?php echo ADM_CULTURE_POINTS; ?></label><div class="field"><input type="number" name="cp" value="<?php echo round($user['cp']); ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_ATTACK_POINTS_2; ?></label><div class="field"><input type="number" name="off" value="<?php echo (int)$user['ap']; ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_DEFENCE_POINTS_2; ?></label><div class="field"><input type="number" name="def" value="<?php echo (int)$user['dp']; ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_RESOURCES_RAIDED; ?></label><div class="field"><input type="number" name="res" value="<?php echo (int)$user['RR']; ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_TOTAL_ATTACK; ?></label><div class="field"><input type="number" name="ooff" value="<?php echo (int)$user['apall']; ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_TOTAL_DEFENCE; ?></label><div class="field"><input type="number" name="odef" value="<?php echo (int)$user['dpall']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#columns"/></svg> <?php echo ADM_CULTURE_POINTS; ?></label><div class="field"><input type="number" name="cp" value="<?php echo round($user['cp']); ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo ADM_ATTACK_POINTS_2; ?></label><div class="field"><input type="number" name="off" value="<?php echo (int)$user['ap']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg> <?php echo ADM_DEFENCE_POINTS_2; ?></label><div class="field"><input type="number" name="def" value="<?php echo (int)$user['dp']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#diamond"/></svg> <?php echo ADM_RESOURCES_RAIDED; ?></label><div class="field"><input type="number" name="res" value="<?php echo (int)$user['RR']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo ADM_TOTAL_ATTACK; ?></label><div class="field"><input type="number" name="ooff" value="<?php echo (int)$user['apall']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg> <?php echo ADM_TOTAL_DEFENCE; ?></label><div class="field"><input type="number" name="odef" value="<?php echo (int)$user['dpall']; ?>"></div></div>
                 </div>
             </div>
         </div>
 
         <div class="actions">
             <a href="admin.php?p=player&uid=<?php echo $id; ?>" class="btn btn-back"><?php echo ADM_BACK; ?></a>
-            <button type="submit" name="save" class="btn btn-save"><?php echo ADM_SAVE_CHANGES_2; ?></button>
+            <button type="submit" name="save" class="btn btn-save"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#floppy-disk"/></svg> <?php echo ADM_SAVE_CHANGES_2; ?></button>
         </div>
     </form>
 </div>

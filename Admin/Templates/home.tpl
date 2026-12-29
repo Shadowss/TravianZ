@@ -64,7 +64,7 @@ $cronRuns = $cronAge !== null && $cronAge < 90;
     <h1><?= ADM_NAV_OVERVIEW ?></h1>
     <p><?php echo htmlspecialchars(SERVER_NAME, ENT_QUOTES, 'UTF-8'); ?>, <?= ADM_UI_SERVER_TIME ?> <?php echo date('d.m.Y H:i'); ?></p>
   </div>
-  <?php if ($_SESSION['access'] == ADMIN) { ?><a class="btn" href="admin.php?p=config"><?= ADMIN_SERVER_SETTINGS ?></a><?php } ?>
+  <?php if ($_SESSION['access'] == ADMIN) { ?><a class="btn" href="admin.php?p=config"><?= admin_icon('gear') ?> <?= ADMIN_SERVER_SETTINGS ?></a><?php } ?>
 </div>
 
 <section class="box kpi">
@@ -103,14 +103,14 @@ $cronRuns = $cronAge !== null && $cronAge < 90;
     <section class="box">
       <header><h2><?php echo ADM_QUICK_ACTIONS; ?></h2></header>
       <div class="pad quick-links">
-        <a class="btn" href="admin.php?p=search"><?php echo ADM_QA_SEARCH; ?></a>
-        <a class="btn" href="admin.php?p=ban"><?php echo ADM_QA_BAN; ?></a>
+        <a class="btn" href="admin.php?p=search"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#magnifying-glass"/></svg> <?php echo ADM_QA_SEARCH; ?></a>
+        <a class="btn" href="admin.php?p=ban"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gavel"/></svg> <?php echo ADM_QA_BAN; ?></a>
         <?php if ($_SESSION['access'] == ADMIN) { ?>
-        <a class="btn" href="admin.php?p=map"><?php echo ADM_QA_MAP; ?></a>
-        <a class="btn" href="admin.php?p=natars"><?php echo ADM_QA_NATARS; ?></a>
-        <a class="btn" href="admin.php?p=addUsers"><?php echo ADM_QA_ADD_USER; ?></a>
+        <a class="btn" href="admin.php?p=map"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#map-trifold"/></svg> <?php echo ADM_QA_MAP; ?></a>
+        <a class="btn" href="admin.php?p=natars"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#castle-turret"/></svg> <?php echo ADM_QA_NATARS; ?></a>
+        <a class="btn" href="admin.php?p=addUsers"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#user"/></svg> <?php echo ADM_QA_ADD_USER; ?></a>
         <?php } ?>
-        <a class="btn" href="admin.php?p=server_info"><?php echo ADM_QA_SERVER_INFO; ?></a>
+        <a class="btn" href="admin.php?p=server_info"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gear"/></svg> <?php echo ADM_QA_SERVER_INFO; ?></a>
       </div>
     </section>
     <section class="box">

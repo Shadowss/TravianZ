@@ -146,7 +146,7 @@ function go_url(url){ location=url; return false; }
     <input name="hlvl" type="hidden" value="0">
 
     <div class="card">
-        <h3><?php echo ADM_BASIC_INFO; ?></h3>
+        <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#note-pencil"/></svg> <?php echo ADM_BASIC_INFO; ?></h3>
         <div class="body">
             <div class="form-row"><label><?php echo ADM_HERO_NAME; ?></label><div class="field"><input name="hname" type="text" value="<?php echo htmlspecialchars($hero['name']);?>"></div></div>
             <div class="form-row"><label><?php echo ADM_HERO_UNIT; ?></label><div class="field">
@@ -185,13 +185,13 @@ function go_url(url){ location=url; return false; }
                     ?>
                 </select></div>
             </div></div>
-            <div class="form-row"><label><?php echo ADM_HEALTH; ?></label><div class="field"><input name="hhealth" type="text" value="<?php echo round($hero['health']);?>" style="width:80px;"> %</div></div>
-            <div class="form-row"><label><?php echo ADM_EXPERIENCE; ?></label><div class="field"><b><span id="exp1"><?php echo $expPct;?></span>%</b> <input id="exp" name="exp" type="hidden" value="<?php echo $expPct;?>"></div></div>
+            <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#heart"/></svg> <?php echo ADM_HEALTH; ?></label><div class="field"><input name="hhealth" type="text" value="<?php echo round($hero['health']);?>" style="width:80px;"> %</div></div>
+            <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sparkle"/></svg> <?php echo ADM_EXPERIENCE; ?></label><div class="field"><b><span id="exp1"><?php echo $expPct;?></span>%</b> <input id="exp" name="exp" type="hidden" value="<?php echo $expPct;?>"></div></div>
         </div>
     </div>
 
     <div class="card">
-        <h3><?php echo ADM_CURRENT_STATS; ?></h3>
+        <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-line-up"/></svg> <?php echo ADM_CURRENT_STATS; ?></h3>
         <div class="body" style="font-size:14px;line-height:1.8;">
             <?php
                 // punctele nefolosite, nu suma statisticilor calculate (era gresit)
@@ -223,11 +223,11 @@ function go_url(url){ location=url; return false; }
     </div>
 
     <div class="card">
-        <h3><?php echo ADM_ADD_POINTS; ?></h3>
+        <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo ADM_ADD_POINTS; ?></h3>
         <div class="body">
             <?php if($isMax):?>
             <div style="text-align:center;padding:8px;background:var(--warn-soft);border:1px solid var(--warn);border-radius:6px;color:var(--warn);font-size:14px;margin-bottom:10px;">
-                ⚠ Hero is at the maximum level (<?php echo isset($hero_levels) ? max(array_keys($hero_levels)) - 1 : 119; ?>) — no more points can be added.
+                <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#warning"/></svg> Hero is at the maximum level (<?php echo isset($hero_levels) ? max(array_keys($hero_levels)) - 1 : 119; ?>) — no more points can be added.
             </div>
             <?php endif;?>
             <table class="stat-table">
@@ -275,7 +275,7 @@ function go_url(url){ location=url; return false; }
 
     <div class="actions">
         <a href="admin.php?p=player&uid=<?php echo $id;?>" class="btn btn-back" onclick="return go_url(this.href)"><?php echo ADM_BACK; ?></a>
-        <button type="submit" class="btn btn-save"><?php echo ADM_SAVE_HERO; ?></button>
+        <button type="submit" class="btn btn-save"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#floppy-disk"/></svg> <?php echo ADM_SAVE_HERO; ?></button>
     </div>
 </form>
 </div>

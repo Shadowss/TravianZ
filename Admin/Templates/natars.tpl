@@ -48,14 +48,14 @@ $deletedArtifacts = $database->getDeletedArtifacts();
 
 <div class="nat-wrap">
   <div class="nat-head">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="#7f8c8d"><path d="M12 2L2 7v10l10 5 10-5V7z"/></svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#castle-turret"/></svg>
     <h1><?php echo ADMIN_NATARS_MANAGEMENT; ?></h1>
   </div>
 
   <div class="nat-grid">
     <!-- WW Villages -->
     <div class="nat-card">
-      <h2><?php echo ADM_WW_VILLAGES; ?></h2>
+      <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#castle-turret"/></svg> <?php echo ADM_WW_VILLAGES; ?></h2>
       <div class="body">
         <form method="post" action="../Admin/admin.php?action=addWWVillages">
           <?php echo csrf_field(); ?>
@@ -73,7 +73,7 @@ $deletedArtifacts = $database->getDeletedArtifacts();
 
     <!-- Artifacts -->
     <div class="nat-card">
-      <h2><?php echo ADM_ADD_ARTIFACTS; ?></h2>
+      <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sparkle"/></svg> <?php echo ADM_ADD_ARTIFACTS; ?></h2>
       <div class="body">
         <form method="post" action="../Admin/admin.php?action=addArtifacts">
           <?php echo csrf_field(); ?>
@@ -105,7 +105,7 @@ $deletedArtifacts = $database->getDeletedArtifacts();
 
   <!-- Deleted Artifacts -->
   <div class="nat-card">
-    <h2><?php echo ADM_DELETED_ARTIFACTS; ?></h2>
+    <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg> <?php echo ADM_DELETED_ARTIFACTS; ?></h2>
     <div class="body" style="padding:0">
       <table class="nat-table">
         <tr><th></th><th></th><th><?php echo ADM_NAME; ?></th><th><?php echo ADM_BONUS; ?></th><th><?php echo ADM_EFFECT; ?></th><th><?php echo ADM_TIME; ?></th><th><?php echo ADM_OLD_OWNER; ?></th><th><?php echo ADM_OLD_VILLAGE; ?></th></tr>
@@ -127,7 +127,7 @@ $deletedArtifacts = $database->getDeletedArtifacts();
 
   <!-- Overview -->
   <div class="nat-card" style="margin-top:14px">
-    <h2><?php echo ADM_ARTIFACTS_OVERVIEW; ?></h2>
+    <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-bar"/></svg> <?php echo ADM_ARTIFACTS_OVERVIEW; ?></h2>
     <div class="body" style="padding:0">
       <table class="nat-table">
         <tr><th><?php echo ADM_ICON; ?></th><th><?php echo ADM_NAME; ?></th><th><?php echo ADM_EFFECT; ?></th><th><?php echo ADM_PLAYER_2; ?></th><th><?php echo ADMIN_ALLIANCE; ?></th></tr>

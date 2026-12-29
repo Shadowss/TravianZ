@@ -53,7 +53,7 @@ if($id){
 
 <div class="illegal-wrap">
     <div class="illegal-head">
-        <h2><?php echo ADM_ILLEGALS_LOG; ?><a href="admin.php?p=player&uid=<?php echo $player['id'];?>"><?php echo htmlspecialchars($player['username']);?></a></h2>
+        <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#siren"/></svg> <?php echo ADM_ILLEGALS_LOG; ?><a href="admin.php?p=player&uid=<?php echo $player['id'];?>"><?php echo htmlspecialchars($player['username']);?></a></h2>
         <div class="uid">UID: <?php echo $id; ?></div>
     </div>
 
@@ -93,7 +93,7 @@ if($id){
             </tbody>
         </table>
         <?php } else { 
-            echo '<div class="empty"><div class="icon">✅</div><div>No illegal activities recorded.<br><span style="font-size:14px;color:var(--soft);">Player is clean</span></div></div>'; 
+            echo '<div class="empty"><div class="icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg></div><div>No illegal activities recorded.<br><span style="font-size:14px;color:var(--soft);">Player is clean</span></div></div>'; 
         } ?>
     </div>
 

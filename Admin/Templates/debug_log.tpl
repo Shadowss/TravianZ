@@ -75,7 +75,7 @@ $autoOff = (int)($cfg['auto_off_hours'] ?? 0);
 <div class="dbg-wrap">
 
   <div class="dbg-head">
-    <h2><?php echo ADM_DEBUG_ERROR_LOG; ?></h2>
+    <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#bug"/></svg> <?php echo ADM_DEBUG_ERROR_LOG; ?></h2>
     <span class="dbg-state <?php echo $isOn ? 'dbg-on' : 'dbg-off'; ?>">
       <?php echo $isOn ? 'CAPTURE ON' : 'CAPTURE OFF'; ?>
     </span>
@@ -124,12 +124,12 @@ $autoOff = (int)($cfg['auto_off_hours'] ?? 0);
   <div class="dbg-card">
     <h3>Last <?php echo $maxLines; ?> lines</h3>
     <div class="dbg-actions">
-      <a class="dbg-btn" href="../GameEngine/Admin/Mods/debugLog.php?do=download"><?php echo ADM_DOWNLOAD_FULL_LOG; ?></a>
+      <a class="dbg-btn" href="../GameEngine/Admin/Mods/debugLog.php?do=download"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#download-simple"/></svg> <?php echo ADM_DOWNLOAD_FULL_LOG; ?></a>
       <form action="../GameEngine/Admin/Mods/debugLog.php" method="POST" style="display:inline"
             onsubmit="return confirm('Clear the debug log file?');">
         <?php echo csrf_field(); ?>
         <input type="hidden" name="do" value="clear">
-        <button type="submit" class="dbg-btn red"><?php echo ADM_CLEAR_LOG; ?></button>
+        <button type="submit" class="dbg-btn red"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg> <?php echo ADM_CLEAR_LOG; ?></button>
       </form>
       <a class="dbg-btn" href="?p=debug_log"><?php echo ADM_REFRESH; ?></a>
     </div>

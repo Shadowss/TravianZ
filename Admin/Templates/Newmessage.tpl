@@ -45,7 +45,7 @@ $user = $database->getUserArray($id,1);
 </style>
 
 <div class="msg-wrap">
-  <?php if(isset($_GET['msg'])){ echo '<div class="alert-ok">✓ Message sent successfully</div>'; } ?>
+  <?php if(isset($_GET['msg'])){ echo '<div class="alert-ok"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> Message sent successfully</div>'; } ?>
   
   <div class="msg-card">
     <div class="msg-head">

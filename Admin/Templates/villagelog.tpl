@@ -51,7 +51,7 @@ $logs = $database->query("SELECT * FROM ".TB_PREFIX."build_log WHERE wid = $id O
     <a href="admin.php?p=village&did=<?php echo $id; ?>" class="back-btn"><?php echo ADM_BACK_TO_VILLAGE; ?></a>
     
     <div class="vlog-head">
-        <div class="icon">🏗️</div>
+        <div class="icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#crane"/></svg></div>
         <div>
             <h2><?php echo htmlspecialchars($village['name']); ?> <span style="opacity:.7"><?php echo ADM_BUILD_LOG; ?></span></h2>
             <span><?php echo ADM_LATEST_200_ACTION; ?></span>

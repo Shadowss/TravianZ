@@ -48,14 +48,14 @@ $id = $_SESSION['id'];
 
 <div class="resbonus-wrap">
   <div class="resbonus-head">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16v10H4z" fill="#27ae60"/><path d="M8 3v4M16 3v4" stroke="#16a085" stroke-width="2"/></svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-line-up"/></svg>
     <h2><?php echo ADM_RESOURCE_BONUS; ?></h2>
   </div>
 
   <div class="resbonus-card">
     <div class="top">
       <div class="icon-big">
-        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#stack"/></svg>
       </div>
       <h3><?php echo ADM_GIVE_EVERYONE_RESOURCE_BONUS; ?></h3>
       <p><?php echo ADM_ACTIVATE_A_25_BONUS_FOR_ALL_RESOURCES_FOR_AL; ?></p>
@@ -85,11 +85,11 @@ $id = $_SESSION['id'];
       </div>
 
       <button type="submit">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><?php echo ADM_GIVE_RESOURCE_BONUS; ?></button>
+        <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#arrow-right"/></svg><?php echo ADM_GIVE_RESOURCE_BONUS; ?></button>
     </form>
   </div>
 
   <?php if(isset($_GET['g'])){ ?>
-    <div class="resbonus-success"><?php echo ADM_RESOURCE_BONUSES_HAVE_BEEN_ACTIVATED_FOR_ALL; ?></div>
+    <div class="resbonus-success"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> <?php echo ADM_RESOURCE_BONUSES_HAVE_BEEN_ACTIVATED_FOR_ALL; ?></div>
   <?php } ?>
 </div>

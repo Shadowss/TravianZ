@@ -52,7 +52,7 @@ if($maint['started_by'] > 0){
 .maint-status.off{color:var(--accent);background:var(--sub)}
 .maint-row{display:grid;grid-template-columns:1fr 120px;padding:12px 14px;border-top:1px solid var(--line);align-items:center;color:var(--ink);background:var(--card)}
 .maint-btn{padding:8px;border:0;border-radius:6px;color:#fff;font-weight:500;cursor:pointer;width:100%}
-.start{background:var(--accent)}.stop{background:var(--sub)}
+.start{background:var(--accent)}.stop{background:var(--card);color:var(--danger);border:1px solid var(--danger)}
 .maint-info{font-size:14px;color:var(--ink);padding:0 14px 10px;background:var(--card)}
 .msg{padding:8px 12px;margin:8px auto;max-width:520px;background:var(--sub);border:1px solid var(--accent);color:var(--accent);border-radius:6px;font-weight:600}
 </style>

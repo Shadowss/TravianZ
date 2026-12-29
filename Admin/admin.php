@@ -738,7 +738,7 @@ $current = admin_nav_current($page);
         <div class="side" id="side">
             <img src="img/travianz_admin_logo.png" alt="TravianZ <?= ADM_UI_PANEL ?>">
             <nav>
-                <a href="admin.php"<?php echo $current === '' ? ' class="on" aria-current="page"' : ''; ?>><?= ADM_NAV_OVERVIEW ?></a>
+                <a href="admin.php"<?php echo $current === '' ? ' class="on" aria-current="page"' : ''; ?>><?= admin_icon('house') ?><?= ADM_NAV_OVERVIEW ?></a>
                 <?php
                 foreach (admin_nav() as $group => $entries) {
                     if (!$isAdmin) {
@@ -748,7 +748,7 @@ $current = admin_nav_current($page);
                         continue;
                     }
                     $open = isset($entries[$current]) || !$isAdmin ? ' open' : '';
-                    echo '<details' . $open . '><summary>' . e($group) . '</summary>';
+                    echo '<details' . $open . '><summary>' . admin_icon(admin_nav_icons()[$group]) . '<span>' . e($group) . '</span></summary>';
                     foreach ($entries as $entry => $label) {
                         $class = $entry === $current ? 'on' : ($entry === 'resetServer' ? 'bad' : '');
                         echo '<a href="admin.php?p=' . $entry . '"' . ($class !== '' ? ' class="' . $class . '"' : '')
@@ -761,7 +761,7 @@ $current = admin_nav_current($page);
         </div>
         <div>
             <div class="top">
-                <button type="button" class="btn menu-btn" onclick="document.getElementById('side').classList.toggle('open')"><?= ADM_NAV_MENU ?></button>
+                <button type="button" class="btn menu-btn" onclick="document.getElementById('side').classList.toggle('open')"><?= admin_icon('list') ?> <?= ADM_NAV_MENU ?></button>
                 <form action="admin.php" method="post" role="search">
                     <?php echo csrf_field(); ?>
                     <select name="p" aria-label="<?= ADMIN_SEARCH ?>">
@@ -775,9 +775,9 @@ $current = admin_nav_current($page);
                     <input type="search" name="s" required placeholder="<?php echo e(ADM_SEARCH_HINT); ?>" aria-label="<?php echo e(ADM_SEARCH_HINT); ?>">
                 </form>
                 <div class="who">
-                    <a href="<?php echo e(rtrim(SERVER, '/')); ?>/<?php echo $isAdmin ? 'dorf1.php' : 'nachrichten.php'; ?>"><?php echo ADM_NAV_OPEN_GAME; ?></a>
+                    <a href="<?php echo e(rtrim(SERVER, '/')); ?>/<?php echo $isAdmin ? 'dorf1.php' : 'nachrichten.php'; ?>"><?= admin_icon('arrow-square-out') ?> <?php echo ADM_NAV_OPEN_GAME; ?></a>
                     <span><b><?php echo e((string) $database->getUserField($_SESSION['id'], 'username', 0)); ?></b>, <?php echo e($isAdmin ? ADM_UI_ROLE_ADMIN : ADM_UI_ROLE_MH); ?></span>
-                    <a class="btn" href="?action=logout"><?php echo ADMIN_LOGOUT; ?></a>
+                    <a class="btn" href="?action=logout"><?= admin_icon('sign-out') ?> <?php echo ADMIN_LOGOUT; ?></a>
                 </div>
             </div>
             <div class="content">

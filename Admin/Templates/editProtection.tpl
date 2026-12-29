@@ -66,7 +66,7 @@ function setDays(d){ document.getElementById('protect').value = d; }
 
 <div class="prot-wrap">
     <div class="prot-head">
-        <div class="icon">🛡️</div>
+        <div class="icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg></div>
         <div>
             <h2><?php echo ADM_PROTECTION; ?><a href="admin.php?p=player&uid=<?php echo $user['id'];?>"><?php echo htmlspecialchars($user['username']);?></a></h2>
             <div class="sub">UID: <?php echo $uid; ?></div>
@@ -99,13 +99,13 @@ function setDays(d){ document.getElementById('protect').value = d; }
                     <button type="button" onclick="setDays(0)"><?php echo ADM_REMOVE; ?></button>
                 </div>
 
-                <div class="info"><?php echo ADM_SET_TO_0_TO_REMOVE_PROTECTION_PROTECTION_IS; ?></div>
+                <div class="info"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#lightbulb"/></svg> <?php echo ADM_SET_TO_0_TO_REMOVE_PROTECTION_PROTECTION_IS; ?></div>
             </div>
         </div>
 
         <div class="actions">
             <a href="admin.php?p=player&uid=<?php echo $uid;?>" class="btn-back"><?php echo ADM_BACK; ?></a>
-            <button type="submit" class="btn-save"><?php echo ADM_SAVE_PROTECTION; ?></button>
+            <button type="submit" class="btn-save"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#floppy-disk"/></svg> <?php echo ADM_SAVE_PROTECTION; ?></button>
         </div>
     </form>
 </div>

@@ -96,7 +96,7 @@ elseif(isset($_GET['g']) && $_GET['g']=='OK'){
 </style>
 
 <div class="add-wrap">
-  <div class="add-head"><h2><?php echo ADM_CREATE_USERS; ?></h2></div>
+  <div class="add-head"><h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#user"/></svg> <?php echo ADM_CREATE_USERS; ?></h2></div>
   
   <div class="add-card">
     <div class="add-top">
@@ -108,8 +108,8 @@ elseif(isset($_GET['g']) && $_GET['g']=='OK'){
       <?php echo csrf_field(); ?>
       <input type="hidden" name="id" value="<?php echo $id;?>">
 
-      <?php if($errorMsg){?><div class="alert alert-err">✗ <?php echo $errorMsg;?></div><?php }?>
-      <?php if($successMsg){?><div class="alert alert-ok">✓ <?php echo $successMsg;?></div><?php }?>
+      <?php if($errorMsg){?><div class="alert alert-err"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#x-circle"/></svg> <?php echo $errorMsg;?></div><?php }?>
+      <?php if($successMsg){?><div class="alert alert-ok"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> <?php echo $successMsg;?></div><?php }?>
 
       <div class="mode-box">
         <label><input type="radio" name="mode" value="many_accounts" <?php echo $mode=='many_accounts'?'checked':'';?>><span><?php echo ADM_MANY_ACCOUNTS_1_VILLAGE; ?></span></label>
@@ -144,14 +144,14 @@ elseif(isset($_GET['g']) && $_GET['g']=='OK'){
       <div class="tribe-wrap">
         <div class="tribe-title"><?php echo ADM_TRIBE; ?></div>
         <div class="tribe-grid">
-          <label><input type="radio" name="tribe" value="0" checked><span class="tribe-icon">🎲</span><span class="tribe-text"><?php echo RANDOM;?></span></label>
-          <label><input type="radio" name="tribe" value="1"><span class="tribe-icon">🏛</span><span class="tribe-text"><?php echo TRIBE1;?></span></label>
-          <label><input type="radio" name="tribe" value="2"><span class="tribe-icon">🪓</span><span class="tribe-text"><?php echo TRIBE2;?></span></label>
-          <label><input type="radio" name="tribe" value="3"><span class="tribe-icon">🌾</span><span class="tribe-text"><?php echo TRIBE3;?></span></label>
-		  <label><input type="radio" name="tribe" value="6"><span class="tribe-icon">🏛</span><span class="tribe-text"><?php echo TRIBE6;?></span></label>
-		  <label><input type="radio" name="tribe" value="7"><span class="tribe-icon">🪓</span><span class="tribe-text"><?php echo TRIBE7;?></span></label>
-		  <label><input type="radio" name="tribe" value="8"><span class="tribe-icon">🌾</span><span class="tribe-text"><?php echo TRIBE8;?></span></label>
-		  <label><input type="radio" name="tribe" value="9"><span class="tribe-icon">🏛</span><span class="tribe-text"><?php echo TRIBE9;?></span></label>
+          <label><input type="radio" name="tribe" value="0" checked><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#dice-five"/></svg></span><span class="tribe-text"><?php echo RANDOM;?></span></label>
+          <label><input type="radio" name="tribe" value="1"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#columns"/></svg></span><span class="tribe-text"><?php echo TRIBE1;?></span></label>
+          <label><input type="radio" name="tribe" value="2"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#axe"/></svg></span><span class="tribe-text"><?php echo TRIBE2;?></span></label>
+          <label><input type="radio" name="tribe" value="3"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#grains"/></svg></span><span class="tribe-text"><?php echo TRIBE3;?></span></label>
+		  <label><input type="radio" name="tribe" value="6"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#horse"/></svg></span><span class="tribe-text"><?php echo TRIBE6;?></span></label>
+		  <label><input type="radio" name="tribe" value="7"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sun"/></svg></span><span class="tribe-text"><?php echo TRIBE7;?></span></label>
+		  <label><input type="radio" name="tribe" value="8"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg></span><span class="tribe-text"><?php echo TRIBE8;?></span></label>
+		  <label><input type="radio" name="tribe" value="9"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#boat"/></svg></span><span class="tribe-text"><?php echo TRIBE9;?></span></label>
         </div>
       </div>
 

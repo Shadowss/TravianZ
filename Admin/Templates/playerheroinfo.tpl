@@ -103,21 +103,21 @@ if ($hero !== false) {
 		<?php if (!$h['dead']) { ?>
 			<span class="badge badge-alive"><?php echo ADM_ALIVE; ?></span>
 			<a class="hero-icon edit" href='admin.php?p=editHero&uid=<?php echo $id; ?>&amp;hid=<?php echo $h['heroid'] ?>' title="<?php echo ADM_EDIT; ?>">
-				<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+				<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#pencil-simple"/></svg>
 			</a>
 			<?php if (defined('NEW_FUNCTIONS_HERO_T4') && NEW_FUNCTIONS_HERO_T4) { ?>
 			<a class="hero-icon edit" href='admin.php?p=editHeroT4&uid=<?php echo $id; ?>' title="<?php echo ADM_T4_ITEMS_SILVER_AUCTIONS; ?>">
-				<svg viewBox="0 0 24 24"><path d="M6 2l1.5 4h9L18 2"/><path d="M4 6h16l-2 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L4 6z"/></svg>
+				<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#skull"/></svg>
 			</a>
 			<?php } ?>
 			<a class="hero-icon kill" href='?action=killHero&uid=<?php echo $id; ?>' title="<?php echo ADM_KILL; ?>">
-				<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6h10z"/></svg>
+				<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg>
 			</a>
 		<?php } else { ?>
 			<span class="badge badge-dead"><?php echo ADM_DEAD; ?></span>
 			<?php if ($heroAliveIndex === -1) { ?>
 				<a class="hero-icon revive" href="?action=reviveHero&uid=<?php echo $id;?>&amp;hid=<?php echo $h['heroid'] ?>" title="<?php echo ADM_REVIVE; ?>">
-					<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+					<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#arrows-clockwise"/></svg>
 				</a>
 			<?php } else { echo '<span style="color:var(--soft);font-size:13px">(kill living hero first)</span>'; } ?>
 		<?php } ?>

@@ -54,12 +54,12 @@ for ($i = 0; $i < count($varray); $i++) {
   
   $canDel = ($_SESSION['access'] == ADMIN && !$varray[$i]['capital']);
   if($canDel){
-    $delLink = '<a class="vil-icon del" href="?action=delVil&did='.$varray[$i]['wref'].'" onclick="return del(\'did\','.$varray[$i]['wref'].');" title="Delete village"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6h10z"/></svg></a>';
+    $delLink = '<a class="vil-icon del" href="?action=delVil&did='.$varray[$i]['wref'].'" onclick="return del(\'did\','.$varray[$i]['wref'].');" title="Delete village"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg></a>';
   } else {
-    $delLink = '<span class="vil-icon" style="opacity:.3" title="Cannot delete"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6h10z"/></svg></span>';
+    $delLink = '<span class="vil-icon" style="opacity:.3" title="Cannot delete"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg></span>';
   }
   
-  $recount = '<a class="vil-icon" href="?action=recountPop&did='.$varray[$i]['wref'].'" title="Recount population"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></a>';
+  $recount = '<a class="vil-icon" href="?action=recountPop&did='.$varray[$i]['wref'].'" title="Recount population"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#arrows-clockwise"/></svg></a>';
   
   echo '
 	<tr>

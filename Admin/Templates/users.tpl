@@ -46,16 +46,16 @@ $result = mysqli_query($GLOBALS['link'], "
 function tribeLabel($t){
     $t = (int)$t;
     switch($t){
-        case 1: return array('Roman','🏛','#c0392b');
-        case 2: return array('Teuton','🪓','#7f8c8d');
-        case 3: return array('Gaul','🌾','#27ae60');
-        case 4: return array('Nature','🌲','#16a085');
-        case 5: return array('Natars','👑','#8e44ad');
-        case 6: return array('Huns','🐎','#a16207');
-        case 7: return array('Egyptians','🏺','#d97706');
-        case 8: return array('Spartans','🛡','#7c3aed');
-        case 9: return array('Vikings','🪓','#0891b2');
-        default: return array('N/A','❓','#95a5a6');
+        case 1: return 'Roman';
+        case 2: return 'Teuton';
+        case 3: return 'Gaul';
+        case 4: return 'Nature';
+        case 5: return 'Natars';
+        case 6: return 'Huns';
+        case 7: return 'Egyptians';
+        case 8: return 'Spartans';
+        case 9: return 'Vikings';
+        default: return 'N/A';
     }
 }
 function accessBadge($a){
@@ -72,7 +72,7 @@ function accessBadge($a){
     <h1><?php echo ADMIN_USERS; ?></h1>
     <p><?= sprintf(ADM_TAB_FOUND,$totalUsers) ?></p>
   </div>
-  <?php if ($_SESSION['access'] == ADMIN) { ?><a class="btn main" href="admin.php?p=addUsers"><?php echo ADMIN_CREATE_USERS; ?></a><?php } ?>
+  <?php if ($_SESSION['access'] == ADMIN) { ?><a class="btn main" href="admin.php?p=addUsers"><?= admin_icon('user-plus') ?> <?php echo ADMIN_CREATE_USERS; ?></a><?php } ?>
 </div>
 
 <section class="box">
@@ -109,7 +109,7 @@ function accessBadge($a){
           <td><a href="?p=player&uid=<?php echo (int)$r['id'];?>"><b><?php echo htmlspecialchars($r['username']);?></b></a></td>
           <td><?php echo $email!==''? '<a href="mailto:'.$email.'">'.$email.'</a>' : '-';?></td>
           <td><span class="tag <?php echo $a[1];?>"><?php echo $a[0];?></span></td>
-          <td><?php echo $t[0];?></td>
+          <td><?php echo $t;?></td>
           <td class="n"><?php echo (int)$r['gold'];?></td>
           <td><?php if($isOnline) echo '<span class="dot"></span>'; echo $last;?></td>
         </tr>

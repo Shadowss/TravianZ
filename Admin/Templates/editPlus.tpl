@@ -62,7 +62,7 @@ if($id){
 
 <div class="plus-wrap">
     <div class="plus-head">
-        <h2><?php echo ADM_PLUS_BONUSES; ?><a href="admin.php?p=player&uid=<?php echo $user['id'];?>"><?php echo htmlspecialchars($user['username']);?></a></h2>
+        <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#star"/></svg> <?php echo ADM_PLUS_BONUSES; ?><a href="admin.php?p=player&uid=<?php echo $user['id'];?>"><?php echo htmlspecialchars($user['username']);?></a></h2>
         <div>UID: <?php echo $uid;?></div>
     </div>
 
@@ -72,21 +72,21 @@ if($id){
         <input type="hidden" name="uid" value="<?php echo $uid;?>">
         <input type="hidden" name="id" value="<?php echo $id;?>">
 
-        <div class="info-box"><?php echo ADM_THE_VALUES_ADD_UP_PUT_5_TO_ADD_5_DAYS_5_TO_R; ?></div>
+        <div class="info-box"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#info"/></svg> <?php echo ADM_THE_VALUES_ADD_UP_PUT_5_TO_ADD_5_DAYS_5_TO_R; ?></div>
 
         <div class="card">
-            <h3><?php echo ADM_CURRENT_ACTIVE_BONUSES; ?></h3>
+            <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-bar"/></svg> <?php echo ADM_CURRENT_ACTIVE_BONUSES; ?></h3>
             <div class="body">
                 <div class="active-grid">
                 <?php
                 // Citim datele direct din DB ca să nu mai depindem de playerplusbonus.tpl urât
                 $p = $database->getUserField($uid, 'plus', 0);
                 $b = [
-                    'plus' => ['Plus','⭐',$p],
-                    'b1' => ['Wood','🌲',$database->getUserField($uid,'b1',0)],
-                    'b2' => ['Clay','🧱',$database->getUserField($uid,'b2',0)],
-                    'b3' => ['Iron','⛏️',$database->getUserField($uid,'b3',0)],
-                    'b4' => ['Crop','🌾',$database->getUserField($uid,'b4',0)],
+                    'plus' => ['Plus','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#star"/></svg>',$p],
+                    'b1' => ['Wood','<img src="../img/admin/r/1.gif" alt="">',$database->getUserField($uid,'b1',0)],
+                    'b2' => ['Clay','<img src="../img/admin/r/2.gif" alt="">',$database->getUserField($uid,'b2',0)],
+                    'b3' => ['Iron','<img src="../img/admin/r/3.gif" alt="">',$database->getUserField($uid,'b3',0)],
+                    'b4' => ['Crop','<img src="../img/admin/r/4.gif" alt="">',$database->getUserField($uid,'b4',0)],
                 ];
                 foreach($b as $k=>$v){
                     $end = (int)$v[2];
@@ -105,10 +105,10 @@ if($id){
         </div>
 
         <div class="card">
-            <h3><?php echo ADM_ADD_REMOVE_DAYS; ?></h3>
+            <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#plus"/></svg> <?php echo ADM_ADD_REMOVE_DAYS; ?></h3>
             <div class="body">
                 <div class="bonus-grid">
-                    <?php $items=['plus'=>['⭐','Travian Plus'],'wood'=>['🌲','+25% Wood'],'clay'=>['🧱','+25% Clay'],'iron'=>['⛏️','+25% Iron'],'crop'=>['🌾','+25% Crop']];
+                    <?php $items=['plus'=>['<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#star"/></svg>','Travian Plus'],'wood'=>['<img src="../img/admin/r/1.gif" alt="">','+25% Wood'],'clay'=>['<img src="../img/admin/r/2.gif" alt="">','+25% Clay'],'iron'=>['<img src="../img/admin/r/3.gif" alt="">','+25% Iron'],'crop'=>['<img src="../img/admin/r/4.gif" alt="">','+25% Crop']];
                     foreach($items as $k=>$v){ echo "<div class='bonus-item'><div class='icon'>{$v[0]}</div><div>{$v[1]}</div><input type='number' name='$k' value='0'><div style='font-size:11px;color:#666'>days</div></div>"; }?>
                 </div>
             </div>
@@ -116,7 +116,7 @@ if($id){
 
                 <div class="actions">
             <a href="admin.php?p=player&uid=<?php echo $uid;?>" class="btn-back"><?php echo ADM_BACK; ?></a>
-            <button type="submit" class="btn-save"><?php echo ADM_APPLY_BONUSES; ?></button>
+            <button type="submit" class="btn-save"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#floppy-disk"/></svg> <?php echo ADM_APPLY_BONUSES; ?></button>
         </div>
     </form>
 </div>

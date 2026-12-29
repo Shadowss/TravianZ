@@ -88,10 +88,7 @@ if($_SESSION['access'] < 9) die(ACCESS_DENIED_ADMIN);
         ‹ <?php echo EDIT_BACK ?>
         </a>
     <button type="submit" class="btn-save">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-            <polyline points="17 21 17 13 7 13 7 21"/>
-        </svg><?php echo ADM_SAVE; ?></button>
+        <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#floppy-disk"/></svg><?php echo ADM_SAVE; ?></button>
 </div>
     </form>
 </div>

@@ -51,7 +51,7 @@ if($_SESSION['access'] < ADMIN) die("Access Denied");
 
 <div class="notreg-wrap">
   <div class="notreg-head">
-    <h2><?php echo ADM_NOT_ACTIVATED_H; ?></h2>
+    <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#envelope"/></svg> <?php echo ADM_NOT_ACTIVATED_H; ?></h2>
     <div class="notreg-search"><input type="text" id="notregSearch" placeholder="<?php echo ADM_SEARCH_USER_EMAIL; ?>"></div>
   </div>
 

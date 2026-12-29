@@ -67,7 +67,7 @@ $tribeName = [1=>TRIBE1,2=>TRIBE2,3=>TRIBE3];
 
 <div class="inactive-wrap">
   <div class="inactive-head">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="8" r="4" fill="#777"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H4v-1z" fill="#777"/><circle cx="18" cy="18" r="4" fill="#e67e22"/><path d="M18 15v3l2 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#user-minus"/></svg>
     <h2><?php echo ADM_INACTIVE_USERS; ?></h2>
   </div>
   
@@ -96,13 +96,13 @@ $tribeName = [1=>TRIBE1,2=>TRIBE2,3=>TRIBE3];
             <img src="../gpack/travian_default/img/u/<?php echo $tribeImg[$tribe]; ?>9.gif" title="<?php echo $tribeName[$tribe]; ?>" width="16">
           </div>
           <div class="meta">
-            <span>⏱ <?= sprintf(ADM_TAB_AGO,$days,$hours) ?></span>
-            <span>👥 <?php echo $totalpop; ?> pop</span>
-            <span>🏘 <?php echo count($varray); ?> vil</span>
+            <span><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#clock"/></svg> <?= sprintf(ADM_TAB_AGO,$days,$hours) ?></span>
+            <span><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo $totalpop; ?> pop</span>
+            <span><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#house-line"/></svg> <?php echo count($varray); ?> vil</span>
           </div>
         </div>
         <div class="stats">
-          <span class="badge gold">💰 <?php echo $u['gold']; ?></span>
+          <span class="badge gold"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#coins"/></svg> <?php echo $u['gold']; ?></span>
           <span><a href="?p=player&uid=<?php echo $uid; ?>&action=delete" onclick="return confirm('Delete?')" style="color:var(--danger);text-decoration:none"><?php echo ADM_DELETE_L; ?></a></span>
         </div>
       </div>

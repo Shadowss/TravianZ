@@ -72,7 +72,7 @@ if(isset($_GET['uid']) && (int)$_GET['uid'] > 0) {
 
 <div class="del-wrap">
     <div class="del-head">
-        <div class="icon">⚠️</div>
+        <div class="icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#warning"/></svg></div>
         <h2><?php echo ADM_DELETE_PLAYER_PERMANENTLY; ?></h2>
         <div class="warn"><?php echo ADM_THIS_ACTION_CANNOT_BE_UNDONE; ?></div>
     </div>
@@ -83,7 +83,7 @@ if(isset($_GET['uid']) && (int)$_GET['uid'] > 0) {
         <input type="hidden" name="admid" value="<?php echo $_SESSION['id']; ?>">
 
         <div class="card">
-            <h3><?php echo ADM_PLAYER_TO_DELETE; ?></h3>
+            <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg> <?php echo ADM_PLAYER_TO_DELETE; ?></h3>
             
             <div class="player-info">
                 <div class="info-item"><b><?php echo ADM_NAME; ?></b><div class="val"><a href="?p=player&uid=<?php echo $target['id']; ?>"><?php echo htmlspecialchars($target['username']); ?></a></div></div>
@@ -96,7 +96,7 @@ if(isset($_GET['uid']) && (int)$_GET['uid'] > 0) {
             </div>
 
             <div class="danger-box">
-                <div class="icon">🚨</div>
+                <div class="icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#siren"/></svg></div>
                 <div><b><?php echo ADM_WARNING; ?></b> All villages (<?php echo $villages; ?>), troops, buildings, reports, messages and player statistics will be <u><?php echo ADM_PERMANENTLY; ?></u><?php echo ADM_DELETED_THERE_IS_NO_RECOVERY; ?></div>
             </div>
 
@@ -107,7 +107,7 @@ if(isset($_GET['uid']) && (int)$_GET['uid'] > 0) {
 
             <div class="actions">
                 <a href="?p=player&uid=<?php echo $uid; ?>" class="btn-cancel"><?php echo ADM_CANCEL_2; ?></a>
-                <button type="submit" class="btn-delete"><?php echo ADM_DELETE_PLAYER; ?></button>
+                <button type="submit" class="btn-delete"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg> <?php echo ADM_DELETE_PLAYER; ?></button>
             </div>
         </div>
     </form>

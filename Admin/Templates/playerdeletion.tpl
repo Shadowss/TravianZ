@@ -5,5 +5,5 @@
     <a href="?p=player&uid=<?php echo $user['id']; ?>&action=StopDel" 
        onclick="return confirm('Cancel deletion for <?php echo htmlspecialchars(addslashes($user['username'])); ?>?');"
        title="<?php echo ADM_CANCEL_DELETION; ?>"
-       style="background:var(--danger); color:#fff; text-decoration:none; padding:6px 10px; border-radius:6px; font-weight:bold;"><?php echo ADM_CANCEL_3; ?></a>
+       style="background:var(--danger); color:#fff; text-decoration:none; padding:6px 10px; border-radius:6px; font-weight:bold;"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#x"/></svg> <?php echo ADM_CANCEL_3; ?></a>
 </div>

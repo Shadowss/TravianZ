@@ -49,7 +49,7 @@
 <div class="reset-wrap">
   <div class="reset-card">
     <div class="reset-head">
-      <h2><?php echo ADM_SERVER_RESETTING; ?></h2>
+      <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#warning"/></svg> <?php echo ADM_SERVER_RESETTING; ?></h2>
     </div>
     
     <div class="reset-body" id="txtreset">

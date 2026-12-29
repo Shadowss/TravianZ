@@ -83,3 +83,22 @@ function admin_nav_current(string $page): string
 
     return $page;
 }
+
+/** An icon of img/admin/icons.svg, which has the used part of Phosphor Icons. */
+function admin_icon(string $name): string
+{
+    return '<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#' . $name . '"/></svg>';
+}
+
+/** The icon of each menu group. */
+function admin_nav_icons(): array
+{
+    return [
+        ADM_NAV_PLAYERS       => 'users-three',
+        ADM_NAV_MODERATION    => 'gavel',
+        ADM_NAV_WORLD         => 'globe-hemisphere-west',
+        ADM_NAV_ECONOMY       => 'coins',
+        ADM_NAV_ANNOUNCEMENTS => 'megaphone',
+        ADM_NAV_SERVER        => 'hard-drives',
+    ];
+}

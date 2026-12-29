@@ -128,32 +128,32 @@ $offset = ($page-1) * $perPage;
 $paged = array_slice($unified, $offset, $perPage);
 
 function logCategory($entry) {
-    if($entry['type']=='ban') return ['BAN','cat-ban','🔨'];
-    if($entry['type']=='unban') return ['UNBAN','cat-unban','🔓'];
+    if($entry['type']=='ban') return ['BAN','cat-ban','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gavel"/></svg>'];
+    if($entry['type']=='unban') return ['UNBAN','cat-unban','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#lock-open"/></svg>'];
     $t = strtolower(strip_tags($entry['text']));
     // FIX: prinde orice unban din text
-    if (strpos($t,'unban')!==false) return ['UNBAN','cat-unban','🔓'];
-    if (strpos($t,'mass ban')!==false) return ['BAN','cat-ban','🔨'];
-    if (strpos($t,'gold')!==false) return ['GOLD','cat-gold','💰'];
-    if (strpos($t,'plus')!==false && strpos($t,'bonus')===false) return ['PLUS','cat-plus','⭐'];
-    if (strpos($t,'bonus')!==false) return ['BONUS','cat-plus','📈'];
-    if (strpos($t,'reset')!==false) return ['RESET','cat-maint','⚙'];
-    if (strpos($t,'village')!==false || strpos($t,'buildings')!==false || strpos($t,'renamed')!==false) return ['VILLAGE','cat-village','🏘'];
-    if (strpos($t,'message')!==false) return ['MESSAGE','cat-msg','✉'];
-    return ['OTHER','cat-other','📝'];
+    if (strpos($t,'unban')!==false) return ['UNBAN','cat-unban','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#lock-open"/></svg>'];
+    if (strpos($t,'mass ban')!==false) return ['BAN','cat-ban','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gavel"/></svg>'];
+    if (strpos($t,'gold')!==false) return ['GOLD','cat-gold','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#coins"/></svg>'];
+    if (strpos($t,'plus')!==false && strpos($t,'bonus')===false) return ['PLUS','cat-plus','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#star"/></svg>'];
+    if (strpos($t,'bonus')!==false) return ['BONUS','cat-plus','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-line-up"/></svg>'];
+    if (strpos($t,'reset')!==false) return ['RESET','cat-maint','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gear"/></svg>'];
+    if (strpos($t,'village')!==false || strpos($t,'buildings')!==false || strpos($t,'renamed')!==false) return ['VILLAGE','cat-village','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#house-line"/></svg>'];
+    if (strpos($t,'message')!==false) return ['MESSAGE','cat-msg','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#envelope"/></svg>'];
+    return ['OTHER','cat-other','<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#note-pencil"/></svg>'];
 }
 ?>
 <div class="log-wrap">
   <div class="log-head">
-    <h2><?php echo ADM_UNIFIED_ADMIN_LOG_LAST_300_ACTIONS; ?></h2>
+    <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#clipboard-text"/></svg> <?php echo ADM_UNIFIED_ADMIN_LOG_LAST_300_ACTIONS; ?></h2>
   </div>
 
   <div class="log-filters" id="logFilters">
     <?php
     $cats = [
-        'all'=>ADM_ALL,'BAN'=>'🔨 '.ADMIN_BAN,'UNBAN'=>'🔓 '.ADM_TAB_UNBAN,'GOLD'=>'💰 '.ADMIN_GOLD,
-        'PLUS'=>'⭐ Plus','BONUS'=>'📈 '.ADM_BONUS,'VILLAGE'=>'🏘 '.ADM_VILLAGE,
-        'MESSAGE'=>'✉ '.ADM_MESSAGE,'RESET'=>'⚙ '.ADM_RESET,'OTHER'=>'📝 '.TZ_OTHER
+        'all'=>ADM_ALL,'BAN'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gavel"/></svg> '.ADMIN_BAN,'UNBAN'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#lock-open"/></svg> '.ADM_TAB_UNBAN,'GOLD'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#coins"/></svg> '.ADMIN_GOLD,
+        'PLUS'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#star"/></svg> Plus','BONUS'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-line-up"/></svg> '.ADM_BONUS,'VILLAGE'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#house-line"/></svg> '.ADM_VILLAGE,
+        'MESSAGE'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#envelope"/></svg> '.ADM_MESSAGE,'RESET'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gear"/></svg> '.ADM_RESET,'OTHER'=>'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#note-pencil"/></svg> '.TZ_OTHER
     ];
     $curCat = ($catFilter === '' ? 'ALL' : $catFilter);
     foreach ($cats as $key=>$label):

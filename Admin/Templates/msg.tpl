@@ -118,7 +118,7 @@ $msgs = $database->query("SELECT * FROM ".TB_PREFIX."mdata WHERE $where ORDER BY
 <div class="msg-wrap">
   <div class="msg-head">
     <h1>
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7l-3 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="#3498db"/></svg>
+      <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#envelope"/></svg>
       <?= ADMIN_PLAYERS_MESSAGE ?> (<?php echo number_format($total);?>)
     </h1>
     <div class="filters">
