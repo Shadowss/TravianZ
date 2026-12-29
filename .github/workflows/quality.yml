@@ -34,6 +34,17 @@ jobs:
       - name: Check PHP syntax and regression tests
         run: ./scripts/check.sh php
 
+  mago:
+    name: Mago
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check for new security problems
+        run: ./scripts/check.sh mago
+
   compose:
     name: Docker Compose
     runs-on: ubuntu-latest

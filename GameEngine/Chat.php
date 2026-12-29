@@ -113,7 +113,7 @@ if (!isset($SAJAX_INCLUDED)) {
 		}
 
 		if (! in_array($func_name, $sajax_export_list))
-			echo "-:$func_name not callable";
+			echo "-:" . htmlspecialchars((string) $func_name, ENT_QUOTES, 'UTF-8') . " not callable";
 		else {
 			echo "+:";
 			$result = call_user_func_array($func_name, $args);

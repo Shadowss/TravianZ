@@ -394,7 +394,7 @@ trait DatabaseUserQueries {
 		$pwOk = password_verify($password, $dbarray['password']);
 
 		if (!$pwOk && !$dbarray['is_bcrypt']) {
-		    $pwOk = ($dbarray['password'] == md5($password));
+		    $pwOk = hash_equals((string) $dbarray['password'], md5($password));
 		    $bcrypted = false;
 		}
 

@@ -1,0 +1,17 @@
+#:schema https://mago.carthage.software/1.74.0/schema.json
+# Run it with ./scripts/check.sh mago, which selects the rules.
+version = "1.74"
+php-version = "8.3"
+
+[source]
+paths = ["."]
+extensions = ["php", "tpl"]
+# A generator template: its %TOKEN% placeholders are not valid PHP.
+excludes = ["install/data/constant_format.tpl"]
+
+[linter]
+# Findings that existed when Mago was added. Only new ones fail the check.
+baseline = "lint-baseline.toml"
+
+[linter.rules]
+no-debug-symbols = { level = "error" }

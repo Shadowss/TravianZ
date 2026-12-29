@@ -6,7 +6,7 @@
 ##                       TRAVIANZ                         ##
 ############################################################
 
-$cat_id = $_GET['fid'];
+$cat_id = (int) $_GET['fid'];
 $forumInfo = $database->ForumCatEdit($cat_id);
 
 //Check if we're viewing a valid forum
@@ -51,16 +51,16 @@ if($ChckTopic){
 		if(Alliance::canAct($checkArray))
 		{
 			if($database->CheckCloseTopic($arrs['id']) == 1){
-				$locks = '<a class="unlock" href="?s=2&fid='.$_GET['fid'].'&idt='.$arrs['id'].'&admin=unlock" title="open topic"><img src="img/x.gif" alt="open topic" /></a>';
+				$locks = '<a class="unlock" href="?s=2&fid='.(int) $_GET['fid'].'&idt='.$arrs['id'].'&admin=unlock" title="open topic"><img src="img/x.gif" alt="open topic" /></a>';
 			}else{
-				$locks = '<a class="lock" href="?s=2&fid='.$_GET['fid'].'&idt='.$arrs['id'].'&admin=lock" title="close topic"><img src="img/x.gif" alt="close topic" /></a>';
+				$locks = '<a class="lock" href="?s=2&fid='.(int) $_GET['fid'].'&idt='.$arrs['id'].'&admin=lock" title="close topic"><img src="img/x.gif" alt="close topic" /></a>';
 			}
 			if($arrs['stick'] == 1){
-				$pin = '<a class="unpin" href="?s=2&fid='.$_GET['fid'].'&idt='.$arrs['id'].'&admin=unpin" title="Unstick topic"><img src="img/x.gif" alt="Unstick topic" /></a>';
+				$pin = '<a class="unpin" href="?s=2&fid='.(int) $_GET['fid'].'&idt='.$arrs['id'].'&admin=unpin" title="Unstick topic"><img src="img/x.gif" alt="Unstick topic" /></a>';
 			}else{
-				$pin = '<a class="pin" href="?s=2&fid='.$_GET['fid'].'&idt='.$arrs['id'].'&admin=pin" title="Stick topic"><img src="img/x.gif" alt="Stick topic" /></a>';
+				$pin = '<a class="pin" href="?s=2&fid='.(int) $_GET['fid'].'&idt='.$arrs['id'].'&admin=pin" title="Stick topic"><img src="img/x.gif" alt="Stick topic" /></a>';
 			}
-			echo $locks.'<a class="edit" href="?s=2&fid='.$_GET['fid'].'&idt='.$arrs['id'].'&admin=edittopic" title="'.EDIT.'"><img src="img/x.gif" alt="'.EDIT.'" /></a><br />'.$pin.'<a class="fdel" href="?s=2&fid='.$_GET['fid'].'&idt='.$arrs['id'].'&admin=deltopic" title="'.DELETE.'"><img src="img/x.gif" alt="'.DELETE.'" onClick="return confirm(\'confirm delete?\');" /></a>';
+			echo $locks.'<a class="edit" href="?s=2&fid='.(int) $_GET['fid'].'&idt='.$arrs['id'].'&admin=edittopic" title="'.EDIT.'"><img src="img/x.gif" alt="'.EDIT.'" /></a><br />'.$pin.'<a class="fdel" href="?s=2&fid='.(int) $_GET['fid'].'&idt='.$arrs['id'].'&admin=deltopic" title="'.DELETE.'"><img src="img/x.gif" alt="'.DELETE.'" onClick="return confirm(\'confirm delete?\');" /></a>';
 		}elseif($arrs['close'] == 1){
 			echo '<img class="folder_'.($arrs['stick'] == 1 ? 'sticky_' : '').'lock" src="img/x.gif" alt="Closed Thread without new posts" title="Closed Thread without new posts" />';
 		}else{

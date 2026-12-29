@@ -6,13 +6,13 @@
 ##                       TRAVIANZ                         ##
 ############################################################
 
-$topicID = $_GET['idt'];
+$topicID = (int) $_GET['idt'];
 $showTopic = reset($database->ShowTopic($topicID));
 $forumData = reset($database->ForumCatEdit($showTopic['cat']));
 $title = stripslashes($showTopic['title']);
 $canBeMoved = $forumData['forum_area'] == 1 && $session->access == 9;
 ?>
-<form method="post" action="allianz.php?s=2&fid=<?php echo $_GET['fid']; ?>">
+<form method="post" action="allianz.php?s=2&fid=<?php echo (int) ($_GET['fid'] ?? 0); ?>">
 	<input type="hidden" name="s" value="2">
 	<input type="hidden" name="tid" value="<?php echo $topicID; ?>">
 	<?php if(!$canBeMoved){ ?>

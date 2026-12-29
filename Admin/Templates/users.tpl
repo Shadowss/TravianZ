@@ -168,9 +168,9 @@ function shortEmail($e){if(!$e)return '-';if(strlen($e)>22)return substr($e,0,19
   </div>
 
   <div class="pagination">
-    <?php if($page>1){?><a href="?p=users&filter=<?php echo $filter;?>&upage=<?php echo $page-1;?>"><?php echo ADM_PREV; ?></a><?php }?>
+    <?php if($page>1){?><a href="?p=users&filter=<?php echo urlencode((string) $filter);?>&upage=<?php echo $page-1;?>"><?php echo ADM_PREV; ?></a><?php }?>
     <span class="current"><?php echo $page;?> / <?php echo $totalPages;?></span>
-    <?php if($page<$totalPages){?><a href="?p=users&filter=<?php echo $filter;?>&upage=<?php echo $page+1;?>"><?php echo ADM_NEXT; ?></a><?php }?>
+    <?php if($page<$totalPages){?><a href="?p=users&filter=<?php echo urlencode((string) $filter);?>&upage=<?php echo $page+1;?>"><?php echo ADM_NEXT; ?></a><?php }?>
   </div>
 </div>
 

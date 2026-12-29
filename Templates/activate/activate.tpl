@@ -38,10 +38,10 @@ if(isset($show)){
                 </div> 
                 <div id="no_mail"> 
                 <p> 
-                    <a href="activate.php?id=<?php echo $_GET['id']; ?>&amp;c=<?php echo $generator->encodeStr($email,5); ?>"><span class="important"><?php echo TZ_NO_EMAIL_RECEIVED; ?></span></a>
+                    <a href="activate.php?id=<?php echo (int) ($_GET['id'] ?? 0); ?>&amp;c=<?php echo $generator->encodeStr($email,5); ?>"><span class="important"><?php echo TZ_NO_EMAIL_RECEIVED; ?></span></a>
                 </p> 
                 <p> 
-                    <?php echo TZ_SOMETIMES_THE_EMAIL_IS_MOVED_TO_TH; ?> <a href="activate.php?id=<?php echo $_GET['id']; ?>&amp;c=<?php echo $generator->encodeStr($email,5); ?>"><?php echo TZ_HERE; ?></a> 
+                    <?php echo TZ_SOMETIMES_THE_EMAIL_IS_MOVED_TO_TH; ?> <a href="activate.php?id=<?php echo (int) ($_GET['id'] ?? 0); ?>&amp;c=<?php echo $generator->encodeStr($email,5); ?>"><?php echo TZ_HERE; ?></a> 
                 </p> 
             </div> 
             </div> 

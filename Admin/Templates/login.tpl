@@ -139,7 +139,7 @@ body > img[src*="Travian"], img[src*="admin.gif"]{display:none !important}
         
         <div class="form-group">
           <label><?php echo ADM_USERNAME; ?></label>
-          <input class="form-input" type="text" name="name" value="<?php echo (isset($_SESSION['admin_username']) ? $_SESSION['admin_username'] : '')?>" maxlength="20" placeholder="<?php echo ADM_ENTER_ADMIN_USERNAME; ?>" autocomplete="username" required>
+          <input class="form-input" type="text" name="name" value="<?php echo htmlspecialchars($_SESSION['admin_username'] ?? '', ENT_QUOTES, 'UTF-8')?>" maxlength="20" placeholder="<?php echo ADM_ENTER_ADMIN_USERNAME; ?>" autocomplete="username" required>
         </div>
         
         <div class="form-group">

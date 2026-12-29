@@ -1,0 +1,211 @@
+variant = "loose"
+
+[[issues]]
+file = "Admin/Templates/addABTroops.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/addTroops.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/delAli.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/delallymedal.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/deletion.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/delmedal.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editAccess.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editAdditional.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editAdminInfo.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editAli.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editCronSet.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editExtraSet.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editHero.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editLogSet.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editNewFunctions.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editNewsboxSet.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editOverall.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editPassword.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editPlus.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editPlusSet.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editProtection.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editResources.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editServerSet.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editSitter.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editUser.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 2
+
+[[issues]]
+file = "Admin/Templates/editVillage.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/editWeek.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/maintenenceResetGold.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/maintenenceResetPlus.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/maintenenceResetPlusBonus.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/punish.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 3
+
+[[issues]]
+file = "Admin/Templates/resetdone.php"
+code = "no-literal-password"
+message = "Literal passwords or sensitive data should not be stored in code."
+count = 1
+
+[[issues]]
+file = "Admin/Templates/village.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 2
+
+[[issues]]
+file = "Templates/Build/26.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
+
+[[issues]]
+file = "Templates/Build/44.tpl"
+code = "tainted-data-to-sink"
+message = "Tainted data passed to a sink function/construct."
+count = 1
