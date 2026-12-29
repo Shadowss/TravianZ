@@ -138,7 +138,7 @@ trait DatabaseVillageQueries {
 	 * Otherwise we'd only generate farms at corner edges in late game, which
 	 * sucks for people in the middle who registered too soon
 	 * @param int $numberOfVillages Number of villages which need to be generated
-	 * @return array Return the generated villages 
+	 * @return array Return the generated villages, already marked as taken
 	 */ 
 	
 	function generateBase($sector, $mode = 0, $numberOfVillages = 1) {
@@ -146,7 +146,7 @@ trait DatabaseVillageQueries {
 
         // don't let SQL time out when 30-500 seconds (depending on php.ini) is not enough
         @set_time_limit(0);
-        $num_rows = $count = 0;
+        $count = 0;
         $villages = [];
         $time = time();
         
@@ -210,22 +210,35 @@ trait DatabaseVillageQueries {
             $result = mysqli_query($this->dblink, $q);
 
             //Prevent an infinite loop
-            $resultedRows = mysqli_num_rows($result);
-            if($resultedRows == 0 && $count >= WORLD_MAX * 2) break;
-            
-            //Fill the villages array
-            $villages = array_merge($villages, $this->mysqli_fetch_all($result));
-            
-            $num_rows += $resultedRows;
-            $numberOfVillages -= $resultedRows;
+            if(mysqli_num_rows($result) == 0 && $count >= WORLD_MAX * 2) break;
+
+            // Two players who register at the same moment can be offered the
+            // same tile. Only one of them can change it from free to taken; the
+            // other one looks for another tile in the next round.
+            foreach($this->mysqli_fetch_all($result) as $village) {
+                if($this->claimField($village['id'])) {
+                    $villages[] = $village['id'];
+                    $numberOfVillages--;
+                }
+            }
+
             $count++;
             
         }
 
-        foreach($villages as $village) $wids[] = $village['id'];
-
-        return $num_rows == 1 ? $wids[0] : $wids;
+        return count($villages) == 1 ? $villages[0] : $villages;
     }
+
+	/**
+	 * Marks a free tile as taken.
+	 *
+	 * @param int $id The tile
+	 * @return bool False if somebody else has taken it in the meantime
+	 */
+	function claimField($id) {
+		mysqli_query($this->dblink, "UPDATE " . TB_PREFIX . "wdata SET occupied = 1 WHERE id = " . (int) $id . " AND occupied = 0");
+		return mysqli_affected_rows($this->dblink) === 1;
+	}
 
 	function setFieldTaken($id) {
         if(empty($id)) return;
