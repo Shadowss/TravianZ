@@ -14,7 +14,7 @@
 </ul>
 <br /><br /><?php echo TZ_YOU_CAN_UNDO_THE_REGISTRATION_AND; ?> <u><?php echo TZ_DIFFERENT_EMAIL_ADDRESS; ?></u><?php echo TZ_ML_ACTIVATION_RESENT; ?></div>				
 		<form action="activate.php" method="POST">
-		<input type="hidden" name="id" value="<?php echo $_GET['id']; ?>" />
+		<input type="hidden" name="id" value="<?php echo (int) ($_GET['id'] ?? 0); ?>" />
 		<input type="hidden" name="ft" value="a3" />
 		<table cellpadding="1" cellspacing="1">
 			<tr class="top">
