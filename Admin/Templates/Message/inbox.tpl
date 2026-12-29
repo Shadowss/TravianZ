@@ -55,11 +55,11 @@ if (count($allMessages)==0) echo "<tr><td colspan=\"4\" class=\"none\">There are
   <div></div>
   <div class="navi"><?php
 if (!isset($_GET['s']) && count($allMessages)<10) echo "&laquo;&raquo;";
-elseif (!isset($_GET['s']) && count($allMessages)>10) echo "&laquo;<a href=\"?p=msg&".(!empty($_GET['t'])?'t='.$_GET['t'].'&amp;':'')."s=10&o=".($_GET['o']??0)."\">&raquo;</a>";
+elseif (!isset($_GET['s']) && count($allMessages)>10) echo "&laquo;<a href=\"?p=msg&".(!empty($_GET['t'])?'t='.urlencode((string) $_GET['t']).'&amp;':'')."s=10&o=".(int) ($_GET['o']??0)."\">&raquo;</a>";
 elseif (isset($_GET['s']) && count($allMessages)>$_GET['s']) {
-    if (count($allMessages)>($_GET['s']+10) && $_GET['s']!=0) echo "<a href=\"?p=msg&".(!empty($_GET['t'])?'t='.$_GET['t'].'&amp;':'')."s=".($_GET['s']-10)."&o=0\">&laquo;</a><a href=\"?p=msg&".(!empty($_GET['t'])?'t='.$_GET['t'].'&amp;':'')."s=".($_GET['s']+10)."&o=0\">&raquo;</a>";
-    elseif (count($allMessages)>$_GET['s']+10) echo "&laquo;<a href=\"?p=msg&".(!empty($_GET['t'])?'t='.$_GET['t'].'&amp;':'')."s=".($_GET['s']+10)."&o=0\">&raquo;</a>";
-    else echo "<a href=\"?p=msg&".(!empty($_GET['t'])?'t='.$_GET['t'].'&amp;':'')."s=".($_GET['s']-10)."&o=0\">&laquo;</a>&raquo;";
+    if (count($allMessages)>((int) $_GET['s']+10) && $_GET['s']!=0) echo "<a href=\"?p=msg&".(!empty($_GET['t'])?'t='.urlencode((string) $_GET['t']).'&amp;':'')."s=".((int) $_GET['s']-10)."&o=0\">&laquo;</a><a href=\"?p=msg&".(!empty($_GET['t'])?'t='.urlencode((string) $_GET['t']).'&amp;':'')."s=".((int) $_GET['s']+10)."&o=0\">&raquo;</a>";
+    elseif (count($allMessages)>$_GET['s']+10) echo "&laquo;<a href=\"?p=msg&".(!empty($_GET['t'])?'t='.urlencode((string) $_GET['t']).'&amp;':'')."s=".((int) $_GET['s']+10)."&o=0\">&raquo;</a>";
+    else echo "<a href=\"?p=msg&".(!empty($_GET['t'])?'t='.urlencode((string) $_GET['t']).'&amp;':'')."s=".((int) $_GET['s']-10)."&o=0\">&laquo;</a>&raquo;";
 }
 ?></div>
 </div>
