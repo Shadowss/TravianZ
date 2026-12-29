@@ -6,7 +6,7 @@
 // # TRAVIANZ ##
 // ###########################################################
 
-$tid = $_GET['tid'];
+$tid = (int) $_GET['tid'];
 $topics = $database->ShowTopic($tid);
 
 //Check if we're viewing a valid thread
@@ -83,7 +83,7 @@ if($database->checkSurvey($arr['id'])){
 			<td colspan="2"><div style="text-align: center">Survey: <?php echo $survey['title']; ?></div>
 				<div class="clear dotted"></div>
 				<form method="post" name="post"
-					action="allianz.php?s=2&tid=<?php echo $_GET['tid']; ?>">
+					action="allianz.php?s=2&tid=<?php echo (int) ($_GET['tid'] ?? 0); ?>">
 					<table width="100%" border="0" align="left" cellPadding="0"
 						style="border-collapse: collapse">
 		<?php
@@ -105,8 +105,8 @@ if($database->checkSurvey($arr['id'])){
 					</table>
 					<div class="text">
 						<input type="hidden" name="fid2"
-							value="<?php echo $_GET['fid2']; ?>" /> <input type="hidden"
-							name="tid" value="<?php echo $_GET['tid']; ?>" />
+							value="<?php echo (int) ($_GET['fid2'] ?? 0); ?>" /> <input type="hidden"
+							name="tid" value="<?php echo (int) ($_GET['tid'] ?? 0); ?>" />
 						<p class="btn">
 							<input type="image" id="fbtn_vote" value="ok" name="s1"
 								class="dynamic_img" src="img/x.gif" alt="<?php echo TZ_VOTE; ?>" />
@@ -168,7 +168,7 @@ foreach($posts as $po){
 		</td>
 		<td class="pcontent"><div class="posted">created: '.$date.'</div>';
 	if(Alliance::canAct($checkArray)){
-		echo '<div class="admin"><a class="edit" href="allianz.php?s=2&fid='.$topic['cat'].'&tid='.$_GET['tid'].'&pod='.$po['id'].'&admin=editpost"><img src="img/x.gif" title="'.EDIT.'" alt="'.EDIT.'" /></a><a class="fdel" href="?s=2&pod='.$po['id'].'&tid='.$_GET['tid'].'&fid2='.$topic['cat'].'&admin=delpost" onClick="return confirm(\'confirm delete?\');"><img src="img/x.gif" title="'.DELETE.'" alt="'.DELETE.'" /></a></div><br />';
+		echo '<div class="admin"><a class="edit" href="allianz.php?s=2&fid='.$topic['cat'].'&tid='.(int) $_GET['tid'].'&pod='.$po['id'].'&admin=editpost"><img src="img/x.gif" title="'.EDIT.'" alt="'.EDIT.'" /></a><a class="fdel" href="?s=2&pod='.$po['id'].'&tid='.(int) $_GET['tid'].'&fid2='.$topic['cat'].'&admin=delpost" onClick="return confirm(\'confirm delete?\');"><img src="img/x.gif" title="'.DELETE.'" alt="'.DELETE.'" /></a></div><br />';
 	}
 	echo '<div class="clear dotted"></div><div class="text">'.$bbcode_post.'</div></td>
 	</tr>';

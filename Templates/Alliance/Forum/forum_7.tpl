@@ -1,7 +1,7 @@
 <?php
 //////////////// made by TTMTT ////////////////
 	
-$tid = $_GET['tid'];
+$tid = (int) $_GET['tid'];
 $topic = reset($database->ShowTopic($tid));
 $forumData = reset($database->ForumCatEdit($topic['cat']));
 
@@ -11,9 +11,9 @@ if(empty($topic) || $topic['close'] == 1 || ($forumData['forum_area'] == 3 && !$
 $title = stripslashes($topic['title']);
 
 ?>
-<form method="post" name="post" action="allianz.php?s=2&fid2=<?php echo $topic['cat']; ?>&tid=<?php echo $_GET['tid']; ?>">
+<form method="post" name="post" action="allianz.php?s=2&fid2=<?php echo $topic['cat']; ?>&tid=<?php echo (int) ($_GET['tid'] ?? 0); ?>">
 	<input type="hidden" name="s" value="2">
-	<input type="hidden" name="tid" value="<?php echo $_GET['tid']; ?>">
+	<input type="hidden" name="tid" value="<?php echo (int) ($_GET['tid'] ?? 0); ?>">
 	<input type="hidden" name="fid2" value="<?php echo $topic['cat']; ?>">
 	<input type="hidden" name="newpost" value="1">
 

@@ -6,7 +6,7 @@
 ##                       TRAVIANZ                         ##
 ############################################################
 
-$topic_id = $_GET['idt'];
+$topic_id = (int) $_GET['idt'];
 $topics = $database->ShowTopic($topic_id);
 
 //Check if we're editing a valid answer (topic)
@@ -19,9 +19,9 @@ foreach($topics as $top) {
 	$ans = preg_replace('/\[\/message\]/', '', $ans);
 }
 ?>
-<form method="post" name="post" action="allianz.php?s=2&tid=<?php echo $_GET['idt']; ?>">
+<form method="post" name="post" action="allianz.php?s=2&tid=<?php echo (int) ($_GET['idt'] ?? 0); ?>">
 	<input type="hidden" name="s" value="2">
-	<input type="hidden" name="tid" value="<?php echo $_GET['idt']; ?>">
+	<input type="hidden" name="tid" value="<?php echo (int) ($_GET['idt'] ?? 0); ?>">
 	<input type="hidden" name="editans" value="1">
 <table cellpadding="1" cellspacing="1" id="edit_post"><thead>
 	<tr>

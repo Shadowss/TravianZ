@@ -6,16 +6,16 @@
 ##                       TRAVIANZ                         ##
 ############################################################
 
-$cat_id = $_GET['fid'];
+$cat_id = (int) $_GET['fid'];
 $forumData = reset($database->ForumCatEdit($cat_id));
 
 //Check if we can create the thread or not
 if($forumData['forum_area'] == 3 && !$opt['opt5']) $alliance->redirect($_GET);
 
 ?>
-<form method="post" name="post" action="allianz.php?s=2&fid=<?php echo $_GET['fid']; ?>">
+<form method="post" name="post" action="allianz.php?s=2&fid=<?php echo (int) ($_GET['fid'] ?? 0); ?>">
 	<input type="hidden" name="newtopic" value="1">
-	<input type="hidden" name="fid" value="<?php echo $_GET['fid']; ?>">
+	<input type="hidden" name="fid" value="<?php echo (int) ($_GET['fid'] ?? 0); ?>">
 	<input type="hidden" name="ac" value="newtopic">
 
 	<input type="hidden" name="checkstr" value="c4ca4238a0b923820dcc509a6f75849b"><table cellpadding="1" cellspacing="1" id="new_topic"><thead>

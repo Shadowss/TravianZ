@@ -6,8 +6,8 @@
 // # TRAVIANZ ##
 // ###########################################################
 
-$topic_id = $_GET['tid'];
-$post_id = $_GET['pod'];
+$topic_id = (int) $_GET['tid'];
+$post_id = (int) $_GET['pod'];
 $topics = reset($database->ShowTopic($topic_id));
 $posts = $database->ShowPostEdit($post_id);
 
@@ -26,7 +26,7 @@ foreach($posts as $pos){
 <form method="post" name="post"
 	action="allianz.php?s=2&fid2=<?php echo $topics['cat']; ?>&tid=<?php echo $topics['id']; ?>">
 	<input type="hidden" name="s" value="2"> <input type="hidden"
-		name="pod" value="<?php echo $_GET['pod']; ?>"> <input type="hidden"
+		name="pod" value="<?php echo (int) ($_GET['pod'] ?? 0); ?>"> <input type="hidden"
 		type="hidden" name="editpost" value="1">
 	<table cellpadding="1" cellspacing="1" id="edit_post">
 		<thead>
