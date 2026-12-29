@@ -1269,7 +1269,8 @@ class Units {
             
             if($prisoner['t11'] > 0){
                 $p_owner = $database->getVillageField($prisoner['from'], "owner");
-                mysqli_query($database->dblink, "UPDATE ".TB_PREFIX."hero SET `dead` = '1', `health` = '0' WHERE `uid` = '".$p_owner."' AND dead = 0");
+                // Use the existing owner-scoped cleanup instead of leaving a village hero marker behind.
+                $database->KillMyHero($p_owner);
             }
         
             //Reset traps

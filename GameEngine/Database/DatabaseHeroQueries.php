@@ -94,6 +94,11 @@ trait DatabaseHeroQueries {
 	}
 
 	function modifyHero($column,$value,$heroid,$mode=null) {
+        // A missing hero row must never produce an UPDATE with an empty WHERE.
+        if ((!is_int($heroid) && !(is_string($heroid) && ctype_digit($heroid))) || (int) $heroid <= 0) {
+            return false;
+        }
+        $heroid = (int) $heroid;
 	    if (!is_array($column)) {
 	        $column = [$column];
 	        $value = [$value];
@@ -111,8 +116,17 @@ trait DatabaseHeroQueries {
             }
         }
 
+        if (!$pairs) {
+            return true;
+        }
         $q = "UPDATE `".TB_PREFIX."hero` SET ".implode(', ', $pairs)." WHERE heroid = $heroid";
-		return mysqli_query($this->dblink,$q);
+        $ok = mysqli_query($this->dblink,$q);
+        if ($ok) {
+            self::$heroCache = [];
+            self::$heroFieldCache = [];
+            self::$heroVillageCache = [];
+        }
+        return $ok;
 	}
 
 	function modifyHeroXp($column,$value,$heroid) {
@@ -146,6 +160,9 @@ trait DatabaseHeroQueries {
      * atingem eroii altora aflati acolo ca intariri.
      */
     function KillMyHero($id) {
+        if ((int) $id <= 0) {
+            return false;
+        }
         list( $id ) = $this->escape_input( (int) $id );
 
         $q = "UPDATE " . TB_PREFIX . "hero set dead = 1, intraining = 0, inrevive = 0, health = 0 where uid = " . $id . " AND dead = 0";
@@ -156,16 +173,21 @@ trait DatabaseHeroQueries {
                  JOIN " . TB_PREFIX . "vdata v ON v.wref = u.vref
                   SET u.hero = 0
                 WHERE v.owner = " . $id . " AND u.hero > 0";
-        mysqli_query( $this->dblink, $q2 );
+        $ok2 = mysqli_query( $this->dblink, $q2 );
 
         // si din intaririle trimise altora
         $q3 = "UPDATE " . TB_PREFIX . "enforcement e
                  JOIN " . TB_PREFIX . "vdata v ON v.wref = e.`from`
                   SET e.hero = 0
                 WHERE v.owner = " . $id . " AND e.hero > 0";
-        mysqli_query( $this->dblink, $q3 );
+        $ok3 = mysqli_query( $this->dblink, $q3 );
 
-        return $ok;
+        self::$heroCache = [];
+        self::$heroFieldCache = [];
+        self::$heroVillageCache = [];
+        self::clearReinforcementsCache();
+
+        return $ok && $ok2 && $ok3;
     }
 
 	/***************************
