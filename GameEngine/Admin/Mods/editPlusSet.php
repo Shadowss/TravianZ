@@ -32,7 +32,7 @@ if (!admin_config_template_available()) {
         '<strong>https://raw.githubusercontent.com/Shadowss/TravianZ/master/install/data/constant_format.tpl</strong>');
 }
 
-$myFile = "../../config.php";
+$myFile = realpath("../../config.php") ?: "../../config.php";
 
 		$text = admin_config_template_contents();
 
