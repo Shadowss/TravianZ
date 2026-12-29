@@ -1,7 +1,7 @@
 <?php
 //////////////// made by TTMTT ////////////////
 	
-$tid = $_GET['tid'];
+$tid = (int) $_GET['tid'];
 $topic = reset($database->ShowTopic($tid));
 $forumData = reset($database->ForumCatEdit($topic['cat']));
 

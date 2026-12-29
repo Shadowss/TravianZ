@@ -6,8 +6,8 @@
 // # TRAVIANZ ##
 // ###########################################################
 
-$topic_id = $_GET['tid'];
-$post_id = $_GET['pod'];
+$topic_id = (int) $_GET['tid'];
+$post_id = (int) $_GET['pod'];
 $topics = reset($database->ShowTopic($topic_id));
 $posts = $database->ShowPostEdit($post_id);
 

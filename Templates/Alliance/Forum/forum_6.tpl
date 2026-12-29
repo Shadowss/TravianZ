@@ -6,7 +6,7 @@
 // # TRAVIANZ ##
 // ###########################################################
 
-$tid = $_GET['tid'];
+$tid = (int) $_GET['tid'];
 $topics = $database->ShowTopic($tid);
 
 //Check if we're viewing a valid thread

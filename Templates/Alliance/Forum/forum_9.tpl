@@ -6,7 +6,7 @@
 ##                       TRAVIANZ                         ##
 ############################################################
 
-$topic_id = $_GET['idt'];
+$topic_id = (int) $_GET['idt'];
 $topics = $database->ShowTopic($topic_id);
 
 //Check if we're editing a valid answer (topic)

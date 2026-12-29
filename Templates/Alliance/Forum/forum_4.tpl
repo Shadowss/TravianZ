@@ -6,7 +6,7 @@
 ##                       TRAVIANZ                         ##
 ############################################################
 
-$cat_id = $_GET['fid'];
+$cat_id = (int) $_GET['fid'];
 $forumInfo = $database->ForumCatEdit($cat_id);
 
 //Check if we're viewing a valid forum

@@ -6,7 +6,7 @@
 ##                       TRAVIANZ                         ##
 ############################################################
 
-$cat_id = $_GET['fid'];
+$cat_id = (int) $_GET['fid'];
 $forumData = reset($database->ForumCatEdit($cat_id));
 
 //Check if we can create the thread or not

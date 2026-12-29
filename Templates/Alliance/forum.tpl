@@ -59,7 +59,7 @@ echo $aid > 0
 
 include("alli_menu.tpl");
 
-$ids = $_GET['s'];
+$ids = (int) $_GET['s'];
 
 
 /* =========================================================
@@ -378,7 +378,7 @@ if (
  * ========================================================= */
 elseif (isset($_GET['idt']) && !empty($_GET['idt'])) {
 
-	$topicID = $_GET['idt'];
+	$topicID = (int) $_GET['idt'];
 	$post = reset($database->ShowTopic($topicID));
 
 	$checkArray = [

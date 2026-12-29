@@ -6,7 +6,7 @@
 ##                       TRAVIANZ                         ##
 ############################################################
 
-$topicID = $_GET['idt'];
+$topicID = (int) $_GET['idt'];
 $showTopic = reset($database->ShowTopic($topicID));
 $forumData = reset($database->ForumCatEdit($showTopic['cat']));
 $title = stripslashes($showTopic['title']);
