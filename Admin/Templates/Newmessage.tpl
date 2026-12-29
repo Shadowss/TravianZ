@@ -23,29 +23,29 @@ if($id){
 $user = $database->getUserArray($id,1);
 ?>
 <style>
-.msg-wrap{font-family:system-ui;max-width:720px;margin:12px auto}
-.msg-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);overflow:hidden}
-.msg-head{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.msg-wrap{font-family:inherit;max-width:720px;margin:12px auto}
+.msg-card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:none;overflow:hidden}
+.msg-head{background:var(--sub);color:var(--ink);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
 .msg-head h4{margin:0;font-size:15px;font-weight:600}
-.msg-head a{color:#93c5fd;text-decoration:none}
-.msg-head a:hover{color:#fff}
+.msg-head a{color:var(--accent);text-decoration:none}
+.msg-head a:hover{color:var(--ink)}
 .msg-body{padding:18px}
 .msg-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;margin-bottom:12px}
-.msg-label{font-size:12px;color:#64748b;text-transform:uppercase;font-weight:600}
-.msg-input,.msg-text{width:100%;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:system-ui;box-sizing:border-box;transition:.15s}
-.msg-input:focus,.msg-text:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.msg-label{font-size:14px;color:var(--soft);text-transform:none;font-weight:600}
+.msg-input,.msg-text{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;box-sizing:border-box;transition:.15s}
+.msg-input:focus,.msg-text:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
 .msg-text{min-height:220px;resize:vertical;line-height:1.5}
-.msg-meta{display:flex;gap:16px;font-size:12px;color:#64748b;margin:-4px 0 14px 132px}
-.msg-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #f1f5f9}
-.btn-primary{background:#2563eb;color:#fff;border:0;padding:9px 18px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px}
-.btn-primary:hover{background:#1d4ed8}
-.btn-ghost{background:#f1f5f9;color:#334155;border:0;padding:9px 14px;border-radius:8px;text-decoration:none;font-size:14px}
-.alert-ok{background:#ecfdf5;color:#065f46;padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:13px;border:1px solid #a7f3d0}
+.msg-meta{display:flex;gap:16px;font-size:14px;color:var(--soft);margin:-4px 0 14px 132px}
+.msg-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.btn-primary{background:var(--accent);color:#fff;border:0;padding:9px 18px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px}
+.btn-primary:hover{background:var(--accent)}
+.btn-ghost{background:var(--sub);color:var(--ink);border:0;padding:9px 14px;border-radius:8px;text-decoration:none;font-size:14px}
+.alert-ok{background:var(--sub);color:var(--accent);padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:14px;border:1px solid var(--accent)}
 @media(max-width:600px){.msg-row{grid-template-columns:1fr}.msg-meta{margin-left:0}}
 </style>
 
 <div class="msg-wrap">
-  <?php if(isset($_GET['msg'])){ echo '<div class="alert-ok">✓ Message sent successfully</div>'; } ?>
+  <?php if(isset($_GET['msg'])){ echo '<div class="alert-ok"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> Message sent successfully</div>'; } ?>
   
   <div class="msg-card">
     <div class="msg-head">
@@ -60,7 +60,7 @@ $user = $database->getUserArray($id,1);
         
         <div class="msg-row">
           <div class="msg-label"><?php echo ADM_RECIPIENT; ?></div>
-          <div><strong style="color:#0f172a"><?php echo htmlspecialchars($user['username']); ?></strong> (UID <?php echo $id; ?>)</div>
+          <div><strong style="color:var(--ink)"><?php echo htmlspecialchars($user['username']); ?></strong> (UID <?php echo $id; ?>)</div>
         </div>
         
         <div class="msg-row">
@@ -88,6 +88,6 @@ $user = $database->getUserArray($id,1);
 </div>
 
 <?php } else { ?>
-<div style="font-family:system-ui;padding:30px;text-align:center;color:#64748b"><?php echo ADM_PLAYER_NOT_FOUND; ?><a href="javascript:history.go(-1)" style="color:#2563eb"><?php echo ADM_GO_BACK; ?></a>
+<div style="font-family:inherit;padding:30px;text-align:center;color:var(--soft)"><?php echo ADM_PLAYER_NOT_FOUND; ?><a href="javascript:history.go(-1)" style="color:var(--accent)"><?php echo ADM_GO_BACK; ?></a>
 </div>
 <?php } ?>

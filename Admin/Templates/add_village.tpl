@@ -24,36 +24,35 @@
   max-width:none;
   border-collapse:separate;
   border-spacing:0;
-  background:#fff;
-  border:1px solid #e5e7eb;
+  background:var(--card);
+  border:1px solid var(--line);
   border-radius:10px;
   overflow:hidden;
-  box-shadow:0 2px 8px rgba(0,0,0,.04);
-  font-family:system-ui;
+  box-shadow:none;
+  font-family:inherit;
   margin-bottom:12px;
 }
 .punish-box th{
-  background:linear-gradient(135deg,#66CCFF,#66CCCC) !important;
-  color:#fff;
+  background:var(--sub) !important;
+  color:var(--ink);
   padding:8px 12px;
   font-weight:600;
   text-align:center;
   font-size:14px
 }
-.punish-box td{padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:13px}
+.punish-box td{padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
 .punish-box tr:last-child td{border-bottom:0}
 .punish-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.fm{padding:4px 8px;font-size:13px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;width:100%}
-.fm:disabled{background:#f1f5f9;color:#94a3b8}
+.fm{padding:4px 8px;font-size:14px;border:1px solid var(--line);border-radius:6px;background:var(--card);width:100%}
+.fm:disabled{background:var(--sub);color:var(--soft)}
 .btn-add{
-  padding:4px 14px;font-size:12px;font-weight:600;color:#fff;
-  background:linear-gradient(180deg,#3b82f6,#2563eb);
+  padding:4px 14px;font-size:14px;font-weight:600;color:#fff;
+  background:var(--accent);
   border:0;border-radius:6px;cursor:pointer;
-  box-shadow:0 1px 2px rgba(0,0,0,.1);text-transform:uppercase
-}
+  box-shadow:none;text-transform:none}
 .btn-add:hover{filter:brightness(1.05)}
 .btn-add:disabled{opacity:.6;cursor:not-allowed}
-.addv-label{color:#64748b;font-size:12px;text-align:center;display:block;margin-bottom:2px}
+.addv-label{color:var(--soft);font-size:14px;text-align:center;display:block;margin-bottom:2px}
 </style>
 
 <form method="post" action="admin.php" style="margin:0">

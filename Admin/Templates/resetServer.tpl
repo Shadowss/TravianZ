@@ -19,25 +19,25 @@
 #################################################################################
 ?>
 <style>
-.reset-wrap{max-width:720px;margin:20px auto;font-family:Tahoma,Verdana,Arial,sans-serif;padding:0 10px;box-sizing:border-box}
-.reset-card{background:#fff;border:1px solid #bbb;border-radius:8px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
-.reset-head{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px}
+.reset-wrap{max-width:720px;margin:20px auto;font-family:inherit;padding:0 10px;box-sizing:border-box}
+.reset-card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:none}
+.reset-head{background:var(--sub);color:var(--ink);padding:12px 16px;display:flex;align-items:center;gap:8px}
 .reset-head h2{margin:0;font-size:16px;font-weight:bold}
-.reset-body{padding:24px 20px 10px;text-align:center;color:#333;font-size:13px;line-height:1.6}
-.reset-warning{background:#fff5f5;border:1px solid #e74c3c;border-left:4px solid #c0392b;padding:14px;margin:0 auto 16px;max-width:520px;border-radius:4px;color:#a93226;text-align:left}
-.reset-warning strong{display:block;margin-bottom:4px;font-size:13px}
-.reset-option{padding:0 20px 18px;text-align:left;background:#fff} /* DOAR ASTA E NOU */
-.reset-option label{font-size:12px;color:#333;cursor:pointer}
+.reset-body{padding:24px 20px 10px;text-align:center;color:var(--ink);font-size:14px;line-height:1.6}
+.reset-warning{background:var(--sub);border:1px solid var(--danger);border-left:4px solid var(--danger);padding:14px;margin:0 auto 16px;max-width:520px;border-radius:4px;color:var(--danger);text-align:left}
+.reset-warning strong{display:block;margin-bottom:4px;font-size:14px}
+.reset-option{padding:0 20px 18px;text-align:left;background:var(--card)} /* DOAR ASTA E NOU */
+.reset-option label{font-size:14px;color:var(--ink);cursor:pointer}
 .reset-option input{margin-right:6px;vertical-align:-1px}
-.reset-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f8f9fa;border-top:1px solid #ddd;gap:10px}
-.btn{padding:7px 16px;border-radius:4px;font-size:12px;font-weight:bold;cursor:pointer;border:1px solid transparent;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all 0.15s}
-.btn-back{background:#ecf0f1;color:#2c3e50;border-color:#bdc3c7}
-.btn-back:hover{background:#d5dbdb}
-.btn-reset{background:#c0392b;color:#fff;border-color:#a93226}
-.btn-reset:hover{background:#a93226}
+.reset-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--sub);border-top:1px solid var(--line);gap:10px}
+.btn{padding:7px 16px;border-radius:4px;font-size:14px;font-weight:bold;cursor:pointer;border:1px solid transparent;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all 0.15s}
+.btn-back{background:var(--sub);color:var(--ink);border-color:var(--line)}
+.btn-back:hover{background:var(--sub)}
+.btn-reset{background:var(--danger);color:#fff;border-color:var(--accent)}
+.btn-reset:hover{background:var(--danger)}
 .btn:disabled{opacity:0.6;cursor:not-allowed}
 .reset-loader{display:none;padding:30px 20px;text-align:center}
-.reset-loader .spinner{width:28px;height:28px;border:3px solid #f3f3f3;border-top:3px solid #c0392b;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px}
+.reset-loader .spinner{width:28px;height:28px;border:3px solid var(--line);border-top:3px solid var(--danger);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px}
 @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 @media (max-width:600px){
   .reset-foot{flex-direction:column-reverse}
@@ -49,7 +49,7 @@
 <div class="reset-wrap">
   <div class="reset-card">
     <div class="reset-head">
-      <h2><?php echo ADM_SERVER_RESETTING; ?></h2>
+      <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#warning"/></svg> <?php echo ADM_SERVER_RESETTING; ?></h2>
     </div>
     
     <div class="reset-body" id="txtreset">

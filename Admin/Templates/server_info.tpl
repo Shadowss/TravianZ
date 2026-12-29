@@ -53,23 +53,23 @@ $uv = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."units");
 $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
 ?>
 <style>
-.sinfo-wrap{max-width:1100px;margin:20px auto;font-family:Verdana;color:#222}
+.sinfo-wrap{max-width:1100px;margin:20px auto;font-family:inherit;color:var(--ink)}
 .sinfo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.scard{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.05);color:#222}
-.scard h3{margin:0 0 8px;font-size:13px;color:#111;border-bottom:1px solid #eee;padding-bottom:6px}
-.scard .row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px dotted #f0f0f0;color:#444}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;box-shadow:none;color:var(--ink)}
+.scard h3{margin:0 0 8px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:6px}
+.scard .row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;border-bottom:1px dotted var(--line);color:var(--ink)}
 .scard .row:last-child{border:0}
-.scard .val{font-weight:bold;color:#000}
-.tribe-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:4px 0}
+.scard .val{font-weight:bold;color:var(--ink)}
+.tribe-bar{height:8px;background:var(--sub);border-radius:4px;overflow:hidden;margin:4px 0}
 .tribe-bar span{display:block;height:100%}
-.romans{background:#c0392b}.teutons{background:#2980b9}.gauls{background:#27ae60}.huns{background:#8e44ad}.egyptians{background:#d4a017}.spartans{background:#b03a2e}.vikings{background:#16a085}
-.troops-wrap{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;color:#222}
+.romans{background:var(--danger)}.teutons{background:var(--accent)}.gauls{background:var(--accent)}.huns{background:var(--accent)}.egyptians{background:var(--warn)}.spartans{background:var(--danger)}.vikings{background:var(--accent)}
+.troops-wrap{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--ink)}
 .troops-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.tribe-box{border:1px solid #eee;border-radius:6px;padding:8px;background:#fff}
-.tribe-box h4{margin:0 0 6px;font-size:12px;text-align:center;color:#111}
-.unit{display:flex;align-items:center;justify-content:space-between;padding:3px 0;font-size:11px;border-bottom:1px dotted #f5f5f5;color:#444}
+.tribe-box{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card)}
+.tribe-box h4{margin:0 0 6px;font-size:14px;text-align:center;color:var(--ink)}
+.unit{display:flex;align-items:center;justify-content:space-between;padding:3px 0;font-size:13px;border-bottom:1px dotted var(--line);color:var(--ink)}
 .unit img{width:16px;height:16px;margin-right:4px}
-.unit .cnt{font-weight:bold;color:#000}
+.unit .cnt{font-weight:bold;color:var(--ink)}
 .unit svg{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
 @media(max-width:900px){.sinfo-grid{grid-template-columns:1fr}.troops-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -78,17 +78,17 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
 
 <div class="sinfo-grid">
   <div class="scard">
-    <h3><?php echo ADM_WORLD_INFO; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#globe-hemisphere-west"/></svg> <?php echo ADM_WORLD_INFO; ?></h3>
     <div class="row"><span><?php echo ADM_REGISTERED_PLAYERS; ?></span><span class="val"><?php echo number_format($users); ?></span></div>
     <div class="row"><span><?php echo ADM_ACTIVE_PLAYERS; ?></span><span class="val"><?php echo $active; ?></span></div>
-    <div class="row"><span><?php echo ADM_PLAYERS_ONLINE; ?></span><span class="val" style="color:#27ae60"><?php echo $online; ?></span></div>
-    <div class="row"><span><?php echo ADM_PLAYERS_BANNED; ?></span><span class="val" style="color:#c0392b"><?php echo $banned; ?></span></div>
+    <div class="row"><span><?php echo ADM_PLAYERS_ONLINE; ?></span><span class="val" style="color:var(--accent)"><?php echo $online; ?></span></div>
+    <div class="row"><span><?php echo ADM_PLAYERS_BANNED; ?></span><span class="val" style="color:var(--danger)"><?php echo $banned; ?></span></div>
     <div class="row"><span><?php echo ADM_VILLAGES_SETTLED; ?></span><span class="val"><?php echo number_format($villages); ?></span></div>
     <div class="row"><span><?php echo ADM_TOTAL_POPULATION; ?></span><span class="val"><?php echo number_format($pop); ?></span></div>
   </div>
 
   <div class="scard">
-    <h3><?php echo ADM_PLAYER_DISTRIBUTION; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo ADM_PLAYER_DISTRIBUTION; ?></h3>
     <?php $names=[1=>TRIBE1,2=>TRIBE2,3=>TRIBE3,6=>TRIBE6,7=>TRIBE7,8=>TRIBE8,9=>TRIBE9]; $colors=[1=>'romans',2=>'teutons',3=>'gauls',6=>'huns',7=>'egyptians',8=>'spartans',9=>'vikings'];
     foreach($names as $id=>$name){
         $pct = $users ? round($tribes[$id]/$users*100,1) : 0;
@@ -98,7 +98,7 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
   </div>
 
   <div class="scard">
-    <h3><?php echo ADM_SERVER_ECONOMY; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#coins"/></svg> <?php echo ADM_SERVER_ECONOMY; ?></h3>
     <div class="row"><span><img src="../<?php echo GP_LOCATE; ?>img/a/gold.gif"><?php echo ADM_TOTAL_GOLD; ?></span><span class="val"><?php echo number_format($gold); ?></span></div>
     <div class="row"><span><?php echo ADM_AVG_GOLD; ?></span><span class="val"><?php echo $users ? number_format($gold/$users,0) : 0; ?></span></div>
     <div class="row"><span><?php echo ADM_SERVER_STARTED; ?></span><span class="val"><?php echo defined('START_DATE') ? date('d.m.Y', strtotime(START_DATE)) : '-'; ?></span></div>
@@ -107,7 +107,7 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
 </div>
 
 <div class="troops-wrap">
-  <h3 style="margin:0 0 10px;font-size:14px"><?php echo ADM_TROOPS_ON_SERVER; ?></h3>
+  <h3 style="margin:0 0 10px;font-size:14px"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo ADM_TROOPS_ON_SERVER; ?></h3>
   <div class="troops-grid">
     <?php
     $tribesUnits = [
@@ -134,7 +134,7 @@ $ue = q1("SELECT ".implode(',',$cells)." FROM ".TB_PREFIX."enforcement");
         echo "</div>";
     }
 	$heroTotal = (int)($uv['hero'] ?? 0) + (int)($ue['hero'] ?? 0);
-	echo "<div class='tribe-box'><h4>Heroes</h4><div class='unit'><span><svg viewBox='0 0 24 24' fill='#f1c40f' xmlns='http://www.w3.org/2000/svg'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg> Hero</span><span class='cnt'>".formatNum($heroTotal)."</span></div></div>";
+	echo "<div class='tribe-box'><h4>Heroes</h4><div class='unit'><span><svg class='i' aria-hidden='true'><use href='../img/admin/icons.svg#star'/></svg> Hero</span><span class='cnt'>".formatNum($heroTotal)."</span></div></div>";
     ?>
   </div>
 </div>

@@ -74,28 +74,28 @@ if(isset($id)){
 
 	if($village && $user){
 		include("search2.tpl"); 
-        $svgEdit = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>';
-        $svgRefresh = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>';
-        $svgDel = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m-1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6h10z"/></svg>';
+        $svgEdit = '<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#pencil-simple"/></svg>';
+        $svgRefresh = '<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#arrows-clockwise"/></svg>';
+        $svgDel = '<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg>';
 ?>
 <link href="../<?php echo GP_LOCATE; ?>lang/en/compact.css?f4b7i" rel="stylesheet" type="text/css">
 <style>
 /* COMPACT V2 - centrat */
-.village-page{font-family:system-ui;max-width:1000px;margin:0 auto;padding:0 6px}
+.village-page{font-family:inherit;max-width:1000px;margin:0 auto;padding:0 6px}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 @media(max-width:900px){.vgrid{grid-template-columns:1fr}}
-.vcard{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04);margin-bottom:8px}
-.vhead{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:7px 10px;font-weight:600;font-size:13px;display:flex;justify-content:space-between;align-items:center}
-.vhead a{color:#93c5fd;display:inline-flex}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:none;margin-bottom:8px}
+.vhead{background:var(--sub);color:var(--ink);padding:7px 10px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.vhead a{color:var(--accent);display:inline-flex}
 .vtable{width:100%;border-collapse:collapse}
-.vtable td{padding:5px 8px;border-bottom:1px solid #f1f5f9;font-size:12.5px;color:#334155;vertical-align:middle}
+.vtable td{padding:5px 8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);vertical-align:middle}
 .vtable tr:last-child td{border-bottom:0}
-.vtable tr:hover td{background:#f8fafc}
-.vtable td.label{width:30%;color:#64748b;font-weight:500;background:#fcfcfd}
-.input-mini{padding:4px 6px;border:1px solid #d1d5db;border-radius:5px;font-size:12.5px}
-.btn-icon{background:none;border:0;padding:3px;cursor:pointer;color:#64748b;border-radius:4px;display:inline-flex}
-.btn-icon:hover{color:#2563eb;background:#eff6ff}
-.btn-icon.danger:hover{color:#dc2626;background:#fef2f2}
+.vtable tr:hover td{background:var(--sub)}
+.vtable td.label{width:30%;color:var(--soft);font-weight:500;background:var(--card)}
+.input-mini{padding:4px 6px;border:1px solid var(--line);border-radius:5px;font-size:14px}
+.btn-icon{background:none;border:0;padding:3px;cursor:pointer;color:var(--soft);border-radius:4px;display:inline-flex}
+.btn-icon:hover{color:var(--accent);background:var(--sub)}
+.btn-icon.danger:hover{color:var(--danger);background:var(--sub)}
 .res-row{display:flex;align-items:center;gap:6px}
 .res-row img.r1,.res-row img.r2,.res-row img.r3,.res-row img.r4{width:14px;height:14px;background:url(../img/x.gif)}
 .badge-field img{width:13px;height:13px;vertical-align:middle}
@@ -103,8 +103,8 @@ if(isset($id)){
 /* HĂRȚI CENTRATE PERFECT */
 .vmap-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 @media(max-width:900px){.vmap-wrap{grid-template-columns:1fr}}
-.map-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:8px;box-shadow:0 1px 4px rgba(0,0,0,.04);text-align:center}
-.map-card h3{margin:0 0 6px;font-size:12.5px;color:#0f172a;font-weight:600}
+.map-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:none;text-align:center}
+.map-card h3{margin:0 0 6px;font-size:14px;color:var(--ink);font-weight:600}
 .map-card #village_map{float:none!important;margin:0 auto!important;position:relative;left:0!important;right:0!important;display:block}
 .map-card .village1,.map-card .village2{min-height:auto!important}
 .map-card #content{padding:0!important;margin:0!important}
@@ -116,7 +116,7 @@ if(isset($id)){
 <div class="vcard">
   <div class="vhead"><?php echo ADM_VILLAGE_INFORMATION; ?></div>
   <table class="vtable">
-    <tr><td class="label"><?php echo ADM_OWNER; ?></td><td><a href="admin.php?p=player&uid=<?php echo $village['owner']; ?>" style="color:#2563eb;font-weight:600"><?php echo htmlspecialchars($user['username']); ?></a></td>
+    <tr><td class="label"><?php echo ADM_OWNER; ?></td><td><a href="admin.php?p=player&uid=<?php echo $village['owner']; ?>" style="color:var(--accent);font-weight:600"><?php echo htmlspecialchars($user['username']); ?></a></td>
       <td style="text-align:right">
         <form action="../GameEngine/Admin/Mods/editVillageOwner.php" method="POST" style="display:flex;gap:4px;align-items:center;justify-content:flex-end">
           <?php echo csrf_field(); ?>
@@ -141,7 +141,7 @@ if(isset($id)){
           </form>
         </td></tr>
         <tr><td class="label"><?php echo ADM_POPULATION; ?></td><td colspan="2"><?php echo $village['pop'];?> <a href="admin.php?action=recountPop&did=<?php echo (int)($_GET['did'] ?? 0); ?>" class="btn-icon" style="margin-left:4px"><?php echo $svgRefresh; ?></a></td></tr>
-        <tr><td class="label"><?php echo ADM_COORDS; ?></td><td colspan="2"><a href="<?php echo HOMEPAGE ?>/karte.php?d=<?php echo $village['wref']; ?>&c=<?php echo $generator->getMapCheck($village['wref']); ?>" target="_blank" style="color:#16a34a;font-weight:600">(<?php echo $coor['x']."|".$coor['y']; ?>)</a></td></tr>
+        <tr><td class="label"><?php echo ADM_COORDS; ?></td><td colspan="2"><a href="<?php echo HOMEPAGE ?>/karte.php?d=<?php echo $village['wref']; ?>&c=<?php echo $generator->getMapCheck($village['wref']); ?>" target="_blank" style="color:var(--accent);font-weight:600">(<?php echo $coor['x']."|".$coor['y']; ?>)</a></td></tr>
         <tr><td class="label"><?php echo ADM_ID; ?></td><td colspan="2"><?php echo $village['wref'];?></td></tr>
         <tr><td class="label"><?php echo ADM_FIELD; ?></td><td colspan="2" class="badge-field"><?php for ($i = 0; $i <= 3; $i++){ $a = $i + 1; echo $typ[$i].'x <img src="../img/admin/r/'.$a.'.gif">'.($i!=3?' | ':''); } ?></td></tr>
       </table>
@@ -158,8 +158,7 @@ if(isset($id)){
     <tr><td style="text-align:left"><img src="../img/admin/r/4.gif"><?php echo ADM_CROP; ?></td><td><?php echo floor($village['crop']); ?></td><td><?php echo $village['maxcrop'];?></td><td><?php echo $production['crop'];?></td></tr>
   </table>
 </div>
-  </div>
-  <div>
+<div class="vgrid">
     <div class="vcard">
       <div class="vhead"><?php echo ADM_EXPANSION; ?></div>
       <table class="vtable" style="text-align:center">
@@ -175,7 +174,6 @@ if(isset($id)){
         <?php if(!empty($newResult)){ foreach($newResult as $row){ echo '<tr><td><a href="?action=delOas&oid='.$row['wref'].'&did='.$_GET['did'].'" onclick="return del(\'oas\','.$row['wref'].')" class="btn-icon danger">'.$svgDel.'</a></td><td>'.$row['name'].'</td><td><a href="../karte.php?d='.$row['wref'].'&c='.$generator->getMapCheck($row['wref']).'" target="_blank" style="color:#2563eb">('.$row['x'].'|'.$row['y'].')</a></td><td>'.round($row['loyalty']).'%</td><td>'.$row['type'].'</td></tr>'; } } else { echo '<tr><td colspan="5" style="color:#94a3b8;padding:10px">'.ADM_TAB_NO_OASES.'</td></tr>'; } ?>
       </table>
     </div>
-  </div>
 </div>
 
 <div class="vcard"><div class="vhead"><?php echo ADM_TROOPS; ?></div><div style="padding:4px"><?php include('troops.tpl'); ?></div></div>
@@ -193,7 +191,7 @@ if(isset($id)){
       </div>
     </a>
   </div>
-  </br>
+  
   <div class="map-card">
     <h3><?= ADM_VILLAGE_CENTER ?> - <?php echo htmlspecialchars($village['name']); ?></h3>
     <?php $WWLevel = $fdata['f99t']; $wallLevel = $fdata['f40t']; if($wallLevel == 0) $wallType = "d2_0"; else { switch($user['tribe']){ case 1: case 5: default: $wallType = "d2_11"; break; case 2: $wallType = "d2_12"; break; case 3: $wallType = "d2_1"; break; case 6: $wallType = "d2_16"; break; case 7: $wallType = "d2_17"; break; case 8: $wallType = "d2_18"; break; case 9: $wallType = "d2_19"; break; } } /* 6-9: bg16-bg19.jpg */ ?>
@@ -226,7 +224,7 @@ if(isset($id)){
   </table>
 </div>
 
-<div style="text-align:center;margin:12px 0"><a href="admin.php?p=villagelog&did=<?php echo (int)($_GET['did'] ?? 0); ?>" style="color:#2563eb;font-weight:500;font-size:13px"><?php echo ADM_VILLAGE_BUILD_LOG; ?></a></div>
+<div style="text-align:center;margin:12px 0"><a href="admin.php?p=villagelog&did=<?php echo (int)($_GET['did'] ?? 0); ?>" style="color:var(--accent);font-weight:500;font-size:14px"><?php echo ADM_VILLAGE_BUILD_LOG; ?></a></div>
 
 </div>
 <?php } else { include("404.tpl"); } } ?>

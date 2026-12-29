@@ -8,24 +8,24 @@
   <meta http-equiv="content-type" content="text/html; charset=UTF-8">
   <meta http-equiv="imagetoolbar" content="no">
   <style>
-    .dbg-wrap{max-width:100%;margin:12px;font-family:Tahoma,Verdana,Arial,sans-serif;color:#222}
+    .dbg-wrap{max-width:100%;margin:12px;font-family:inherit;color:var(--ink)}
     .dbg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-    .dbg-head h2{margin:0;font-size:16px;color:#ffffff}
-    .dbg-state{font-weight:700;padding:3px 10px;border-radius:14px;color:#fff;font-size:11px}
-    .dbg-on{background:#16a34a}.dbg-off{background:#dc2626}
-    .dbg-card{background:#fff;border:1px solid #bbb;border-radius:6px;padding:12px;margin-bottom:12px}
-    .dbg-card h3{margin:0 0 10px;font-size:13px;color:#0f172a;border-bottom:1px solid #eee;padding-bottom:6px}
-    .dbg-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:8px;font-size:12px}
+    .dbg-head h2{margin:0;font-size:16px;color:var(--ink)}
+    .dbg-state{font-weight:700;padding:3px 10px;border-radius:14px;color:var(--ink);font-size:13px}
+    .dbg-on{background:var(--accent-soft);color:var(--accent);}.dbg-off{background:var(--danger-soft);color:var(--danger);}
+    .dbg-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:12px}
+    .dbg-card h3{margin:0 0 10px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:6px}
+    .dbg-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:8px;font-size:14px}
     .dbg-row label{display:flex;align-items:center;gap:5px;cursor:pointer}
-    .dbg-row input[type=number]{width:70px;padding:3px 5px;border:1px solid #bbb;border-radius:4px}
-    .dbg-btn{padding:6px 14px;font-size:12px;border:1px solid #bbb;border-radius:6px;background:#f5f5f5;cursor:pointer;text-decoration:none;color:#222;display:inline-block}
-    .dbg-btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
-    .dbg-btn.green{background:#16a34a;color:#fff;border-color:#16a34a}
-    .dbg-btn.red{background:#dc2626;color:#fff;border-color:#dc2626}
+    .dbg-row input[type=number]{width:70px;padding:3px 5px;border:1px solid var(--line);border-radius:4px}
+    .dbg-btn{padding:6px 14px;font-size:14px;border:1px solid var(--line);border-radius:6px;background:var(--sub);cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+    .dbg-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .dbg-btn.green{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .dbg-btn.red{background:var(--danger);color:#fff;border-color:var(--accent)}
     .dbg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .dbg-log{background:#0f172a;color:#d1fae5;font-family:Consolas,Monaco,monospace;font-size:11px;line-height:15px;
+    .dbg-log{background:var(--card);color:var(--accent);font-family:Consolas,Monaco,monospace;font-size:13px;line-height:15px;
              padding:10px;border-radius:6px;max-height:480px;overflow:auto;white-space:pre-wrap;word-break:break-word}
-    .dbg-note{font-size:11px;color:#64748b;margin-top:6px}
+    .dbg-note{font-size:13px;color:var(--soft);margin-top:6px}
   </style>
 </head>
 <?php
@@ -75,7 +75,7 @@ $autoOff = (int)($cfg['auto_off_hours'] ?? 0);
 <div class="dbg-wrap">
 
   <div class="dbg-head">
-    <h2><?php echo ADM_DEBUG_ERROR_LOG; ?></h2>
+    <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#bug"/></svg> <?php echo ADM_DEBUG_ERROR_LOG; ?></h2>
     <span class="dbg-state <?php echo $isOn ? 'dbg-on' : 'dbg-off'; ?>">
       <?php echo $isOn ? 'CAPTURE ON' : 'CAPTURE OFF'; ?>
     </span>
@@ -124,12 +124,12 @@ $autoOff = (int)($cfg['auto_off_hours'] ?? 0);
   <div class="dbg-card">
     <h3>Last <?php echo $maxLines; ?> lines</h3>
     <div class="dbg-actions">
-      <a class="dbg-btn" href="../GameEngine/Admin/Mods/debugLog.php?do=download"><?php echo ADM_DOWNLOAD_FULL_LOG; ?></a>
+      <a class="dbg-btn" href="../GameEngine/Admin/Mods/debugLog.php?do=download"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#download-simple"/></svg> <?php echo ADM_DOWNLOAD_FULL_LOG; ?></a>
       <form action="../GameEngine/Admin/Mods/debugLog.php" method="POST" style="display:inline"
             onsubmit="return confirm('Clear the debug log file?');">
         <?php echo csrf_field(); ?>
         <input type="hidden" name="do" value="clear">
-        <button type="submit" class="dbg-btn red"><?php echo ADM_CLEAR_LOG; ?></button>
+        <button type="submit" class="dbg-btn red"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg> <?php echo ADM_CLEAR_LOG; ?></button>
       </form>
       <a class="dbg-btn" href="?p=debug_log"><?php echo ADM_REFRESH; ?></a>
     </div>

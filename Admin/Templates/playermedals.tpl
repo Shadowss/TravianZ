@@ -1,17 +1,17 @@
 <style>
-.medals-wrap{font-family:system-ui;margin-top:12px}
-.medals-head{width:100%;background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:8px 12px;font-weight:600;text-align:center;font-size:13px;border-radius:10px 10px 0 0;box-sizing:border-box}
-.medals-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.medals-table tr.head td{background:#f8fafc;color:#64748b;font-size:11px;text-transform:uppercase;padding:6px 8px;font-weight:600;border-bottom:1px solid #e5e7eb;text-align:center}
-.medals-table td{padding:6px 8px;border-bottom:1px solid #f1f5f9;font-size:12px;color:#334155;text-align:center;vertical-align:middle}
+.medals-wrap{font-family:inherit;margin-top:12px}
+.medals-head{width:100%;background:var(--sub);color:var(--ink);padding:8px 12px;font-weight:600;text-align:center;font-size:14px;border-radius:10px 10px 0 0;box-sizing:border-box}
+.medals-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;overflow:hidden;box-shadow:none}
+.medals-table tr.head td{background:var(--sub);color:var(--soft);font-size:13px;text-transform:none;padding:6px 8px;font-weight:600;border-bottom:1px solid var(--line);text-align:center}
+.medals-table td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);text-align:center;vertical-align:middle}
 .medals-table tr:last-child td{border-bottom:0}
-.medals-table tr:hover td{background:#f8fafc}
+.medals-table tr:hover td{background:var(--sub)}
 .medals-table img.medal{width:28px;height:40px;object-fit:contain}
 .medals-del{background:none;border:0;padding:0;cursor:pointer;display:inline-flex;opacity:.7;transition:.15s}
 .medals-del:hover{opacity:1}
-.medals-del svg{width:14px;height:14px;stroke:#dc2626;stroke-width:2;fill:none;stroke-linecap:round}
-.no-medals{padding:20px;text-align:center;color:#94a3b8;font-style:italic}
-.avg-row td{background:#f8fafc !important;font-weight:600;color:#0f172a}
+.medals-del svg{width:14px;height:14px;stroke:var(--danger);stroke-width:2;fill:none;stroke-linecap:round}
+.no-medals{padding:20px;text-align:center;color:var(--soft);font-style:italic}
+.avg-row td{background:var(--sub) !important;font-weight:600;color:var(--ink)}
 </style>
 
 <div class="medals-wrap">
@@ -60,7 +60,7 @@
               <input type="hidden" name="uid" value="'.(int)($_GET['uid'] ?? 0).'">
               <input type="hidden" name="medalid" value="'.$medal['id'].'">
               <button type="submit" class="medals-del" title="Delete medal">
-                <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6h10z"/></svg>
+                <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg>
               </button>
             </form>
           </td>
@@ -76,7 +76,7 @@
             <input type="hidden" name="uid" value="'.(int)($_GET['uid'] ?? 0).'">
             <input type="hidden" name="userid" value="'.$id.'">
             <button type="submit" class="medals-del" title="Delete all medals">
-              <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6h10z"/></svg>
+              <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg>
             </button>
           </form>
         </td></tr>';

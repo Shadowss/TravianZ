@@ -114,37 +114,37 @@ elseif(isset($_GET['do_get']) && isset($_POST['x'])){
 
 <style>
 /* === MAP TILE MODERN OVERRIDE === */
-.tile-wrapper{max-width:760px !important;margin:12px 0 !important;font-family:system-ui,-apple-system,Segoe UI,Roboto !important}
-.tile-form{background:#fff !important;border:1px solid #e5e7eb !important;border-radius:12px !important;padding:16px !important;margin-bottom:14px !important;box-shadow:0 1px 3px rgba(0,0,0,.05) !important}
+.tile-wrapper{max-width:760px !important;margin:12px 0 !important;font-family:inherit !important}
+.tile-form{background:var(--card) !important;border:1px solid var(--line) !important;border-radius:12px !important;padding:16px !important;margin-bottom:14px !important;box-shadow:none !important}
 .coord-wrap{display:flex !important;align-items:center !important;gap:14px !important}
 .coord-item{display:flex !important;align-items:center !important;gap:6px !important}
-.coord-item b{color:#0f172a !important;font-weight:700 !important;font-size:15px !important}
-.coord-item input.text{width:90px !important;height:38px !important;padding:0 10px !important;border:1px solid #d1d5db !important;border-radius:8px !important;text-align:center !important;background:#fff !important;color:#111 !important}
-.btn-go{height:38px !important;padding:0 18px !important;background:#0f172a !important;color:#fff !important;border:0 !important;border-radius:8px !important;font-weight:600 !important;cursor:pointer !important}
+.coord-item b{color:var(--ink) !important;font-weight:700 !important;font-size:15px !important}
+.coord-item input.text{width:90px !important;height:38px !important;padding:0 10px !important;border:1px solid var(--line) !important;border-radius:8px !important;text-align:center !important;background:var(--card) !important;color:var(--ink) !important}
+.btn-go{height:38px !important;padding:0 18px !important;background:var(--accent) !important;color:#fff !important;border:0 !important;border-radius:8px !important;font-weight:600 !important;cursor:pointer !important}
 
 /* card info */
-.tile-card{background:#fff !important;border:1px solid #e5e7eb !important;border-radius:12px !important;padding:16px !important;margin-bottom:14px !important;display:grid !important;grid-template-columns:110px 1fr !important;gap:16px !important;align-items:start !important}
+.tile-card{background:var(--card) !important;border:1px solid var(--line) !important;border-radius:12px !important;padding:16px !important;margin-bottom:14px !important;display:grid !important;grid-template-columns:110px 1fr !important;gap:16px !important;align-items:start !important}
 .tile-preview .map{transform:scale(0.85) !important;transform-origin:top left !important}
 .tile-info{display:flex !important;flex-direction:column !important;gap:6px !important}
-.info-row{display:grid !important;grid-template-columns:70px 1fr !important;padding:4px 0 !important;border-bottom:1px dashed #f1f5f9 !important}
+.info-row{display:grid !important;grid-template-columns:70px 1fr !important;padding:4px 0 !important;border-bottom:1px dashed var(--line) !important}
 .info-row:last-child{border:0 !important}
-.info-row span{color:#64748b !important;font-size:13px !important}
-.info-row b{color:#0f172a !important;font-weight:600 !important}
-.info-row b a{color:#16a34a !important;text-decoration:none !important;font-weight:600 !important}
+.info-row span{color:var(--soft) !important;font-size:14px !important}
+.info-row b{color:var(--ink) !important;font-weight:600 !important}
+.info-row b a{color:var(--accent) !important;text-decoration:none !important;font-weight:600 !important}
 
 /* edit form */
-.tile-edit{background:#fff !important;border:1px solid #e5e7eb !important;border-radius:12px !important;padding:16px !important}
-.tile-edit b{display:block !important;margin-bottom:8px !important;color:#0f172a !important;font-size:15px !important}
+.tile-edit{background:var(--card) !important;border:1px solid var(--line) !important;border-radius:12px !important;padding:16px !important}
+.tile-edit b{display:block !important;margin-bottom:8px !important;color:var(--ink) !important;font-size:15px !important}
 .tile-edit form{display:flex !important;gap:10px !important;align-items:center !important;flex-wrap:wrap !important}
 .tile-select{
   flex:1 !important;min-width:220px !important;height:40px !important;
-  padding:0 12px !important;border:1px solid #d1d5db !important;border-radius:8px !important;
-  background:#fff !important;color:#111 !important;font-size:14px !important;
+  padding:0 12px !important;border:1px solid var(--line) !important;border-radius:8px !important;
+  background:var(--card) !important;color:var(--ink) !important;font-size:14px !important;
   appearance:none !important;-webkit-appearance:none !important;
 }
 .btn-save{
   height:40px !important;padding:0 20px !important;
-  background:#0f172a !important;color:#fff !important;
+  background:var(--accent) !important;color:#fff !important;
   border:0 !important;border-radius:8px !important;font-weight:600 !important;
   cursor:pointer !important;white-space:nowrap !important
 }
@@ -152,8 +152,8 @@ elseif(isset($_GET['do_get']) && isset($_POST['x'])){
 
 /* mesaje */
 .msg-box{padding:10px 12px !important;border-radius:8px !important;margin:10px 0 !important;font-weight:600 !important}
-.msg-ok{background:#f0fdf4 !important;color:#166534 !important;border:1px solid #bbf7d0 !important}
-.msg-err{background:#fef2f2 !important;color:#991b1b !important;border:1px solid #fecaca !important}
+.msg-ok{background:var(--sub) !important;color:var(--accent) !important;border:1px solid var(--accent) !important}
+.msg-err{background:var(--sub) !important;color:var(--danger) !important;border:1px solid var(--danger) !important}
 </style>
 
 <div class="tile-wrapper">

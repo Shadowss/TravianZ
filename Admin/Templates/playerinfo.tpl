@@ -23,32 +23,32 @@
 
 <table id="profile" cellpadding="1" cellspacing="1" >
 <style>
-#profile{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.05);font-family:system-ui}
-#profile thead tr:first-child th{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:6px 10px;font-size:14px;font-weight:600;text-align:left}
-#profile thead tr:first-child th a{color:#93c5fd;text-decoration:none}
+#profile{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none;font-family:inherit}
+#profile thead tr:first-child th{background:var(--sub);color:var(--ink);padding:6px 10px;font-size:14px;font-weight:600;text-align:left}
+#profile thead tr:first-child th a{color:var(--accent);text-decoration:none}
 #profile thead tr:first-child th a:hover{text-decoration:underline}
-#profile thead tr:nth-child(2) td{background:#f8fafc;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:4px 8px;border-bottom:1px solid #e5e7eb;font-weight:600}
-#profile tbody td.empty{height:2px;background:#fff;border:0}
-#profile td.details{width:32%;vertical-align:top;padding:0;background:#fff}
+#profile thead tr:nth-child(2) td{background:var(--sub);color:var(--soft);font-size:13px;text-transform:none;letter-spacing:normal;padding:4px 8px;border-bottom:1px solid var(--line);font-weight:600}
+#profile tbody td.empty{height:2px;background:var(--card);border:0}
+#profile td.details{width:32%;vertical-align:top;padding:0;background:var(--card)}
 #profile td.details table{width:100%;border-collapse:collapse}
-#profile td.details th{width:38%;text-align:left;padding:3px 8px;font-size:12px;color:#64748b;font-weight:500;border-bottom:1px solid #f1f5f9;background:#fcfcfd;line-height:1.2}
-#profile td.details td{padding:3px 8px;font-size:12px;color:#0f172a;border-bottom:1px solid #f1f5f9;line-height:1.2}
-#profile td.details tr:hover td,#profile td.details tr:hover th{background:#f8fafc}
+#profile td.details th{width:38%;text-align:left;padding:3px 8px;font-size:14px;color:var(--soft);font-weight:500;border-bottom:1px solid var(--line);background:var(--card);line-height:1.2}
+#profile td.details td{padding:3px 8px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--line);line-height:1.2}
+#profile td.details tr:hover td,#profile td.details tr:hover th{background:var(--sub)}
 #profile td.details tr:last-child th,#profile td.details tr:last-child td{border-bottom:0}
-#profile td.desc1{vertical-align:top;padding:0;background:#fff;border-left:1px solid #e5e7eb;width:68%}
-.desc-block{padding:6px 8px;border-bottom:1px solid #f1f5f9}
+#profile td.desc1{vertical-align:top;padding:0;background:var(--card);border-left:1px solid var(--line);width:68%}
+.desc-block{padding:6px 8px;border-bottom:1px solid var(--line)}
 .desc-block:last-child{border-bottom:0}
-.desc-title{font-size:11px;text-transform:uppercase;color:#64748b;font-weight:600;margin-bottom:4px;letter-spacing:.4px}
-.desc1div,.desc2div{min-height:0;max-height:160px;overflow:auto;font-size:12px;line-height:1.3;color:#334155;text-align:center}
-#profile a{color:#2563eb;text-decoration:none}
+.desc-title{font-size:13px;text-transform:none;color:var(--soft);font-weight:600;margin-bottom:4px;letter-spacing:normal}
+.desc1div,.desc2div{min-height:0;max-height:160px;overflow:auto;font-size:14px;line-height:1.3;color:var(--ink);text-align:center}
+#profile a{color:var(--accent);text-decoration:none}
 #profile a:hover{text-decoration:underline}
-#profile .rn3{color:#dc2626!important}
-.badge-tribe{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10.5px;font-weight:600;background:#e2e8f0;color:#334155}
+#profile .rn3{color:var(--danger)!important}
+.badge-tribe{display:inline-block;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:600;background:var(--sub);color:var(--ink)}
 </style>
 
     <thead>
         <tr>
-            <th colspan="2"><?php echo ADM_PLAYER_2; ?><a href="admin.php?p=player&uid=<?php echo $user['id'];?>"><?php echo htmlspecialchars($user['username']);?></a></th>
+            <th colspan="2"><?php echo ADM_PLAYER_2; ?> <a href="admin.php?p=player&uid=<?php echo $user['id'];?>"><?php echo htmlspecialchars($user['username']);?></a></th>
         </tr>
         <tr>
             <td><?php echo ADM_DETAILS; ?></td>
@@ -99,10 +99,7 @@
                         <th><?php echo ADM_POPULATION; ?></th>
                         <td><?php echo number_format($totalpop,0,',','.'); ?> 
 						<a href="?action=recountPopUsr&uid=<?php echo $user['id'];?>" title="<?php echo ADM_RECOUNT_POPULATION; ?>" style="margin-left:6px;vertical-align:middle;display:inline-flex">
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-						<path d="M21 12a9 9 0 1 1-3-6.7"/>
-						<path d="M21 3v6h-6"/>
-					</svg>
+						<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#arrows-clockwise"/></svg>
 					</a>
 					</td>
                     </tr>
@@ -156,9 +153,9 @@
 						if($ipResult && mysqli_num_rows($ipResult) > 0){
 						$ipRow = mysqli_fetch_assoc($ipResult);
 						$lastIp = htmlspecialchars($ipRow['ip']);
-					echo '<a href="https://ipinfo.io/'.$lastIp.'" target="_blank" style="font-family:monospace;color:#2563eb;font-weight:600;">'.$lastIp.'</a>';
+					echo '<a href="https://ipinfo.io/'.$lastIp.'" target="_blank" style="font-family:monospace;color:var(--accent);font-weight:600;">'.$lastIp.'</a>';
 						} else {
-					echo '<span style="color:#dc2626">Not Available</span>';
+					echo '<span style="color:var(--danger)">Not Available</span>';
 						}
 						?>
 					</td>

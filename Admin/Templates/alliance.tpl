@@ -81,57 +81,57 @@ if($_GET['aid']) {
         while($rr = mysqli_fetch_assoc($rankRes)){ if((int)$rr['id'] == $aid) break; $allianceRank++; }
 ?>
 <style>
-.ali-wrap{max-width:1200px;margin:0 auto;font-family:Verdana,Arial;}
-.ali-head{background:linear-gradient(#fff,#f2f2f2);border:1px solid #c9c9c9;border-radius:5px;padding:14px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
-.ali-head h1{margin:0;font-size:22px;color:#222;}
-.ali-head h1 span.tag{background:#71D000;color:#fff;padding:2px 8px;border-radius:3px;font-size:14px;margin-right:8px;}
-.ali-head .stats{display:flex;gap:16px;font-size:12px;color:#555;}
-.ali-head .stats b{color:#000;font-size:13px;}
+.ali-wrap{max-width:1200px;margin:0 auto;font-family:inherit;}
+.ali-head{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:14px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.ali-head h1{margin:0;font-size:22px;color:var(--ink);}
+.ali-head h1 span.tag{background:var(--accent);color:#fff;padding:2px 8px;border-radius:3px;font-size:14px;margin-right:8px;}
+.ali-head .stats{display:flex;gap:16px;font-size:14px;color:var(--ink);}
+.ali-head .stats b{color:var(--ink);font-size:14px;}
 
 .grid-2{display:grid;grid-template-columns:380px 1fr;gap:12px;}
 @media(max-width:950px){.grid-2{grid-template-columns:1fr;}}
 
-.card{background:#fff;border:1px solid #d5d5d5;border-radius:4px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:12px;}
-.card h3{margin:0;padding:8px 12px;background:#f7f7f7;border-bottom:1px solid #e0e0e0;font-size:13px;text-transform:uppercase;color:#444;letter-spacing:.4px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:none;margin-bottom:12px;}
+.card h3{margin:0;padding:8px 12px;background:var(--sub);border-bottom:1px solid var(--line);font-size:14px;text-transform:none;color:var(--ink);letter-spacing:normal;}
 .card .body{padding:12px;}
 
 /* --- FIX 2: fundal alb, text negru lizibil --- */
-.info-list{width:100%;font-size:12px;border-collapse:collapse;}
-.info-list th{width:130px;text-align:left;color:#333;font-weight:600;padding:8px;background:#f8fafc;border-bottom:1px solid #eee;vertical-align:top;}
-.info-list td{padding:8px;color:#000;background:#ffffff;border-bottom:1px solid #f5f5f5;}
-.info-list td a{color:#0066cc;text-decoration:none;}
+.info-list{width:100%;font-size:14px;border-collapse:collapse;}
+.info-list th{width:130px;text-align:left;color:var(--ink);font-weight:600;padding:8px;background:var(--sub);border-bottom:1px solid var(--line);vertical-align:top;}
+.info-list td{padding:8px;color:var(--ink);background:var(--card);border-bottom:1px solid var(--line);}
+.info-list td a{color:var(--accent);text-decoration:none;}
 .info-list td a:hover{text-decoration:underline;}
 
 .positions{display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;padding-right:4px;}
-.pos-item{border:1px solid #eee;border-radius:3px;padding:6px 8px;background:#fafafa;}
-.pos-item .name{font-weight:bold;color:#222;}
-.pos-item .rank{font-size:11px;color:#71D000;margin-left:4px;}
-.pos-item .perms{font-size:11px;color:#666;margin-top:3px;}
+.pos-item{border:1px solid var(--line);border-radius:3px;padding:6px 8px;background:var(--sub);}
+.pos-item .name{font-weight:bold;color:var(--ink);}
+.pos-item .rank{font-size:13px;color:var(--accent);margin-left:4px;}
+.pos-item .perms{font-size:13px;color:var(--soft);margin-top:3px;}
 
-.desc-box{background:#fcfcfc;border:1px solid #eee;border-radius:3px;padding:10px;min-height:120px;font-size:12px;line-height:1.5;white-space:pre-wrap;}
+.desc-box{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:10px;min-height:120px;font-size:14px;line-height:1.5;white-space:pre-wrap;}
 
-.members-table,.mini-table{width:100%;border-collapse:collapse;font-size:12px;}
-.members-table th,.mini-table th{background:#f0f0f0;padding:7px;border:1px solid #ddd;text-align:left;font-weight:bold;color:#333;}
+.members-table,.mini-table{width:100%;border-collapse:collapse;font-size:14px;}
+.members-table th,.mini-table th{background:var(--sub);padding:7px;border:1px solid var(--line);text-align:left;font-weight:bold;color:var(--ink);}
 /* Culoarea era mostenita din tema intunecata a panoului - gri deschis pe
    fundalul alb al cardului, practic ilizibil. O fixam explicit. */
-.members-table td,.mini-table td{padding:6px;border:1px solid #eee;color:#2b2b2b;}
-.mini-table td a{color:#1f6fb2;}
-.mini-table tr:hover td{background:#f7f9fc;}
-.members-table tr:hover{background:#f9fff0;}
-.members-table td.ra{width:30px;text-align:center;color:#888;}
+.members-table td,.mini-table td{padding:6px;border:1px solid var(--line);color:var(--ink);}
+.mini-table td a{color:var(--accent);}
+.mini-table tr:hover td{background:var(--sub);}
+.members-table tr:hover{background:var(--sub);}
+.members-table td.ra{width:30px;text-align:center;color:var(--soft);}
 .members-table td.on{width:24px;text-align:center;}
 
 .badge-cap{padding:2px 6px;border-radius:3px;font-weight:bold;color:#fff;}
-.badge-cap.ok{background:#2a7;}.badge-cap.full{background:#c00;}
+.badge-cap.ok{background:var(--accent);}.badge-cap.full{background:var(--danger);}
 
 .btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
-.btn{padding:6px 12px;border-radius:3px;font-size:12px;text-decoration:none;border:1px solid #bbb;background:#f5f5f5;color:#333;}
-.btn:hover{background:#fff;}
-.btn.edit{border-color:#71D000;background:#eaffd5;color:#2a5a00;}
-.btn.del{border-color:#c00;background:#ffe5e5;color:#900;}
+.btn{padding:6px 12px;border-radius:3px;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--sub);color:var(--ink);}
+.btn:hover{background:var(--card);}
+.btn.edit{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);}
+.btn.del{border-color:var(--danger);background:var(--sub);color:var(--danger);}
 
-.diplo-type{font-size:11px;padding:2px 5px;border-radius:2px;color:#fff;}
-.diplo-1{background:#2a7;}.diplo-2{background:#06a;}.diplo-3{background:#c00;}
+.diplo-type{font-size:13px;padding:2px 5px;border-radius:2px;color:var(--ink);}
+.diplo-1{background:var(--accent);}.diplo-2{background:var(--accent);}.diplo-3{background:var(--danger);}
 </style>
 
 <div class="ali-wrap">
@@ -139,15 +139,15 @@ if($_GET['aid']) {
     <div class="ali-head">
         <h1><span class="tag"><?php echo htmlspecialchars($alidata['tag']); ?></span> <?php echo htmlspecialchars($alidata['name']); ?></h1>
         <div class="stats">
-            <div><?php echo ADM_FOUNDER; ?><b><a href="?p=player&uid=<?php echo $alidata['leader']; ?>"><?php echo htmlspecialchars($founder); ?></a></b></div>
-            <div><?php echo ADM_MEMBERS; ?><b><?php echo count($aliusers); ?>/<?php echo $maxMembers; ?></b></div>
-            <div><?php echo ADM_POINTS; ?><b><?php echo number_format($totalpop); ?></b></div>
+            <div><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#crown"/></svg> <?php echo ADM_FOUNDER; ?><b><a href="?p=player&uid=<?php echo $alidata['leader']; ?>"><?php echo htmlspecialchars($founder); ?></a></b></div>
+            <div><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo ADM_MEMBERS; ?><b><?php echo count($aliusers); ?>/<?php echo $maxMembers; ?></b></div>
+            <div><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trophy"/></svg> <?php echo ADM_POINTS; ?><b><?php echo number_format($totalpop); ?></b></div>
         </div>
     </div>
 
 <!-- ALLIANCE DETAILS -->
 <div class="card">
-    <h3><?php echo ADM_ALLIANCE_DETAILS; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#clipboard-text"/></svg> <?php echo ADM_ALLIANCE_DETAILS; ?></h3>
     <div class="body">
         <table class="info-list">
             <tr><th><?php echo ADM_TAG; ?></th><td><?php echo htmlspecialchars($alidata['tag']); ?></td></tr>
@@ -161,7 +161,7 @@ if($_GET['aid']) {
         </table>
 
         <div style="margin-top:12px;">
-            <b style="font-size:12px;"><?php echo ADM_ALLIANCE_POSITIONS; ?></b>
+            <b style="font-size:14px;"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg> <?php echo ADM_ALLIANCE_POSITIONS; ?></b>
             <div class="positions">
             <?php
             $sql = "SELECT * FROM ".TB_PREFIX."ali_permission WHERE alliance = $aid";
@@ -180,8 +180,8 @@ if($_GET['aid']) {
         </div>
 
         <div class="btn-row">
-            <a class="btn edit" href="?p=editAli&aid=<?php echo $alidata['id'];?>"><?php echo ADM_EDIT_ALLIANCE; ?></a>
-            <a class="btn del" href="?p=delAli&aid=<?php echo $alidata['id'];?>" onclick="return confirm('Delete alliance?')"><?php echo ADM_DELETE_2; ?></a>
+            <a class="btn edit" href="?p=editAli&aid=<?php echo $alidata['id'];?>"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#pencil-simple"/></svg> <?php echo ADM_EDIT_ALLIANCE; ?></a>
+            <a class="btn del" href="?p=delAli&aid=<?php echo $alidata['id'];?>" onclick="return confirm('Delete alliance?')"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg> <?php echo ADM_DELETE_2; ?></a>
         </div>
     </div>
 </div>
@@ -215,7 +215,7 @@ if($_GET['aid']) {
             <?php endforeach; ?>
             </tbody>
         </table>
-        <div class="btn-row"><a class="btn edit" href="?p=editAli&amp;aid=<?php echo $aid; ?>"><?php echo ADM_EDIT_ALLIANCE; ?></a></div>
+        <div class="btn-row"><a class="btn edit" href="?p=editAli&amp;aid=<?php echo $aid; ?>"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#pencil-simple"/></svg> <?php echo ADM_EDIT_ALLIANCE; ?></a></div>
         <?php else: ?>
             <p>Alliance bonuses are disabled or their database table is unavailable.</p>
         <?php endif; ?>
@@ -224,19 +224,19 @@ if($_GET['aid']) {
 
 <!-- ALLIANCE DESCRIPTION - ACUM SUB DETAILS -->
 <div class="card">
-    <h3><?php echo ADM_ALLIANCE_DESCRIPTION; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#book-open"/></svg> <?php echo ADM_ALLIANCE_DESCRIPTION; ?></h3>
     <div class="body"><div class="desc-box" style="min-height:120px;"><?php echo nl2br(htmlspecialchars($alidata['desc'])); ?></div></div>
 </div>
 
 <!-- ALLIANCE NOTICE - ACUM SUB DESCRIPTION -->
 <div class="card">
-    <h3><?php echo ADM_ALLIANCE_NOTICE; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#megaphone"/></svg> <?php echo ADM_ALLIANCE_NOTICE; ?></h3>
     <div class="body"><div class="desc-box"><?php echo nl2br(htmlspecialchars($alidata['notice'])); ?></div></div>
 </div>
 
     <!-- MEMBERS -->
     <div class="card">
-        <h3>👥 Members (<?php echo count($aliusers); ?>)</h3>
+        <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> Members (<?php echo count($aliusers); ?>)</h3>
         <div class="body" style="padding:0;">
             <table class="members-table">
                 <thead><tr><th>#</th><th><?php echo ADM_PLAYER_2; ?></th><th><?php echo ADM_POPULATION; ?></th><th><?php echo ADM_VILLAGES; ?></th><th></th></tr></thead>
@@ -269,7 +269,7 @@ if($_GET['aid']) {
 
 <!-- NEWS - FULL WIDTH -->
 <div class="card">
-    <h3><?php echo ADM_ALLIANCE_NEWS; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#newspaper"/></svg> <?php echo ADM_ALLIANCE_NEWS; ?></h3>
     <div class="body" style="padding:0;max-height:300px;overflow:auto;">
         <table class="mini-table">
             <thead><tr><th><?php echo ADM_EVENT; ?></th><th style="width:130px;"><?php echo ADM_TIME; ?></th></tr></thead>
@@ -308,7 +308,7 @@ if($_GET['aid']) {
 
 <!-- DIPLOMACY - FULL WIDTH -->
 <div class="card">
-    <h3><?php echo ADM_DIPLOMACY; ?></h3>
+    <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#handshake"/></svg> <?php echo ADM_DIPLOMACY; ?></h3>
     <div class="body" style="padding:0;">
         <table class="mini-table">
             <thead><tr><th><?php echo ADMIN_ALLIANCE; ?></th><th><?php echo ADM_TYPE; ?></th><th style="width:60px;"><?php echo ADM_STATUS; ?></th></tr></thead>

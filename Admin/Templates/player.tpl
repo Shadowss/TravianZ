@@ -46,17 +46,17 @@ if(isset($id))
 ?>
 <style>
 /* PLAYER.TPL - GLOBAL 2026 COMPACT */
-.player-page{font-family:system-ui}
+.player-page{font-family:inherit}
 .player-page > br,.player-page br{display:none}
 #profile, .hero-wrap, #member, .ban-history{margin-bottom:10px !important}
-table.ban-history{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04);margin-top:10px;font-family:system-ui}
-table.ban-history thead tr:first-child th{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:6px 10px;font-weight:600;text-align:left;font-size:13px}
-table.ban-history thead tr:nth-child(2) td{background:#f8fafc;color:#64748b;font-size:11px;text-transform:uppercase;padding:4px 8px;border-bottom:1px solid #e5e7eb;font-weight:600}
-table.ban-history tbody td{padding:3px 8px;border-bottom:1px solid #f1f5f9;font-size:12px;color:#334155;line-height:1.2}
+table.ban-history{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:none;margin-top:10px;font-family:inherit}
+table.ban-history thead tr:first-child th{background:var(--sub);color:var(--ink);padding:6px 10px;font-weight:600;text-align:left;font-size:14px}
+table.ban-history thead tr:nth-child(2) td{background:var(--sub);color:var(--soft);font-size:13px;text-transform:none;padding:4px 8px;border-bottom:1px solid var(--line);font-weight:600}
+table.ban-history tbody td{padding:3px 8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);line-height:1.2}
 table.ban-history tbody tr:last-child td{border-bottom:0}
-table.ban-history tbody tr:hover td{background:#f8fafc}
+table.ban-history tbody tr:hover td{background:var(--sub)}
 table.ban-history td.hab{width:18%}
-table.ban-history td.on{color:#0f172a}
+table.ban-history td.on{color:var(--ink)}
 .player-bottom{display:block;margin-top:10px;overflow:hidden}
 .player-bottom > div:first-child{float:left;width:49%}
 .player-bottom > div:last-child{float:right;width:49%}

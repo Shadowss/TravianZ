@@ -31,23 +31,23 @@ if(isset($id)){
 	include("search2.tpl");
 ?>
 <style>
-.ab-wrap{max-width:650px;margin:12px auto;font-family:system-ui}
-.ab-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.ab-head{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:10px 14px;font-weight:600;font-size:14px}
+.ab-wrap{max-width:650px;margin:12px auto;font-family:inherit}
+.ab-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.ab-head{background:var(--sub);color:var(--ink);padding:10px 14px;font-weight:600;font-size:14px}
 .ab-grid{display:grid;grid-template-columns:1fr}
-.ab-row{display:grid;grid-template-columns:48px 1.2fr 90px 90px;align-items:center;padding:8px 12px;border-bottom:1px solid #f1f5f9;gap:10px}
-.ab-row.header{background:#f8fafc;font-size:11px;color:#64748b;text-transform:uppercase;font-weight:600;border-bottom:1px solid #e5e7eb}
+.ab-row{display:grid;grid-template-columns:48px 1.2fr 90px 90px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);gap:10px}
+.ab-row.header{background:var(--sub);font-size:13px;color:var(--soft);text-transform:none;font-weight:600;border-bottom:1px solid var(--line)}
 .ab-row:last-child{border-bottom:0}
-.ab-row:hover:not(.header){background:#fcfdff}
+.ab-row:hover:not(.header){background:var(--card)}
 .ab-row img{width:20px;height:20px;margin:0 auto}
-.ab-name{font-size:13px;color:#334155}
-.ab-input input{width:70px;padding:5px 6px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;text-align:center;font-family:monospace}
-.ab-input input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.1)}
-.ab-foot{display:flex;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-top:1px solid #e5e7eb}
-.btn{padding:7px 14px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:0;display:inline-flex;gap:6px;align-items:center}
-.btn-back{background:#fff;color:#475569;border:1px solid #d1d5db}
-.btn-save{background:#16a34a;color:#fff}
-.btn-save:hover{background:#15803d}
+.ab-name{font-size:14px;color:var(--ink)}
+.ab-input input{width:70px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;font-size:14px;text-align:center;font-family:monospace}
+.ab-input input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.ab-foot{display:flex;justify-content:space-between;padding:10px 12px;background:var(--sub);border-top:1px solid var(--line)}
+.btn{padding:7px 14px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;border:0;display:inline-flex;gap:6px;align-items:center}
+.btn-back{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-save{background:var(--accent);color:#fff}
+.btn-save:hover{background:var(--accent)}
 .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
 </style>
 
@@ -76,9 +76,9 @@ if(isset($id)){
   
   <div class="ab-foot">
     <button type="button" class="btn btn-back" onclick="location.href='admin.php?p=village&did=<?=(int)($_GET['did'] ?? 0)?>'">
-      <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><?php echo ADM_BACK_3; ?></button>
+      <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#arrow-left"/></svg><?php echo ADM_BACK_3; ?></button>
     <button type="submit" name="save" class="btn btn-save">
-      <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg><?php echo ADM_SAVE_3; ?></button>
+      <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#floppy-disk"/></svg><?php echo ADM_SAVE_3; ?></button>
   </div>
 </div>
 

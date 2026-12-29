@@ -38,28 +38,28 @@ $accessColors = [
 ];
 ?>
 <style>
-.online-wrap{max-width:1100px;margin:20px auto;font-family:Verdana}
+.online-wrap{max-width:1100px;margin:20px auto;font-family:inherit}
 .online-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .online-head h1{margin:0;font-size:18px}
-.online-head .count{background:#27ae60;color:#fff;padding:4px 8px;border-radius:12px;font-size:12px;font-weight:bold}
+.online-head .count{background:var(--sub);color:var(--ink);padding:4px 8px;border-radius:12px;font-size:14px;font-weight:bold}
 .online-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-.user-online{background:#fff;border:1px solid #ddd;border-left:4px solid #ccc;border-radius:6px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:.15s}
-.user-online:hover{transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.user-online{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:10px;box-shadow:none;transition:.15s}
+.user-online:hover{transform:translateY(-2px);box-shadow:none}
 .uo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.uo-name{font-weight:bold;font-size:13px}
-.uo-name a{color:#222;text-decoration:none}
+.uo-name{font-weight:bold;font-size:14px}
+.uo-name a{color:var(--ink);text-decoration:none}
 .uo-name a:hover{text-decoration:underline}
-.uo-access{font-size:10px;margin-left:4px}
-.uo-time{font-size:11px;color:#666}
-.uo-stats{display:flex;gap:12px;margin-top:6px;font-size:11px;color:#555;flex-wrap:wrap}
+.uo-access{font-size:13px;margin-left:4px}
+.uo-time{font-size:13px;color:var(--soft)}
+.uo-stats{display:flex;gap:12px;margin-top:6px;font-size:13px;color:var(--ink);flex-wrap:wrap}
 .uo-stat{display:flex;align-items:center;gap:3px}
-.uo-gold{margin-left:auto;font-weight:bold;color:#b8860b}
-.empty-box{background:#fff;border:1px dashed #ccc;border-radius:6px;padding:40px;text-align:center;color:#999}
+.uo-gold{margin-left:auto;font-weight:bold;color:var(--warn)}
+.empty-box{background:var(--card);border:1px dashed var(--line);border-radius:6px;padding:40px;text-align:center;color:var(--soft)}
 </style>
 
 <div class="online-wrap">
   <div class="online-head">
-    <h1><?php echo ADM_ONLINE_USERS_H; ?></h1>
+    <h1><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#circle"/></svg> <?php echo ADM_ONLINE_USERS_H; ?></h1>
     <div class="count"><?= sprintf(ADM_LOOKUP_NOW_COUNT,$count) ?></div>
   </div>
 
@@ -89,9 +89,9 @@ $accessColors = [
       </div>
       <div class="uo-time"><?= ADM_LOOKUP_LAST_ACTION ?>: <?= $mins<1 ? ADM_LOOKUP_JUST_NOW : sprintf(ADM_LOOKUP_MIN_AGO,$mins) ?> — <?php echo date("H:i:s",$u['timestamp']);?></div>
       <div class="uo-stats">
-        <span class="uo-stat">👥 <?php echo number_format($totalpop);?></span>
-        <span class="uo-stat">🏘 <?php echo count($varray);?></span>
-        <span class="uo-stat" style="color:<?php echo $color;?> !important">⚔ <?php echo $tribeName[$tribe];?></span>
+        <span class="uo-stat"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo number_format($totalpop);?></span>
+        <span class="uo-stat"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#house-line"/></svg> <?php echo count($varray);?></span>
+        <span class="uo-stat" style="color:<?php echo $color;?> !important"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo $tribeName[$tribe];?></span>
         <span class="uo-gold"><img src="../img/admin/gold.gif" style="vertical-align:-2px"> <?php echo $u['gold'];?></span>
       </div>
     </div>

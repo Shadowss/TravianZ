@@ -91,34 +91,34 @@ $total = $database->query("SELECT COUNT(*) c FROM ".TB_PREFIX."mdata WHERE $wher
 $msgs = $database->query("SELECT * FROM ".TB_PREFIX."mdata WHERE $where ORDER BY time DESC LIMIT $offset,$limit")->fetch_all(MYSQLI_ASSOC);
 ?>
 <style>
-.msg-wrap{max-width:1100px;margin:20px auto;font-family:Verdana}
+.msg-wrap{max-width:1100px;margin:20px auto;font-family:inherit}
 .msg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
 .msg-head h1{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
 .msg-head svg{width:22px;height:22px}
 .filters{display:flex;gap:6px}
-.filters a{padding:6px 10px;border:1px solid #ddd;background:#f7f7f7;border-radius:4px;font-size:12px;text-decoration:none;color:#333}
-.filters a.active{background:#333;color:#fff;border-color:#333}
-.search-box input{padding:6px 8px;border:1px solid #ccc;border-radius:4px;font-size:12px;width:200px}
+.filters a{padding:6px 10px;border:1px solid var(--line);background:var(--sub);border-radius:4px;font-size:14px;text-decoration:none;color:var(--ink)}
+.filters a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-box input{padding:6px 8px;border:1px solid var(--line);border-radius:4px;font-size:14px;width:200px}
 .msg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
-.msg-card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px;font-size:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:.15s;border-left:4px solid #ccc}
-.msg-card:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.1)}
-.msg-card.system{border-left-color:#9b59b6}
-.msg-card.player{border-left-color:#3498db}
+.msg-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:14px;box-shadow:none;transition:.15s;border-left:4px solid var(--line)}
+.msg-card:hover{transform:translateY(-1px);box-shadow:none}
+.msg-card.system{border-left-color:var(--accent)}
+.msg-card.player{border-left-color:var(--accent)}
 .msg-top{display:flex;justify-content:space-between;margin-bottom:6px}
-.msg-from{font-weight:bold;color:#222}
-.msg-time{color:#888;font-size:11px}
-.msg-topic{color:#333;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msg-preview{color:#666;font-size:11px;max-height:32px;overflow:hidden}
-.msg-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#999}
+.msg-from{font-weight:bold;color:var(--ink)}
+.msg-time{color:var(--soft);font-size:13px}
+.msg-topic{color:var(--ink);margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-preview{color:var(--soft);font-size:13px;max-height:32px;overflow:hidden}
+.msg-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--soft)}
 .pagination{margin-top:14px;text-align:center}
-.pagination a{padding:5px 9px;margin:0 2px;border:1px solid #ddd;text-decoration:none;color:#333;font-size:12px;border-radius:3px}
-.pagination a.active{background:#333;color:#fff}
+.pagination a{padding:5px 9px;margin:0 2px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;border-radius:3px}
+.pagination a.active{background:var(--accent);color:#fff}
 </style>
 
 <div class="msg-wrap">
   <div class="msg-head">
     <h1>
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7l-3 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="#3498db"/></svg>
+      <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#envelope"/></svg>
       <?= ADMIN_PLAYERS_MESSAGE ?> (<?php echo number_format($total);?>)
     </h1>
     <div class="filters">

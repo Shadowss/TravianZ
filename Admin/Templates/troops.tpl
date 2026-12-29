@@ -25,17 +25,17 @@ $hero = $database->getHero($village['owner']);
 $heroCount = $hero ? 1 : 0;
 ?>
 <style>
-.troops-modern{font-family:system-ui}
-.troops-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;padding:4px 2px;background:#fff}
-.troop-item{text-align:center;padding:4px 2px;border:1px solid #f1f5f9;border-radius:6px;background:#fcfdff}
-.troop-item:hover{background:#f8fafc}
+.troops-modern{font-family:inherit}
+.troops-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;padding:4px 2px;background:var(--card)}
+.troop-item{text-align:center;padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.troop-item:hover{background:var(--sub)}
 .troop-item img, .troop-item svg{width:18px;height:18px;margin:0 auto 2px;display:block}
-.troop-num{font-size:11.5px;font-weight:600;line-height:1}
-.troop-num.zero{color:#cbd5e1}
-.troop-num.has{color:#0f172a}
-.troop-hero{background:#fffbeb!important;border-color:#fde68a!important}
-.troops-foot{display:flex;justify-content:space-between;padding:8px 2px 2px;background:transparent;font-size:12px} /* FIX: scos background și border */
-.troops-foot a{color:#2563eb;text-decoration:none;font-weight:500;display:flex;gap:4px;align-items:center}
+.troop-num{font-size:13px;font-weight:600;line-height:1}
+.troop-num.zero{color:var(--ink)}
+.troop-num.has{color:var(--ink)}
+.troop-hero{background:var(--sub)!important;border-color:var(--warn)!important}
+.troops-foot{display:flex;justify-content:space-between;padding:8px 2px 2px;background:transparent;font-size:14px} /* FIX: scos background și border */
+.troops-foot a{color:var(--accent);text-decoration:none;font-weight:500;display:flex;gap:4px;align-items:center}
 .troops-foot a:hover{text-decoration:underline}
 </style>
 
@@ -53,7 +53,7 @@ $heroCount = $hero ? 1 : 0;
   <?php if($_SESSION['access']==ADMIN){ ?>
   <div class="troops-foot">
     <a href="admin.php?p=addTroops&did=<?=(int)($_GET['did'] ?? 0)?>"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><?php echo ADMIN_EDIT_TROOPS; ?></a>
-    <?php if(isset($_GET['d'])) echo '<span style="color:#dc2626;font-weight:600">Troops edited</span>'; ?>
+    <?php if(isset($_GET['d'])) echo '<span style="color:var(--danger);font-weight:600">Troops edited</span>'; ?>
   </div>
   <?php } ?>
 </div>

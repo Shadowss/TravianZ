@@ -24,22 +24,22 @@ if($id){
   $coor = $database->getCoor($village['wref']);
   include("search2.tpl"); ?>
 <style>
-.res-wrap{font-family:system-ui;max-width:600px;margin:12px auto}
-.res-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-.res-head{background:linear-gradient(135deg,#66CCFF,#66CCCC);color:#fff;padding:12px 16px;font-weight:600;font-size:14px}
+.res-wrap{font-family:inherit;max-width:600px;margin:12px auto}
+.res-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.res-head{background:var(--sub);color:var(--ink);padding:12px 16px;font-weight:600;font-size:14px}
 .res-table{width:100%;border-collapse:collapse}
-.res-table thead td{background:#f8fafc;color:#64748b;font-size:11px;text-transform:uppercase;font-weight:600;padding:8px 12px;border-bottom:1px solid #e5e7eb}
-.res-table tbody td{padding:10px 12px;border-bottom:1px solid #f1f5f9;font-size:13px}
+.res-table thead td{background:var(--sub);color:var(--soft);font-size:13px;text-transform:none;font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line)}
+.res-table tbody td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
 .res-table tbody tr:last-child td{border-bottom:0}
-.res-name{display:flex;align-items:center;gap:8px;font-weight:500;color:#334155}
+.res-name{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink)}
 .res-name img{width:18px;height:18px}
-.res-input{width:100%;padding:7px 10px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;box-sizing:border-box}
-.res-input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-.res-actions{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#f8fafc;border-top:1px solid #e5e7eb}
-.btn-back{color:#64748b;text-decoration:none;font-size:13px}
-.btn-back:hover{color:#0f172a}
-.btn-save{background:#2563eb;color:#fff;border:0;padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px}
-.btn-save:hover{background:#1d4ed8}
+.res-input{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px;box-sizing:border-box}
+.res-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.res-actions{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--sub);border-top:1px solid var(--line)}
+.btn-back{color:var(--soft);text-decoration:none;font-size:14px}
+.btn-back:hover{color:var(--ink)}
+.btn-save{background:var(--accent);color:#fff;border:0;padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px}
+.btn-save:hover{background:var(--accent)}
 </style>
 
 <div class="res-wrap">

@@ -56,47 +56,47 @@ elseif(isset($_GET['g']) && $_GET['g']=='OK'){
 }
 ?>
 <style>
-.add-wrap{max-width:520px;margin:14px auto;font-family:Tahoma,Verdana,Arial,sans-serif;color:#222}
-.add-head h2{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:5px;color:#111}
-.add-card{background:#fff;border:1px solid #bbb;border-radius:5px;overflow:hidden;color:#222}
-.add-top{padding:10px;background:#f5f5f5;border-bottom:1px solid #ddd;text-align:center;color:#222}
-.warn-red{color:#c0392b;font-weight:bold;font-size:11px;margin:2px 0}
-.warn-blue{color:#2980b9;font-size:10px;line-height:1.2}
-.add-form{padding:14px;background:#fff;color:#222}
+.add-wrap{max-width:520px;margin:14px auto;font-family:inherit;color:var(--ink)}
+.add-head h2{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:5px;color:var(--ink)}
+.add-card{background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden;color:var(--ink)}
+.add-top{padding:10px;background:var(--sub);border-bottom:1px solid var(--line);text-align:center;color:var(--ink)}
+.warn-red{color:var(--danger);font-weight:bold;font-size:13px;margin:2px 0}
+.warn-blue{color:var(--accent);font-size:13px;line-height:1.2}
+.add-form{padding:14px;background:var(--card);color:var(--ink)}
 .mode-box{display:flex;gap:5px;margin-bottom:10px}
 .mode-box label{flex:1;cursor:pointer}
 .mode-box input{display:none}
-.mode-box span{display:block;text-align:center;padding:5px;border:1px solid #aaa;border-radius:3px;background:#eee;font-size:11px;font-weight:bold;color:#222}
-.mode-box input:checked+span{background:#2c3e50;color:#fff;border-color:#2c3e50}
-.examples{font-size:10px;color:#444;background:#f9f9f9;border:1px dashed #ccc;padding:5px;margin:6px 0 10px;border-radius:3px;line-height:1.25}
+.mode-box span{display:block;text-align:center;padding:5px;border:1px solid var(--line);border-radius:3px;background:var(--sub);font-size:13px;font-weight:bold;color:var(--ink)}
+.mode-box input:checked+span{background:var(--sub);color:var(--ink);border-color:var(--line)}
+.examples{font-size:13px;color:var(--ink);background:var(--sub);border:1px dashed var(--line);padding:5px;margin:6px 0 10px;border-radius:3px;line-height:1.25}
 .row{display:flex;align-items:center;margin-bottom:8px;gap:8px}
-.row label{width:110px;font-size:11px;font-weight:bold;color:#111}
-.row input[type=text]{width:150px;padding:4px;border:1px solid #999;border-radius:3px;font-size:12px;background:#fff;color:#111}
-.hint{font-size:9px;color:#555;margin-left:118px;margin-top:-5px;margin-bottom:6px}
-.check{margin:10px 0 12px;font-size:11px;color:#222}
+.row label{width:110px;font-size:13px;font-weight:bold;color:var(--ink)}
+.row input[type=text]{width:150px;padding:4px;border:1px solid var(--line);border-radius:3px;font-size:14px;background:var(--card);color:var(--ink)}
+.hint{font-size:13px;color:var(--ink);margin-left:118px;margin-top:-5px;margin-bottom:6px}
+.check{margin:10px 0 12px;font-size:13px;color:var(--ink)}
 .check label{display:flex;align-items:center;gap:5px}
 
 /* TRIBES VERTICAL */
 .tribe-wrap{margin-top:8px;}
-.tribe-title{font-size:11px;font-weight:bold;margin-bottom:4px;color:#111}
+.tribe-title{font-size:13px;font-weight:bold;margin-bottom:4px;color:var(--ink)}
 .tribe-grid{display:flex;flex-direction:column;gap:4px;width:140px;}
-.tribe-grid label{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid #bbb;border-radius:3px;background:#fff;cursor:pointer;min-height:24px;font-size:11px;color:#222}
-.tribe-grid label:hover{background:#f0f0f0;}
+.tribe-grid label{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--line);border-radius:3px;background:var(--card);cursor:pointer;min-height:24px;font-size:13px;color:var(--ink)}
+.tribe-grid label:hover{background:var(--sub);}
 .tribe-grid input{width:12px;height:12px;margin:0;}
-.tribe-icon{font-size:12px;line-height:1;}
-.tribe-text{font-size:10px;color:#222;line-height:1;}
+.tribe-icon{font-size:14px;line-height:1;}
+.tribe-text{font-size:13px;color:var(--ink);line-height:1;}
 
 .submit{text-align:center;margin-top:12px}
-.submit button{background:#27ae60;color:#fff;border:0;padding:7px 22px;border-radius:4px;font-weight:bold;cursor:pointer;font-size:12px}
-.submit button:hover{background:#1e8449}
-.alert{padding:6px 8px;border-radius:3px;margin-bottom:8px;font-size:11px}
-.alert-err{background:#fdecea;border:1px solid #e74c3c;color:#c0392b}
-.alert-ok{background:#eafaf1;border:1px solid #27ae60;color:#145a32}
+.submit button{background:var(--accent);color:#fff;border:0;padding:7px 22px;border-radius:4px;font-weight:bold;cursor:pointer;font-size:14px}
+.submit button:hover{background:var(--accent)}
+.alert{padding:6px 8px;border-radius:3px;margin-bottom:8px;font-size:13px}
+.alert-err{background:var(--sub);border:1px solid var(--danger);color:var(--danger)}
+.alert-ok{background:var(--sub);border:1px solid var(--accent);color:var(--accent)}
 .block-off{opacity:.4;pointer-events:none}
 </style>
 
 <div class="add-wrap">
-  <div class="add-head"><h2><?php echo ADM_CREATE_USERS; ?></h2></div>
+  <div class="add-head"><h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#user"/></svg> <?php echo ADM_CREATE_USERS; ?></h2></div>
   
   <div class="add-card">
     <div class="add-top">
@@ -108,8 +108,8 @@ elseif(isset($_GET['g']) && $_GET['g']=='OK'){
       <?php echo csrf_field(); ?>
       <input type="hidden" name="id" value="<?php echo $id;?>">
 
-      <?php if($errorMsg){?><div class="alert alert-err">✗ <?php echo $errorMsg;?></div><?php }?>
-      <?php if($successMsg){?><div class="alert alert-ok">✓ <?php echo $successMsg;?></div><?php }?>
+      <?php if($errorMsg){?><div class="alert alert-err"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#x-circle"/></svg> <?php echo $errorMsg;?></div><?php }?>
+      <?php if($successMsg){?><div class="alert alert-ok"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> <?php echo $successMsg;?></div><?php }?>
 
       <div class="mode-box">
         <label><input type="radio" name="mode" value="many_accounts" <?php echo $mode=='many_accounts'?'checked':'';?>><span><?php echo ADM_MANY_ACCOUNTS_1_VILLAGE; ?></span></label>
@@ -144,14 +144,14 @@ elseif(isset($_GET['g']) && $_GET['g']=='OK'){
       <div class="tribe-wrap">
         <div class="tribe-title"><?php echo ADM_TRIBE; ?></div>
         <div class="tribe-grid">
-          <label><input type="radio" name="tribe" value="0" checked><span class="tribe-icon">🎲</span><span class="tribe-text"><?php echo RANDOM;?></span></label>
-          <label><input type="radio" name="tribe" value="1"><span class="tribe-icon">🏛</span><span class="tribe-text"><?php echo TRIBE1;?></span></label>
-          <label><input type="radio" name="tribe" value="2"><span class="tribe-icon">🪓</span><span class="tribe-text"><?php echo TRIBE2;?></span></label>
-          <label><input type="radio" name="tribe" value="3"><span class="tribe-icon">🌾</span><span class="tribe-text"><?php echo TRIBE3;?></span></label>
-		  <label><input type="radio" name="tribe" value="6"><span class="tribe-icon">🏛</span><span class="tribe-text"><?php echo TRIBE6;?></span></label>
-		  <label><input type="radio" name="tribe" value="7"><span class="tribe-icon">🪓</span><span class="tribe-text"><?php echo TRIBE7;?></span></label>
-		  <label><input type="radio" name="tribe" value="8"><span class="tribe-icon">🌾</span><span class="tribe-text"><?php echo TRIBE8;?></span></label>
-		  <label><input type="radio" name="tribe" value="9"><span class="tribe-icon">🏛</span><span class="tribe-text"><?php echo TRIBE9;?></span></label>
+          <label><input type="radio" name="tribe" value="0" checked><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#dice-five"/></svg></span><span class="tribe-text"><?php echo RANDOM;?></span></label>
+          <label><input type="radio" name="tribe" value="1"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#columns"/></svg></span><span class="tribe-text"><?php echo TRIBE1;?></span></label>
+          <label><input type="radio" name="tribe" value="2"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#axe"/></svg></span><span class="tribe-text"><?php echo TRIBE2;?></span></label>
+          <label><input type="radio" name="tribe" value="3"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#grains"/></svg></span><span class="tribe-text"><?php echo TRIBE3;?></span></label>
+		  <label><input type="radio" name="tribe" value="6"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#horse"/></svg></span><span class="tribe-text"><?php echo TRIBE6;?></span></label>
+		  <label><input type="radio" name="tribe" value="7"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sun"/></svg></span><span class="tribe-text"><?php echo TRIBE7;?></span></label>
+		  <label><input type="radio" name="tribe" value="8"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg></span><span class="tribe-text"><?php echo TRIBE8;?></span></label>
+		  <label><input type="radio" name="tribe" value="9"><span class="tribe-icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#boat"/></svg></span><span class="tribe-text"><?php echo TRIBE9;?></span></label>
         </div>
       </div>
 

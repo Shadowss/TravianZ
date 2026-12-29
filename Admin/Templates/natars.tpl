@@ -22,25 +22,25 @@
 $deletedArtifacts = $database->getDeletedArtifacts();
 ?>
 <style>
-.nat-wrap{max-width:1150px;margin:18px auto;font-family:Verdana;font-size:12px}
+.nat-wrap{max-width:1150px;margin:18px auto;font-family:inherit;font-size:14px}
 .nat-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.nat-head h1{margin:0;font-size:18px;color:#ffffff} /* MODIFICAT */
+.nat-head h1{margin:0;font-size:18px;color:var(--ink)} /* MODIFICAT */
 .nat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
 @media(max-width:950px){.nat-grid{grid-template-columns:1fr}}
-.nat-card{background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.nat-card h2{margin:0;padding:8px 12px;background:#f5f7fa;border-bottom:1px solid #ddd;font-size:13px;color:#333;display:flex;align-items:center;gap:6px}
+.nat-card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:none}
+.nat-card h2{margin:0;padding:8px 12px;background:var(--sub);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px}
 .nat-card.body{padding:12px}
-.nat-card input[type="number"],.nat-card input[type="text"],.nat-card select{padding:4px 6px;border:1px solid #bbb;border-radius:4px;font-size:12px}
-.nat-card button{background:#2c7be5;color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:12px}
-.nat-card button:hover{background:#1a68d1}
-.nat-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
-.nat-table th{background:#34495e;color:#fff;padding:6px;text-align:left;font-weight:normal}
-.nat-table td{padding:6px;border-bottom:1px solid #eee;text-align:center;color:#000000} /* MODIFICAT */
-.nat-table td a{color:#000000;text-decoration:none} /* ADAUGAT */
-.nat-table tr:hover{background:#f9f9f9}
+.nat-card input[type="number"],.nat-card input[type="text"],.nat-card select{padding:4px 6px;border:1px solid var(--line);border-radius:4px;font-size:14px}
+.nat-card button{background:var(--accent);color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:14px}
+.nat-card button:hover{background:var(--accent)}
+.nat-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.nat-table th{background:var(--sub);color:var(--ink);padding:6px;text-align:left;font-weight:normal}
+.nat-table td{padding:6px;border-bottom:1px solid var(--line);text-align:center;color:var(--ink)} /* MODIFICAT */
+.nat-table td a{color:var(--ink);text-decoration:none} /* ADAUGAT */
+.nat-table tr:hover{background:var(--sub)}
 .nat-table td.icon img{width:20px;height:20px}
-.bon{color:#27ae60;font-weight:bold}
-.none{padding:20px;text-align:center;color:#777}
+.bon{color:var(--accent);font-weight:bold}
+.none{padding:20px;text-align:center;color:var(--soft)}
 </style>
 
 <link href="../<?php echo GP_LOCATE;?>lang/en/lang.css?f4b7d" rel="stylesheet">
@@ -48,14 +48,14 @@ $deletedArtifacts = $database->getDeletedArtifacts();
 
 <div class="nat-wrap">
   <div class="nat-head">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="#7f8c8d"><path d="M12 2L2 7v10l10 5 10-5V7z"/></svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#castle-turret"/></svg>
     <h1><?php echo ADMIN_NATARS_MANAGEMENT; ?></h1>
   </div>
 
   <div class="nat-grid">
     <!-- WW Villages -->
     <div class="nat-card">
-      <h2><?php echo ADM_WW_VILLAGES; ?></h2>
+      <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#castle-turret"/></svg> <?php echo ADM_WW_VILLAGES; ?></h2>
       <div class="body">
         <form method="post" action="../Admin/admin.php?action=addWWVillages">
           <?php echo csrf_field(); ?>
@@ -73,7 +73,7 @@ $deletedArtifacts = $database->getDeletedArtifacts();
 
     <!-- Artifacts -->
     <div class="nat-card">
-      <h2><?php echo ADM_ADD_ARTIFACTS; ?></h2>
+      <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sparkle"/></svg> <?php echo ADM_ADD_ARTIFACTS; ?></h2>
       <div class="body">
         <form method="post" action="../Admin/admin.php?action=addArtifacts">
           <?php echo csrf_field(); ?>
@@ -105,7 +105,7 @@ $deletedArtifacts = $database->getDeletedArtifacts();
 
   <!-- Deleted Artifacts -->
   <div class="nat-card">
-    <h2><?php echo ADM_DELETED_ARTIFACTS; ?></h2>
+    <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg> <?php echo ADM_DELETED_ARTIFACTS; ?></h2>
     <div class="body" style="padding:0">
       <table class="nat-table">
         <tr><th></th><th></th><th><?php echo ADM_NAME; ?></th><th><?php echo ADM_BONUS; ?></th><th><?php echo ADM_EFFECT; ?></th><th><?php echo ADM_TIME; ?></th><th><?php echo ADM_OLD_OWNER; ?></th><th><?php echo ADM_OLD_VILLAGE; ?></th></tr>
@@ -117,8 +117,8 @@ $deletedArtifacts = $database->getDeletedArtifacts();
           <td><?php echo $info['bonus'];?></td>
           <td><?php echo $info['effectInfluence'];?></td>
           <td><?php echo date("d.m.Y H:i:s", $artifact['conquered']);?></td>
-          <td><?php $u=htmlspecialchars($database->getUserField($artifact['owner'],"username",0)); echo $u!="[?]"?'<a href="?p=player&uid='.$artifact['owner'].'">'.$u.'</a>':'<span style="color:gray">'.$u.'</span>';?></td>
-          <td><?php $v=htmlspecialchars($database->getVillageField($artifact['vref'],"name")); echo $v!="[?]"?'<a href="?p=village&did='.$artifact['vref'].'">'.$v.'</a>':'<span style="color:gray">'.$v.'</span>';?></td>
+          <td><?php $u=htmlspecialchars($database->getUserField($artifact['owner'],"username",0)); echo $u!="[?]"?'<a href="?p=player&uid='.$artifact['owner'].'">'.$u.'</a>':'<span style="color:var(--soft)">'.$u.'</span>';?></td>
+          <td><?php $v=htmlspecialchars($database->getVillageField($artifact['vref'],"name")); echo $v!="[?]"?'<a href="?p=village&did='.$artifact['vref'].'">'.$v.'</a>':'<span style="color:var(--soft)">'.$v.'</span>';?></td>
         </tr>
         <?php } }?>
       </table>
@@ -127,7 +127,7 @@ $deletedArtifacts = $database->getDeletedArtifacts();
 
   <!-- Overview -->
   <div class="nat-card" style="margin-top:14px">
-    <h2><?php echo ADM_ARTIFACTS_OVERVIEW; ?></h2>
+    <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-bar"/></svg> <?php echo ADM_ARTIFACTS_OVERVIEW; ?></h2>
     <div class="body" style="padding:0">
       <table class="nat-table">
         <tr><th><?php echo ADM_ICON; ?></th><th><?php echo ADM_NAME; ?></th><th><?php echo ADM_EFFECT; ?></th><th><?php echo ADM_PLAYER_2; ?></th><th><?php echo ADMIN_ALLIANCE; ?></th></tr>

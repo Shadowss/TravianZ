@@ -57,6 +57,7 @@ include_once("../GameEngine/RegBlock.php");
 include_once("../GameEngine/Heatmap.php");
 include_once("../GameEngine/GoldShop.php");
 include_once("../GameEngine/QuestConfig.php");
+require_once __DIR__ . "/nav.php";
 
 // ─── SECURITY HELPERS ────────────────────────────────────────────────────────
 
@@ -631,14 +632,28 @@ if (!headers_sent()) {
         . "frame-ancestors 'none';");
 }
 
-?><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
+$loggedIn = $funct->CheckLogin();
+if (!$loggedIn) {
+    // The title of a page can name a player or a village.
+    $subpage = LOGIN;
+} elseif ($page === '' && isset($_POST['p'])) {
+    $page    = 'search';
+    $subpage = ADMIN_SEARCH;
+}
+$isAdmin = $loggedIn && $_SESSION['access'] == ADMIN;
+$current = admin_nav_current($page);
+
+?><!DOCTYPE html>
+<html lang="<?php echo e(LANG); ?>">
     <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
         <link rel="shortcut icon" href="favicon.ico"/>
         <title><?= ADM_UI_PANEL ?> - <?php echo e($subpage); ?></title>
         <link rel="stylesheet" type="text/css" href="../img/admin/admin.css">
         <link rel="stylesheet" type="text/css" href="../img/admin/acp.css">
         <link rel="stylesheet" type="text/css" href="../img/img.css">
+        <link rel="stylesheet" type="text/css" href="../img/admin/panel.css?<?php echo (int) @filemtime(__DIR__ . '/../img/admin/panel.css'); ?>">
 
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <script type="text/javascript" src="jquery.cookie.js"></script>
@@ -647,36 +662,8 @@ if (!headers_sent()) {
         <script type="text/javascript" src="ajax.js"></script>
         <script type="text/javascript" src="../new.js?0faab"></script>
         <?php } ?>
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <meta http-equiv="imagetoolbar" content="no">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-/* === TRAVIANZ ADMIN === */
-body{margin:0;font-family:Verdana,Arial,sans-serif}
-#ltop1{border-bottom:3px solid #f59e0b}
-.tz-topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;min-height:64px}
-.tz-brand{display:flex;align-items:center;gap:12px}
-.tz-logo{width:38px;height:38px;background:#f59e0b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;font-size:18px}
-.tz-brand h1{margin:0;font-size:20px;font-weight:700}
-.tz-brand h1 span{color:#f59e0b}
-.tz-brand.tz-sub{display:block;font-size:10px;margin-top:2px;text-transform:uppercase;letter-spacing:.7px;opacity:.7}
-.tz-user{font-size:12px}
-.tz-logout{margin-left:10px;background:#ef4444;color:#fff;padding:5px 11px;border-radius:6px;text-decoration:none;font-size:11px;font-weight:bold}
-body.login{background:#0f172a;color:#e2e8f0}
-body.login #ltop1{background:#0b1220!important;background-image:none!important}
-body.app{background:#0f172a;color:#e2e8f0}
-body.app #ltop1{background:#0b1220!important;background-image:none!important;border-bottom:3px solid #f59e0b!important}
-body.app #lleft{background:transparent!important;border-right:none!important;padding:0 12px;}
-body.app #menu{background:#ffffff;border-radius:8px;overflow:visible;box-shadow:0 4px 12px rgba(0,0,0,.3);margin-top:0;}
-body.app #menu li.sub>ul{display:none;}
-body.app #menu>li>a{display:block;padding:10px 16px;color:#374151!important;font-weight:600;font-size:12px;border-left:3px solid transparent;text-decoration:none}
-body.app #menu>li>a:hover,body.app #menu>li>a.active{background:#f3f4f6;border-left-color:#f59e0b;color:#111827!important}
-body.app #menu li.sub ul{background:#f9fafb}
-body.app #menu li.sub ul li a{display:block;padding:8px 16px 8px 34px;font-size:11px;color:#6b7280!important}
-body.app #menu li.sub ul li a:hover{color:#d97706!important}
-</style>
     </head>
-    <body class="<?php echo $funct->CheckLogin() ? 'app' : 'login'; ?>">
+    <body>
 
     <script type="text/javascript">
         init_local();
@@ -746,185 +733,57 @@ body.app #menu li.sub ul li a:hover{color:#d97706!important}
         function go_url(url)   { location = url; return false; }
     </script>
 
-    <script type="text/javascript">
-        $(document).ready(function () {
-
-            // Restore previously opened sub-menu section.
-            var checkNav = $.cookie('sub-nav');
-            if (checkNav !== '' && checkNav !== null) {
-                $('#menu > li.sub > a:eq(' + checkNav + ')').addClass('active').next().show();
-            }
-
-            $('#menu > li.sub > a').click(function () {
-                var navIndex = $('#menu > li.sub > a').index(this);
-                $.cookie('sub-nav', navIndex);
-                $('#menu li ul').slideUp();
-                if ($(this).next().is(':visible')) {
-                    $(this).next().slideUp();
-                } else {
-                    $(this).next().slideToggle();
+    <?php if ($loggedIn) { ?>
+    <div class="app">
+        <div class="side" id="side">
+            <img src="img/travianz_admin_logo.png" alt="TravianZ <?= ADM_UI_PANEL ?>">
+            <nav>
+                <a href="admin.php"<?php echo $current === '' ? ' class="on" aria-current="page"' : ''; ?>><?= admin_icon('house') ?><?= ADM_NAV_OVERVIEW ?></a>
+                <?php
+                foreach (admin_nav() as $group => $entries) {
+                    if (!$isAdmin) {
+                        $entries = array_intersect_key($entries, array_flip(admin_nav_multihunter()));
+                    }
+                    if (!$entries) {
+                        continue;
+                    }
+                    $open = isset($entries[$current]) || !$isAdmin ? ' open' : '';
+                    echo '<details' . $open . '><summary>' . admin_icon(admin_nav_icons()[$group]) . '<span>' . e($group) . '</span></summary>';
+                    foreach ($entries as $entry => $label) {
+                        $class = $entry === $current ? 'on' : ($entry === 'resetServer' ? 'bad' : '');
+                        echo '<a href="admin.php?p=' . $entry . '"' . ($class !== '' ? ' class="' . $class . '"' : '')
+                            . ($class === 'on' ? ' aria-current="page"' : '') . '>' . e($label) . '</a>';
+                    }
+                    echo '</details>';
                 }
-                return false;
-            });
-
-            // Restore previously active sub-link.
-            var checkLink = $.cookie('sub-link');
-            if (checkLink !== '' && checkLink !== null) {
-                $('#menu > li.sub > ul li a:eq(' + checkLink + ')').addClass('active');
-            }
-
-            $('.sub ul li a').click(function () {
-                var subIndex = $('.sub ul li a').index(this);
-                $.cookie('sub-link', subIndex);
-                $('.sub ul li a').removeClass('active');
-                $(this).addClass('active');
-            });
-        });
-    </script>
-
-    <div id="ltop1">
-        <div class="tz-topbar">
-            <div class="tz-brand">
-                <div class="tz-logo">TZ</div>
-                <div>
-                    <h1>TravianZ <span><?= ADM_UI_PANEL ?></span></h1>
-                    <span class="tz-sub"><?php echo e($subpage); ?> • v14.06.2026</span>
+                ?>
+            </nav>
+        </div>
+        <div>
+            <div class="top">
+                <button type="button" class="btn menu-btn" onclick="document.getElementById('side').classList.toggle('open')"><?= admin_icon('list') ?> <?= ADM_NAV_MENU ?></button>
+                <form action="admin.php" method="post" role="search">
+                    <?php echo csrf_field(); ?>
+                    <select name="p" aria-label="<?= ADMIN_SEARCH ?>">
+                        <?php
+                        foreach (['player' => ADM_LOOKUP_PLAYERS, 'villages' => ADM_LOOKUP_VILLAGES, 'alliances' => ADM_LOOKUP_ALLIANCES,
+                            'email' => ADM_LOOKUP_EMAILS, 'ip' => ADM_LOOKUP_IPS] as $type => $label) {
+                            echo '<option value="' . $type . '"' . (($_POST['p'] ?? '') === $type ? ' selected' : '') . '>' . e($label) . '</option>';
+                        }
+                        ?>
+                    </select>
+                    <input type="search" name="s" required placeholder="<?php echo e(ADM_SEARCH_HINT); ?>" aria-label="<?php echo e(ADM_SEARCH_HINT); ?>">
+                </form>
+                <div class="who">
+                    <a href="<?php echo e(rtrim(SERVER, '/')); ?>/<?php echo $isAdmin ? 'dorf1.php' : 'nachrichten.php'; ?>"><?= admin_icon('arrow-square-out') ?> <?php echo ADM_NAV_OPEN_GAME; ?></a>
+                    <span><b><?php echo e((string) $database->getUserField($_SESSION['id'], 'username', 0)); ?></b>, <?php echo e($isAdmin ? ADM_UI_ROLE_ADMIN : ADM_UI_ROLE_MH); ?></span>
+                    <a class="btn" href="?action=logout"><?= admin_icon('sign-out') ?> <?php echo ADMIN_LOGOUT; ?></a>
                 </div>
             </div>
-            <div class="tz-user">
-                <?php if ($funct->CheckLogin()) { ?>
+            <div class="content">
+    <?php } ?>
                     <?php
-                        $adminName   = $database->getUserField($_SESSION['id'], 'username', 0);
-                        $adminAccess = $database->getUserField($_SESSION['id'], 'access', 0);
-                        $rank        = $adminAccess == 9 ? ADM_UI_ROLE_ADMIN : ($adminAccess == 8 ? ADM_UI_ROLE_MH : ADM_UI_ROLE_USER);
-                    ?>
-                    <?= ADM_UI_LOGGED ?> <b><?php echo e($adminName); ?></b>
-                    <span style="color:#999;font-size:11px">(<?php echo e($rank); ?>)</span>
-                    <a href="?action=logout" class="tz-logout"><?php echo ADMIN_LOGOUT; ?></a>
-                <?php } else { ?>
-                    <?= ADM_UI_GUEST ?>
-                <?php } ?>
-            </div>
-        </div>
-    </div>
-
-    <div style="height:20px;"></div>
-
-    <div id="lmidall">
-        <div id="lmidlc">
-            <div id="lleft">
-
-                <p class="center-img">
-                    <a href="<?php echo e(HOMEPAGE); ?>">
-                        <img src="/Admin/img/travianz_admin_logo.png"
-                             alt="TravianZ Admin Panel"
-                             style="display:block;margin:0 auto;max-width:85%;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));">
-                    </a>
-                </p>
-
-                <?php if ($funct->CheckLogin()) { ?>
-                    <?php if ($_SESSION['access'] == ADMIN) { ?>
-
-                    <ul id="menu">
-                        <li><a href="<?php echo e(HOMEPAGE); ?>"><?php echo ADMIN_SERVER_HOMEPAGE; ?></a></li>
-                        <li><a href="index.php"><?php echo ADMIN_CONTROL_PANEL_HOME; ?></a></li>
-                        <li><a href="<?php echo e(rtrim(SERVER, '/')); ?>/dorf1.php"><?php echo ADMIN_RETURN_TO_THE_SERVER; ?></a></li>
-                        <li><a href="?action=logout"><?php echo ADMIN_LOGOUT; ?></a></li>
-                        <li class="sub"><a href="#"><?php echo ADMIN_SERVER_INFO; ?></a>
-                            <ul>
-                                <li><a href="?p=server_info"><?php echo ADMIN_SERVER_INFO; ?></a></li>
-                                <li><a href="?p=online"><?php echo ADMIN_ONLINE_USERS; ?></a></li>
-                                <li><a href="?p=notregistered"><?php echo ADMIN_PLAYERS_NOT_ACTIVATED; ?></a></li>
-                                <li><a href="?p=inactive"><?php echo ADMIN_PLAYERS_INACTIVATE; ?></a></li>
-                                <li><a href="?p=report"><?php echo ADMIN_PLAYERS_REPORT; ?></a></li>
-                                <li><a href="?p=msg"><?php echo ADMIN_PLAYERS_MESSAGE; ?></a></li>
-                                <li><a href="?p=map"><?php echo ADMIN_MAP; ?></a></li>
-                                <li><a href="?p=map_tile"><?php echo ADMIN_MAP_TILE; ?></a></li>
-                                <li><a href="?p=natars"><?php echo ADMIN_NATARS_MANAGEMENT; ?></a></li>
-                            </ul>
-                        </li>
-                        <li class="sub"><a href="#"><?php echo ADMIN_SEARCH; ?></a>
-                            <ul>
-                                <li><a href="?p=search"><?php echo ADMIN_GENERAL_SEARCH; ?></a></li>
-                                <li><a href="?p=message"><?php echo ADMIN_SEARCH_IGMS_REPORTS; ?></a></li>
-                            </ul>
-                        </li>
-                        <li class="sub"><a href="#"><?php echo ADMIN_MESSAGES; ?></a>
-                            <ul>
-                                <li><a href="admin.php?p=massmessage"><?php echo ADMIN_CREATE_MASS_MESSAGE; ?></a></li>
-                                <li><a href="admin.php?p=sysmessage"><?php echo ADMIN_CREATE_SYSTEM_MESSAGE; ?></a></li>
-                            </ul>
-                        </li>
-                        <li class="sub"><a href="#"><?php echo ADMIN_BAN; ?></a>
-                            <ul>
-                                <li><a href="?p=ban"><?php echo ADMIN_BAN_UNBAN_PLAYERS; ?></a></li>
-                                <li><a href="?p=cleanban"><?php echo ADMIN_CLEAN_BANLIST_DATA; ?></a></li>
-                            </ul>
-                        </li>
-                        <li class="sub"><a href="#"><?php echo ADMIN_GOLD; ?></a>
-                            <ul>
-                                <li><a href="?p=gold"><?php echo ADMIN_GIVE_ALL_FREE_GOLD; ?></a></li>
-                                <li><a href="?p=usergold"><?php echo ADMIN_GIVE_FREE_GOLD_TO_SPECIFIC_USER; ?></a></li>
-                                <li><a href="?p=goldShop"><?php echo ADMIN_GOLD_SHOP_PROMO_CODES; ?></a></li>
-                                <li><a href="?p=maintenenceResetGold"><?php echo ADMIN_RESET_GOLD; ?></a></li>
-                            </ul>
-                        </li>
-                        <li class="sub"><a href="#"><?php echo ADMIN_PLUS_RES_BONUS; ?></a>
-                            <ul>
-                                <li><a href="?p=givePlus"><?php echo ADMIN_GIVE_ALL_PLUS; ?></a></li>
-                                <li><a href="?p=maintenenceResetPlus"><?php echo ADMIN_RESET_PLUS; ?></a></li>
-                                <li><a href="?p=givePlusRes"><?php echo ADMIN_GIVE_ALL_RES_BONUS; ?></a></li>
-                                <li><a href="?p=maintenenceResetPlusBonus"><?php echo ADMIN_RESET_RES_BONUS; ?></a></li>
-                            </ul>
-                        </li>
-                        <li class="sub"><a href="#"><?php echo ADMIN_USERS; ?></a>
-                            <ul>
-                                <li><a href="?p=users"><?php echo ADMIN_LIST_USERS; ?></a></li>
-                                <li><a href="?p=addUsers"><?php echo ADMIN_CREATE_USERS; ?></a></li>
-								<li><a href="?p=multiacc"><font color="Red"><b><?php echo ADMIN_MULTI_ACCOUNT_DETECTION; ?></b></font></a></li>
-                                <li><a href="?p=pushprot"><font color="Red"><b><?php echo ADMIN_PUSH_PROTECTION; ?></b></font></a></li>
-                                <li><a href="?p=blockReg"><font color="Red"><b><?php echo ADMIN_REGISTRATION_BLOCKLIST; ?></b></font></a></li>
-                            </ul>
-                        </li>
-                        <li class="sub"><a href="#"><?php echo ADMIN_ADMIN; ?></a>
-                            <ul>
-                                <li><a href="?p=admin_log"><font color="Red"><b><?php echo ADMIN_ADMIN_LOG; ?></b></font></a></li>
-								<li><a href="?p=questEditor"><font color="Red"><b><?php echo ADMIN_QUEST_EDITOR; ?></b></font></a></li>
-                                <li><a href="?p=heatmap"><font color="Red"><b><?php echo ADMIN_WORLD_MAP_HEATMAP; ?></b></font></a></li>
-                                <li><a href="?p=debug_log"><?php echo ADMIN_DEBUG_ERROR_LOG; ?></a></li>
-                                <li><a href="?p=config"><?php echo ADMIN_SERVER_SETTINGS; ?></a></li>
-                                <li><a href="?p=maintenance"><?php echo ADMIN_SERVER_MAINTENANCE; ?></a></li>
-                                <li><a href="?p=resetServer"><?php echo ADMIN_SERVER_RESETTING; ?></a></li>
-                            </ul>
-                        </li>
-                    </ul>
-
-                    <?php } elseif ($_SESSION['access'] == MULTIHUNTER) { ?>
-
-                    <ul id="menu">
-                        <li><a href="<?php echo e(HOMEPAGE); ?>"><?php echo ADMIN_SERVER_HOMEPAGE; ?></a></li>
-                        <li><a href="index.php"><?php echo ADMIN_CONTROL_PANEL_HOME; ?></a></li>
-                        <li><a href="<?php echo e(rtrim(SERVER, '/')); ?>/nachrichten.php"><?php echo ADMIN_IN_GAME_MESSAGES; ?></a></li>
-                        <li><a href="?p=server_info"><?php echo ADMIN_SERVER_INFO; ?></a></li>
-                        <li><a href="?p=online"><?php echo ADMIN_ONLINE_USERS; ?></a></li>
-                        <li><a href="?p=search"><?php echo ADMIN_SEARCH; ?></a></li>
-                        <li><a href="?p=message"><?php echo ADMIN_MSG_REP; ?></a></li>
-                        <li><a href="?p=ban"><?php echo ADMIN_BAN; ?></a></li>
-                        <li><a href="?p=multiacc"><?php echo ADMIN_MULTI_ACCOUNT_DETECTION; ?></a></li>
-                        <li><a href="?p=pushprot"><?php echo ADMIN_PUSH_PROTECTION; ?></a></li>
-                        <li><a href="?p=heatmap"><?php echo ADMIN_WORLD_MAP_HEATMAP; ?></a></li>
-                        <li><a href="?action=logout"><?php echo ADMIN_LOGOUT; ?></a></li>
-                    </ul>
-
-                    <?php } ?>
-                <?php } ?>
-
-            </div><!-- #lleft -->
-
-            <div id="lmid1">
-                <div id="lmid3">
-                    <?php
-                    if ($funct->CheckLogin()) {
+                    if ($loggedIn) {
                         // CSRF: verifică token-ul pe ORICE request POST înainte de a
                         // include orice template. GET-urile nu modifică starea serverului
                         // (sunt doar citiri), deci nu necesită verificare CSRF.
@@ -965,13 +824,11 @@ body.app #menu li.sub ul li a:hover{color:#d97706!important}
                         include('Templates/login.tpl');
                     }
                     ?>
-                </div><!-- #lmid3 -->
-            </div><!-- #lmid1 -->
-
-        </div><!-- #lmidlc -->
-        <div id="lright1"></div>
-        <div id="ce"></div>
-    </div><!-- #lmidall -->
+    <?php if ($loggedIn) { ?>
+            </div>
+        </div>
+    </div>
+    <?php } ?>
 
     </body>
 </html>

@@ -275,8 +275,6 @@ class funct
             $_SESSION['access'] = $database->getUserField($username, 'access', 1);
             $_SESSION['id'] = $database->getUserField($username, 'id', 1);
             $this->safeRedirect();
-        } else {
-            echo "Error";
         }
     }
 

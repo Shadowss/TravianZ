@@ -20,43 +20,40 @@
 if($_SESSION['access'] < MULTIHUNTER) die("Access Denied!");
 
 $types = [
-    'player' => [ADM_LOOKUP_PLAYERS,'👤'],
-    'alliances' => [ADM_LOOKUP_ALLIANCES,'🛡️'],
-    'villages' => [ADM_LOOKUP_VILLAGES,'🏘️'],
-    'email' => [ADM_LOOKUP_EMAILS,'✉️'],
-    'ip' => [ADM_LOOKUP_IPS,'🌐'],
-    'deleted_players' => [ADM_LOOKUP_DELETED,'🗑️']
+    'player' => [ADM_LOOKUP_PLAYERS,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#user"/></svg>'],
+    'alliances' => [ADM_LOOKUP_ALLIANCES,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg>'],
+    'villages' => [ADM_LOOKUP_VILLAGES,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#house-line"/></svg>'],
+    'email' => [ADM_LOOKUP_EMAILS,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#envelope"/></svg>'],
+    'ip' => [ADM_LOOKUP_IPS,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#globe"/></svg>'],
+    'deleted_players' => [ADM_LOOKUP_DELETED,'<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#trash"/></svg>']
 ];
 $current = $_POST['p']?? 'player';
 $search = stripslashes($_POST['s']?? '');
 ?>
 <style>
-.search-wrap{max-width:900px;margin:20px auto;font-family:Verdana;color:#222}
+.search-wrap{max-width:900px;margin:20px auto;font-family:inherit;color:var(--ink)}
 .search-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
-.search-head svg{width:24px;height:24px;fill:#111}
-.search-head h2{margin:0;font-size:18px;color:#111}
-.search-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.05);color:#222}
+.search-head svg{width:24px;height:24px;fill:var(--ink)}
+.search-head h2{margin:0;font-size:18px;color:var(--ink)}
+.search-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;box-shadow:none;color:var(--ink)}
 .search-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.search-form select,.search-form input{padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:13px;background:#fff;color:#111}
+.search-form select,.search-form input{padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:var(--card);color:var(--ink)}
 .search-form select{min-width:180px}
 .search-form input[type="text"]{flex:1;min-width:200px}
-.search-form input[type="submit"]{background:#333;color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
-.search-form input[type="submit"]:hover{background:#000}
+.search-form input[type="submit"]{background:var(--accent);color:#fff;border:0;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:bold}
+.search-form input[type="submit"]:hover{background:var(--accent)}
 .quick-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:14px}
-.qtype{border:1px solid #eee;border-radius:6px;padding:10px;text-align:center;cursor:pointer;background:#fafafa;transition:.15s;font-size:12px;color:#222}
-.qtype:hover{background:#f0f0f0;transform:translateY(-1px)}
-.qtype.active{background:#333;color:#fff;border-color:#333}
+.qtype{border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center;cursor:pointer;background:var(--sub);transition:.15s;font-size:14px;color:var(--ink)}
+.qtype:hover{background:var(--sub);transform:translateY(-1px)}
+.qtype.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .qtype span{display:block;font-size:18px;margin-bottom:4px}
-.msg-box{margin-top:20px;padding:12px;background:#e8f5e9;border:1px solid #c8e6c9;border-radius:6px;text-align:center;color:#2e7d32;font-weight:bold}
+.msg-box{margin-top:20px;padding:12px;background:var(--sub);border:1px solid var(--accent);border-radius:6px;text-align:center;color:var(--accent);font-weight:bold}
 </style>
 
 <div class="search-wrap">
   <div class="search-head">
     <!-- ICON INLINE -->
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="11" cy="11" r="7" stroke="#555" stroke-width="2"/>
-      <path d="M20 20l-3.5-3.5" stroke="#555" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+    <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#magnifying-glass"/></svg>
     <h2><?php echo ADM_ADMIN_SEARCH; ?></h2>
   </div>
 
@@ -65,7 +62,7 @@ $search = stripslashes($_POST['s']?? '');
       <?php echo csrf_field(); ?>
       <select name="p" id="searchType">
         <?php foreach($types as $k=>$v){?>
-          <option value="<?php echo $k;?>" <?php echo $current==$k?'selected':'';?>><?php echo $v[1].' '.sprintf(ADM_LOOKUP_KIND,$v[0]);?></option>
+          <option value="<?php echo $k;?>" <?php echo $current==$k?'selected':'';?>><?php echo sprintf(ADM_LOOKUP_KIND,$v[0]);?></option>
         <?php }?>
       </select>
       <input type="text" name="s" placeholder="<?php echo ADM_SEARCH_HINT; ?>" value="<?php echo htmlspecialchars($search);?>" autofocus>
@@ -84,7 +81,7 @@ $search = stripslashes($_POST['s']?? '');
 
   <?php if(!empty($_GET['msg'])){?>
     <div class="msg-box">
-      <?php echo $_GET['msg']=='ursdel'? '✓ '.ADM_LOOKUP_REMOVED : htmlspecialchars($_GET['msg']);?>
+      <?php echo $_GET['msg']=='ursdel'? '<svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#check-circle"/></svg> '.ADM_LOOKUP_REMOVED : htmlspecialchars($_GET['msg']);?>
     </div>
   <?php }?>
 </div>

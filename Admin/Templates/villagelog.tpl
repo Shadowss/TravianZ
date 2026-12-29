@@ -25,33 +25,33 @@ if(!$id){ include("404.tpl"); return; }
 $logs = $database->query("SELECT * FROM ".TB_PREFIX."build_log WHERE wid = $id ORDER BY id DESC LIMIT 200");
 ?>
 <style>
-.back-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e5e7eb;padding:8px 14px;border-radius:8px;color:#334155;text-decoration:none;font-size:13px;font-weight:500;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.back-btn:hover{background:#f8fafc}
-.vlog-wrap{max-width:900px;margin:20px auto;font-family:system-ui}
-.vlog-head{background:linear-gradient(135deg,#2c3e50,#34495e);color:#fff;padding:16px 20px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:12px}
-.vlog-head .icon{width:36px;height:36px;background:#71D00020;border-radius:8px;display:grid;place-items:center;font-size:20px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;margin-bottom:12px;box-shadow:none}
+.back-btn:hover{background:var(--sub)}
+.vlog-wrap{max-width:900px;margin:20px auto;font-family:inherit}
+.vlog-head{background:var(--sub);color:var(--ink);padding:16px 20px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:12px}
+.vlog-head .icon{width:36px;height:36px;background:var(--sub);border-radius:8px;display:grid;place-items:center;font-size:20px}
 .vlog-head h2{margin:0;font-size:18px;font-weight:600}
-.vlog-head span{opacity:.8;font-size:13px}
-.vlog-card{background:#fff;border:1px solid #e5e7eb;border-radius:0 0 12px 12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.vlog-head span{opacity:.8;font-size:14px}
+.vlog-card{background:var(--card);border:1px solid var(--line);border-radius:0 0 12px 12px;overflow:hidden;box-shadow:none}
 .vlog-table{width:100%;border-collapse:collapse}
-.vlog-table th{background:#f8fafc;color:#64748b;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:12px 16px;text-align:left;border-bottom:1px solid #e5e7eb}
-.vlog-table td{padding:14px 16px;border-bottom:1px solid #f1f5f9;font-size:14px;color:#334155}
-.vlog-table tr:hover td{background:#f8fafc}
+.vlog-table th{background:var(--sub);color:var(--soft);font-size:14px;text-transform:none;letter-spacing:normal;padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.vlog-table td{padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.vlog-table tr:hover td{background:var(--sub)}
 .vlog-table tr:last-child td{border-bottom:0}
-.badge{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600}
-.badge-build{background:#dcfce7;color:#166534}
-.badge-demolish{background:#fee2e2;color:#991b1b}
-.badge-upgrade{background:#dbeafe;color:#1e40af}
-.vlog-num{width:50px;color:#94a3b8;font-variant-numeric:tabular-nums}
-.vlog-date{white-space:nowrap;color:#64748b;font-size:13px;width:160px}
-.empty{padding:40px;text-align:center;color:#94a3b8}
+.badge{display:inline-block;padding:3px 8px;border-radius:6px;font-size:13px;font-weight:600}
+.badge-build{background:var(--accent-soft);color:var(--accent)}
+.badge-demolish{background:var(--danger-soft);color:var(--danger)}
+.badge-upgrade{background:var(--accent-soft);color:var(--accent)}
+.vlog-num{width:50px;color:var(--soft);font-variant-numeric:tabular-nums}
+.vlog-date{white-space:nowrap;color:var(--soft);font-size:14px;width:160px}
+.empty{padding:40px;text-align:center;color:var(--soft)}
 </style>
 
 <div class="vlog-wrap">
     <a href="admin.php?p=village&did=<?php echo $id; ?>" class="back-btn"><?php echo ADM_BACK_TO_VILLAGE; ?></a>
     
     <div class="vlog-head">
-        <div class="icon">🏗️</div>
+        <div class="icon"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#crane"/></svg></div>
         <div>
             <h2><?php echo htmlspecialchars($village['name']); ?> <span style="opacity:.7"><?php echo ADM_BUILD_LOG; ?></span></h2>
             <span><?php echo ADM_LATEST_200_ACTION; ?></span>

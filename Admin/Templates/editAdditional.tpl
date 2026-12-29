@@ -29,45 +29,45 @@ if(isset($id)) {
     $sitter2 = $user['sit2'] ? $database->getUserArray($user['sit2'], 1) : null;
 ?>
 <style>
-.editAdd-wrap{max-width:950px;margin:0 auto;font-family:Verdana,Arial;}
-.editAdd-head{background:linear-gradient(#fff,#f3f3);border:1px solid #ccc;border-radius:5px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;}
-.editAdd-head h2{margin:0;font-size:18px;color:#222;}
-.editAdd-head h2 a{color:#71D000;text-decoration:none;}
-.editAdd-head .uid{font-size:12px;color:#666;}
+.editAdd-wrap{max-width:950px;margin:0 auto;font-family:inherit;}
+.editAdd-head{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;}
+.editAdd-head h2{margin:0;font-size:18px;color:var(--ink);}
+.editAdd-head h2 a{color:var(--accent);text-decoration:none;}
+.editAdd-head .uid{font-size:14px;color:var(--soft);}
 
 .grid-2{display:grid;grid-template-columns:1fr;gap:12px;}
 @media(max-width:800px){.grid-2{grid-template-columns:1fr;}}
 
-.card{background:#fff;border:1px solid #d4d4d4;border-radius:4px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
-.card h3{margin:0;padding:8px 12px;background:#f7f7f7;border-bottom:1px solid #e5e5e5;font-size:12px;text-transform:uppercase;color:#444;letter-spacing:.5px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:12px;box-shadow:none;}
+.card h3{margin:0;padding:8px 12px;background:var(--sub);border-bottom:1px solid var(--line);font-size:14px;text-transform:none;color:var(--ink);letter-spacing:normal;}
 .card .body{padding:14px;}
 
 .form-row{display:flex;align-items:center;margin-bottom:12px;gap:10px;}
-.form-row label{width:160px;font-size:12px;color:#333;font-weight:bold;}
+.form-row label{width:160px;font-size:14px;color:var(--ink);font-weight:bold;}
 .form-row .field{flex:1;}
 .form-row input[type=text], .form-row input[type=number], .form-row select{
-    width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #bbb;border-radius:3px;font-size:13px;
+    width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:3px;font-size:14px;
 }
-.form-row input:focus, select:focus{border-color:#71D000;outline:none;box-shadow:0 0 3px rgba(113,208,0,.3);}
+.form-row input:focus, select:focus{border-color:var(--accent);outline:none;box-shadow:none;}
 .input-icon{display:flex;align-items:center;gap:6px;}
 .input-icon img{vertical-align:middle;}
 
-.badge{display:inline-block;padding:2px 6px;border-radius:3px;font-size:11px;color:#fff;margin-left:6px;}
-.badge.banned{background:#c00;} .badge.user{background:#666;} .badge.mh{background:#06a;} .badge.admin{background:#e67e00;}
+.badge{display:inline-block;padding:2px 6px;border-radius:3px;font-size:13px;color:#fff;margin-left:6px;}
+.badge.banned{background:var(--danger);} .badge.user{background:var(--accent);} .badge.mh{background:var(--accent);} .badge.admin{background:var(--warn);}
 
-.sitter-link{font-size:11px;margin-top:3px;display:block;}
-.sitter-link a{color:#0066cc;text-decoration:none;}
+.sitter-link{font-size:13px;margin-top:3px;display:block;}
+.sitter-link a{color:var(--accent);text-decoration:none;}
 
-.actions{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid #eee;}
-.btn{padding:8px 18px;border-radius:4px;font-size:13px;font-weight:bold;cursor:pointer;border:1px solid;text-decoration:none;display:inline-block;}
-.btn-save{background:linear-gradient(#7ed321,#5eae0f);border-color:#4a8a0c;color:#fff;}
-.btn-back{background:#f0f0f0;border-color:#bbb;color:#333;}
+.actions{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);}
+.btn{padding:8px 18px;border-radius:4px;font-size:14px;font-weight:bold;cursor:pointer;border:1px solid;text-decoration:none;display:inline-block;}
+.btn-save{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-back{background:var(--sub);border-color:var(--line);color:var(--ink);}
 .btn-save:hover{filter:brightness(1.05);}
 </style>
 
 <div class="editAdd-wrap">
     <div class="editAdd-head">
-        <h2><?php echo ADM_EDIT_ADDITIONAL; ?><a href="admin.php?p=player&uid=<?php echo $user['id']; ?>"><?php echo htmlspecialchars($user['username']); ?></a></h2>
+        <h2><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#gear"/></svg> <?php echo ADM_EDIT_ADDITIONAL; ?><a href="admin.php?p=player&uid=<?php echo $user['id']; ?>"><?php echo htmlspecialchars($user['username']); ?></a></h2>
         <div class="uid">UID: <?php echo $id; ?> | Gold: <?php echo $user['gold']; ?> <img src="../img/admin/gold.gif" style="vertical-align:-2px;"></div>
     </div>
 
@@ -79,7 +79,7 @@ if(isset($id)) {
         <div class="grid-2">
             <!-- LEFT: ACCOUNT CONTROL -->
             <div class="card">
-                <h3><?php echo ADM_ACCOUNT_CONTROL; ?></h3>
+                <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#lock-key"/></svg> <?php echo ADM_ACCOUNT_CONTROL; ?></h3>
                 <div class="body">
                     <div class="form-row">
                         <label><?php echo ADM_ACCESS_LEVEL; ?></label>
@@ -95,13 +95,13 @@ if(isset($id)) {
                             $names=[0=>'Banned',2=>'Normal',8=>'Multihunter',9=>'Admin'];
                             $cls=[0=>'banned',2=>'user',8=>'mh',9=>'admin'];
                             echo '<input type="hidden" name="access" value="'.$user['access'].'">';
-                            echo '<span class="badge '.$cls[$user['access']].'">'.$names[$user['access']].'</span> <span style="font-size:11px;color:#c00;">(you cannot change your own access)</span>';
+                            echo '<span class="badge '.$cls[$user['access']].'">'.$names[$user['access']].'</span> <span style="font-size:13px;color:var(--danger);">(you cannot change your own access)</span>';
                         } ?>
                         </div>
                     </div>
 	
 			<div class="form-row">
-				<label><?php echo ADM_VACATION_MODE_2; ?></label>
+				<label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#island"/></svg> <?php echo ADM_VACATION_MODE_2; ?></label>
 				<div class="field">
 						<select name="vac_mode">
 							<option value="0" <?php if(!$user['vac_mode']) echo 'selected'; ?>><?php echo ADM_0_DISABLED; ?></option>
@@ -118,10 +118,10 @@ if(isset($id)) {
                     </div>
 
                     <div class="form-row">
-                        <label><?php echo ADM_PROTECTION_2; ?></label>
+                        <label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg> <?php echo ADM_PROTECTION_2; ?></label>
                         <div class="field input-icon">
                             <input type="number" name="protect" value="<?php echo $protect; ?>" min="0" max="30">
-                            <span style="font-size:12px;color:#666;"><?php echo ADM_ZILE; ?></span>
+                            <span style="font-size:14px;color:var(--soft);"><?php echo ADM_ZILE; ?></span>
                         </div>
                     </div>
                 </div>
@@ -129,7 +129,7 @@ if(isset($id)) {
 
             <!-- RIGHT: SITTERS -->
             <div class="card">
-                <h3><?php echo ADM_SITTERS; ?></h3>
+                <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#users"/></svg> <?php echo ADM_SITTERS; ?></h3>
                 <div class="body">
                     <div class="form-row">
                         <label><?php echo ADM_SITTER_1_UID; ?></label>
@@ -151,22 +151,22 @@ if(isset($id)) {
 
         <!-- STATISTICS -->
         <div class="card">
-            <h3><?php echo ADM_STATISTICS_POINTS; ?></h3>
+            <h3><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#chart-bar"/></svg> <?php echo ADM_STATISTICS_POINTS; ?></h3>
             <div class="body">
                 <div class="grid-2">
-                    <div class="form-row"><label><?php echo ADM_CULTURE_POINTS; ?></label><div class="field"><input type="number" name="cp" value="<?php echo round($user['cp']); ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_ATTACK_POINTS_2; ?></label><div class="field"><input type="number" name="off" value="<?php echo (int)$user['ap']; ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_DEFENCE_POINTS_2; ?></label><div class="field"><input type="number" name="def" value="<?php echo (int)$user['dp']; ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_RESOURCES_RAIDED; ?></label><div class="field"><input type="number" name="res" value="<?php echo (int)$user['RR']; ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_TOTAL_ATTACK; ?></label><div class="field"><input type="number" name="ooff" value="<?php echo (int)$user['apall']; ?>"></div></div>
-                    <div class="form-row"><label><?php echo ADM_TOTAL_DEFENCE; ?></label><div class="field"><input type="number" name="odef" value="<?php echo (int)$user['dpall']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#columns"/></svg> <?php echo ADM_CULTURE_POINTS; ?></label><div class="field"><input type="number" name="cp" value="<?php echo round($user['cp']); ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo ADM_ATTACK_POINTS_2; ?></label><div class="field"><input type="number" name="off" value="<?php echo (int)$user['ap']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg> <?php echo ADM_DEFENCE_POINTS_2; ?></label><div class="field"><input type="number" name="def" value="<?php echo (int)$user['dp']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#diamond"/></svg> <?php echo ADM_RESOURCES_RAIDED; ?></label><div class="field"><input type="number" name="res" value="<?php echo (int)$user['RR']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#sword"/></svg> <?php echo ADM_TOTAL_ATTACK; ?></label><div class="field"><input type="number" name="ooff" value="<?php echo (int)$user['apall']; ?>"></div></div>
+                    <div class="form-row"><label><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#shield"/></svg> <?php echo ADM_TOTAL_DEFENCE; ?></label><div class="field"><input type="number" name="odef" value="<?php echo (int)$user['dpall']; ?>"></div></div>
                 </div>
             </div>
         </div>
 
         <div class="actions">
             <a href="admin.php?p=player&uid=<?php echo $id; ?>" class="btn btn-back"><?php echo ADM_BACK; ?></a>
-            <button type="submit" name="save" class="btn btn-save"><?php echo ADM_SAVE_CHANGES_2; ?></button>
+            <button type="submit" name="save" class="btn btn-save"><svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#floppy-disk"/></svg> <?php echo ADM_SAVE_CHANGES_2; ?></button>
         </div>
     </form>
 </div>

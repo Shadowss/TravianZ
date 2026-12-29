@@ -38,33 +38,33 @@ $cronPath = realpath(__DIR__ . '/../../cron.php');
 $cronCmd  = $cronPath ? '*/5 * * * * /usr/local/bin/php ' . $cronPath . ' >> ' . dirname(dirname($cronPath)) . '/cron.log 2>&1' : '';
 ?>
 <style>
-.config-wrap{max-width:1100px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto}
-.config-title{text-align:center;font-size:20px;font-weight:800;margin:8px 0 12px;color:#ffffff}
-.config-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.config-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#0f172a;color:#fff;font-weight:600;font-size:13px;line-height:1}
+.config-wrap{max-width:1100px;margin:0 auto;font-family:inherit}
+.config-title{text-align:center;font-size:20px;font-weight:800;margin:8px 0 12px;color:var(--ink)}
+.config-card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden;box-shadow:none}
+.config-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--sub);color:var(--ink);font-weight:600;font-size:14px;line-height:1}
 .config-table{width:100%;border-collapse:collapse}
-.config-table tr{border-top:1px solid #f1f5f9}
+.config-table tr{border-top:1px solid var(--line)}
 .config-table tr:first-child{border-top:0}
-.config-table td{padding:6px 8px;vertical-align:middle;font-size:13px;line-height:1.3}
-.config-table td.b{background:#f8fafc;font-weight:700;color:#334155;width:45%}
-.config-table td:last-child{color:#0f172a}
-.fm{border:1px solid #cbd5e1;border-radius:5px;padding:5px 7px;font-size:13px}
-.hint{display:block;color:#64748b;font-size:11px;margin-top:3px;font-weight:400}
-.badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700}
-.badge.green{background:#dcfce7;color:#166534}
-.badge.red{background:#fee2e2;color:#991b1b}
-.badge.blue{background:#dbeafe;color:#1e40af}
-.tooltip{position:relative;cursor:help;color:#64748b;border:1px solid #cbd5e1;border-radius:50%;padding:0 5px;font-size:10px;font-style:normal}
-.tooltip span{display:none;position:absolute;left:20px;top:-4px;width:280px;background:#0f172a;color:#fff;padding:7px 9px;border-radius:6px;font-size:11px;z-index:9;line-height:1.4}
+.config-table td{padding:6px 8px;vertical-align:middle;font-size:14px;line-height:1.3}
+.config-table td.b{background:var(--sub);font-weight:700;color:var(--ink);width:45%}
+.config-table td:last-child{color:var(--ink)}
+.fm{border:1px solid var(--line);border-radius:5px;padding:5px 7px;font-size:14px}
+.hint{display:block;color:var(--soft);font-size:13px;margin-top:3px;font-weight:400}
+.badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:13px;font-weight:700}
+.badge.green{background:var(--accent-soft);color:var(--accent)}
+.badge.red{background:var(--danger-soft);color:var(--danger)}
+.badge.blue{background:var(--accent-soft);color:var(--accent)}
+.tooltip{position:relative;cursor:help;color:var(--soft);border:1px solid var(--line);border-radius:50%;padding:0 5px;font-size:13px;font-style:normal}
+.tooltip span{display:none;position:absolute;left:20px;top:-4px;width:280px;background:var(--card);color:var(--ink);padding:7px 9px;border-radius:6px;font-size:13px;z-index:9;line-height:1.4}
 .tooltip:hover span{display:block}
 .config-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.btn-back,.btn-save{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-weight:600;font-size:13px;text-decoration:none;cursor:pointer;transition:.15s;border:1px solid transparent}
-.btn-back{background:#f1f5f9;color:#0f172a;border-color:#e5e7eb}
-.btn-back:hover{background:#e2e8f0}
-.btn-save{background:#0f172a;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.btn-save:hover{background:#1e293b;transform:translateY(-1px)}
+.btn-back,.btn-save{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;transition:.15s;border:1px solid transparent}
+.btn-back{background:var(--sub);color:var(--ink);border-color:var(--line)}
+.btn-back:hover{background:var(--sub)}
+.btn-save{background:var(--accent);color:#fff;box-shadow:none}
+.btn-save:hover{background:var(--accent);transform:translateY(-1px)}
 .btn-save svg{width:14px;height:14px}
-code{background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:11px;word-break:break-all}
+code{background:var(--sub);padding:2px 5px;border-radius:4px;font-size:13px;word-break:break-all}
 </style>
 
 <div class="config-wrap">
@@ -145,7 +145,7 @@ code{background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:11px;word-br
                         if (is_array($cleanupInfo) && !empty($cleanupInfo['time'])) {
                             $r = isset($cleanupInfo['removed']) ? $cleanupInfo['removed'] : array();
                             echo date('d.m.Y H:i:s', (int) $cleanupInfo['time']);
-                            echo ' <span style="color:#777">(removed: '
+                            echo ' <span style="color:var(--soft)">(removed: '
                                . (int) ($r['reports'] ?? 0) . ' ' . ADM_UI_REPORTS . ', '
                                . (int) ($r['chat'] ?? 0) . ' ' . ADM_UI_CHAT . ', '
                                . (int) ($r['messages'] ?? 0) . ' ' . ADM_UI_MESSAGES . ')</span>';
@@ -179,10 +179,7 @@ code{background:#f1f5f9;padding:2px 5px;border-radius:4px;font-size:11px;word-br
         <div class="config-actions">
             <a href="../Admin/admin.php?p=config" class="btn-back">&lsaquo; <?php echo EDIT_BACK ?></a>
             <button type="submit" class="btn-save">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                    <polyline points="17 21 17 13 7 13 7 21"/>
-                </svg><?php echo ADM_SAVE; ?></button>
+                <svg class="i" aria-hidden="true"><use href="../img/admin/icons.svg#floppy-disk"/></svg><?php echo ADM_SAVE; ?></button>
         </div>
     </form>
 </div>
