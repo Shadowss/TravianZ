@@ -96,7 +96,7 @@ if(!empty($forumData['display_to_users'])) $users = explode(',', $forumData['dis
     
 	</script><form method="post" action="allianz.php?s=2">
 <input type="hidden" name="s" value="2">
-<input type="hidden" name="fid" value="<?php echo $_GET['idf']; ?>">
+<input type="hidden" name="fid" value="<?php echo (int) ($_GET['idf'] ?? 0); ?>">
 <input type="hidden" name="editforum" value="1">
 
 <table cellpadding="1" cellspacing="1" id="edit_forum"><thead>
