@@ -187,14 +187,14 @@ if ($action === 'addSlot' && $lid) {
 
                             <div class="xCoord">
                                 <label for="xCoordInput">X:</label>
-                                <input value="<?php echo $_POST['x'] ?? ''; ?>" name="x" id="xCoordInput" class="text coordinates x">
+                                <input value="<?php echo htmlspecialchars((string) ($_POST['x'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" name="x" id="xCoordInput" class="text coordinates x">
                             </div>
 
                             <br />
 
                             <div class="yCoord">
                                 <label for="yCoordInput">Y:</label>
-                                <input value="<?php echo $_POST['y'] ?? ''; ?>" name="y" id="yCoordInput" class="text coordinates y">
+                                <input value="<?php echo htmlspecialchars((string) ($_POST['y'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" name="y" id="yCoordInput" class="text coordinates y">
                             </div>
 
                             <div class="clear"></div>
