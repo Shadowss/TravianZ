@@ -14,6 +14,7 @@ html body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui
 body a:link,body a:visited,body a:active{color:var(--accent);font-weight:inherit;text-decoration:none}
 body a:hover{color:var(--accent-dark);font-weight:inherit;text-decoration:underline}
 h1,h2,h3{color:var(--ink);line-height:1.25}
+label{float:none;width:auto;margin:0;padding:0;font-size:inherit}
 :focus-visible{outline:3px solid var(--ring);outline-offset:1px}
 input,select,textarea,button{font:inherit}
 input:not([type=checkbox]):not([type=radio]):not([type=image]):not([type=submit]):not([type=button]):not([type=color]):not([type=range]),select,textarea{color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:7px;padding:7px 10px;max-width:100%}
