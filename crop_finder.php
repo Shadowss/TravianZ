@@ -205,7 +205,7 @@ if ($wrefs) {
     <img width="200" src="gpack/travian_default/img/g/f1.jpg" />
 </div>
 <br /><br />
-<form action="<?php echo $_SERVER['PHP_SELF']; ?>?s" method="post">
+<form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8'); ?>?s" method="post">
 <table>
 <tr>
   <td width="120">Cropper Type:</td>
