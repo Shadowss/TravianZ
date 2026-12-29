@@ -44,7 +44,7 @@
                     // ======================================================
                     $total = count($message->archived1);
                     $s = isset($_GET['s']) ? (int)$_GET['s'] : 0;
-                    $tParam = !empty($_GET['t']) ? 't=' . $_GET['t'] . '&' : '';
+                    $tParam = !empty($_GET['t']) ? 't=' . urlencode((string) $_GET['t']) . '&' : '';
 
                     if (!isset($_GET['s']) && $total < 10) {
                         echo "&laquo;&raquo;";
