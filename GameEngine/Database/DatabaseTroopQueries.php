@@ -598,6 +598,10 @@ trait DatabaseTroopQueries {
 	}
 
 	function modifyUnit($vref, $array_unit, $array_amt, $array_mode) {
+        // Empty casualty lists are a no-op, not an UPDATE with an empty SET.
+        if (empty($array_unit)) {
+            return true;
+        }
 	    list($vref, $array_unit, $array_amt, $array_mode) = $this->escape_input((int) $vref, $array_unit, $array_amt, $array_mode);
 		$i = -1;
 		$units='';
@@ -635,7 +639,11 @@ trait DatabaseTroopQueries {
             $units .= (($number > $i+1) ? ', ' : '');
 		}
 		$q = "UPDATE ".TB_PREFIX."units set $units WHERE vref = $vref";
-		return mysqli_query($this->dblink, $q);
+		$ok = mysqli_query($this->dblink,$q);
+        if ($ok) {
+            unset(self::$unitsCache[(int) $vref]);
+        }
+        return $ok;
 	}
 
 	function getEnforce($vid, $from, $use_cache = true) {

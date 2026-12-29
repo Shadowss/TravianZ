@@ -216,23 +216,38 @@ trait AutomationStarvation {
         }
 
         $totalKilledUnits = array_sum($killedUnits);
-        $newCrop = 0;
+        $newCrop = $maxtype > 0 ? $GLOBALS['u'.$maxtype]['crop'] : 0;
+        $heroCount = (int) ($starvingTroops[$heroType] ?? 0);
+        $removedUnits = $killedUnits;
 
-        // Determine whether the hero dies.
-        if($starvingTroops[$heroType] > 0 && ($totalUnits == 0 || $totalUnits == $totalKilledUnits)){
-            $totalKilledUnits += $starvingTroops[$heroType];
-            $totalUnits += $starvingTroops[$heroType];
-            $heroOwner = ($type == 2) ? $starv['owner'] : $database->getVillageField(($type == 3 && $subtype == 1) ? $starvingTroops['to'] : $starvingTroops['from'], "owner");
-            $heroInfo = $database->getHero($heroOwner)[0];
-            $database->modifyHero("dead", 1, $heroInfo['heroid']);
-            $database->modifyHero("health", 0, $heroInfo['heroid']);
-            $newCrop = $GLOBALS['h'.$heroInfo['unit'].'_full'][min($heroInfo['level'], 60)]['crop'] + $difcrop;
-        } else if($maxtype > 0) {
-            $newCrop = $GLOBALS['u'.$maxtype]['crop'];
+        // The troop-group marker can outlive its hero row. Use a fresh, living
+        // hero lookup, not the request cache (another group may have killed it).
+        if ($heroCount > 0 && ($totalUnits == 0 || $totalUnits == $totalKilledUnits)) {
+            $heroOwner = (int) (($type == 2) ? $starv['owner'] : $database->getVillageField(($type == 3 && $subtype == 1) ? $starvingTroops['to'] : $starvingTroops['from'], "owner"));
+            // getHero(0) returns all heroes, so never use it for a missing owner.
+            $heroRows = $heroOwner > 0 ? $database->getHero($heroOwner, 0, false, false) : [];
+            if ($heroRows === null) {
+                // Query failed; do not confuse a failed lookup with a dead hero.
+                return;
+            }
+            $heroInfo = $heroRows[0] ?? null;
+            if (!empty($heroInfo['heroid'])) {
+                if (!$database->modifyHero(['dead', 'health'], [1, 0], $heroInfo['heroid'], [null, null])) {
+                    return;
+                }
+                $newCrop = $GLOBALS['h'.$heroInfo['unit'].'_full'][min($heroInfo['level'], 60)]['crop'] + $difcrop;
+            }
+            // Remove the physical flag even for an already-dead/missing hero;
+            // a stale marker contributes no crop and is not a new hero death.
+            // Only the affected troop group is changed. The full-group removal
+            // count also releases any trap occupied by the stale marker.
+            $removedUnits[$special ? 11 : 'hero'] = $heroCount;
+            $totalUnits += $heroCount;
         }
 
-        if($totalKilledUnits > 0) {
-            $this->starvationApplyDatabaseChanges($starv, $starvingTroops, $type, $killedUnits, $totalUnits, $totalKilledUnits, $newCrop, $upkeep, $time);
+        $totalRemovedUnits = array_sum($removedUnits);
+        if ($totalRemovedUnits > 0) {
+            $this->starvationApplyDatabaseChanges($starv, $starvingTroops, $type, $removedUnits, $totalUnits, $totalRemovedUnits, $newCrop, $upkeep, $time);
         }
     }
 
@@ -240,21 +255,21 @@ trait AutomationStarvation {
      * Apply starvation changes to the database.
     **/
 	 
-    private function starvationApplyDatabaseChanges($starv, $starvingTroops, $type, $killedUnits, $totalUnits, $totalKilledUnits, $newCrop, $upkeep, $time) {
+    private function starvationApplyDatabaseChanges($starv, $starvingTroops, $type, $removedUnits, $totalUnits, $totalRemovedUnits, $newCrop, $upkeep, $time) {
         global $database;
 
         switch($type){
             case 0: // enforce
-                if($totalKilledUnits < $totalUnits){
-                    $database->modifyEnforce($starvingTroops['id'], array_keys($killedUnits), array_values($killedUnits), 0);
+                if($totalRemovedUnits < $totalUnits){
+                    $database->modifyEnforce($starvingTroops['id'], array_keys($removedUnits), array_values($removedUnits), 0);
                 } else {
                     $database->deleteReinf($starvingTroops['id']);
                 }
                 break;
             case 1: // prisoners
-                if($totalKilledUnits < $totalUnits){
-                    $database->modifyPrisoners($starvingTroops['id'], array_keys($killedUnits), array_values($killedUnits), 0);
-                    $database->modifyUnit($starvingTroops['wref'], ["99o"], [$totalKilledUnits], [0]);
+                if($totalRemovedUnits < $totalUnits){
+                    $database->modifyPrisoners($starvingTroops['id'], array_keys($removedUnits), array_values($removedUnits), 0);
+                    $database->modifyUnit($starvingTroops['wref'], ["99o"], [$totalRemovedUnits], [0]);
                 } else {
                     $database->deletePrisoners($starvingTroops['id']);
                     $database->modifyUnit($starvingTroops['wref'], ["99o"], [$totalUnits], [0]);
@@ -266,11 +281,11 @@ trait AutomationStarvation {
                 // many unit types starved -> "Undefined array key 1"/"2" whenever more than
                 // one troop type died of starvation in the same tick. All deaths use mode 0
                 // (subtract), so fill one 0 per unit - identical resulting SQL, no warning.
-                $database->modifyUnit($starv['wref'], array_keys($killedUnits), array_values($killedUnits), array_fill(0, count($killedUnits), 0));
+                $database->modifyUnit($starv['wref'], array_keys($removedUnits), array_values($removedUnits), array_fill(0, count($removedUnits), 0));
                 break;
             case 3: // moving attacks.
-                if($totalKilledUnits < $totalUnits){
-                    $database->modifyAttack2($starvingTroops['id'], array_keys($killedUnits), array_values($killedUnits), 0);
+                if($totalRemovedUnits < $totalUnits){
+                    $database->modifyAttack2($starvingTroops['id'], array_keys($removedUnits), array_values($removedUnits), 0);
                 } else {
                     $database->setMovementProc($starvingTroops['moveid']);
                 }
