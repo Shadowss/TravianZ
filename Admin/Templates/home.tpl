@@ -115,7 +115,7 @@ $role = $_SESSION['access'] == ADMIN ? ADM_UI_ROLE_ADMIN : ADM_UI_ROLE_MH;
 <div class="dashboard">
   <div class="dash-head">
     <h1><?= sprintf(ADM_UI_WELCOME, $role) ?></h1>
-    <div class="sub"><?php echo ADM_HELLO; ?><b><?php echo $_SESSION['admin_username']; ?></b> — <?php echo date('d.m.Y H:i'); ?> <?= ADM_UI_SERVER_TIME ?></div>
+    <div class="sub"><?php echo ADM_HELLO; ?><b><?php echo htmlspecialchars($_SESSION['admin_username'], ENT_QUOTES, 'UTF-8'); ?></b> — <?php echo date('d.m.Y H:i'); ?> <?= ADM_UI_SERVER_TIME ?></div>
   </div>
   <!-- TOATE CARDURILE ORIGINALE -->
   <div class="cards">
